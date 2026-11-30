@@ -73,3 +73,12 @@ rastreio próprio (`pcbf26_vendas_nova`), o onePixel no head e o `shared/prechec
 variáveis `--pc-*` da classe `.cb-pagina`). Imagens e fontes em `assets/` (cache de 1 dia pela regra do `_headers`).
 A fonte de trabalho (copy, princípios, imagens originais) fica fora deste repositório.
 
+## Pink Friday: páginas novas viram as oficiais (2026-11-30, Luan)
+
+A página de vendas nova saiu da `/pcbf26/vendas-nova/` e virou a `/pcbf26/vendas/` (sem `noindex`, rastreio oficial
+`pcbf26_vendas`); a anterior foi pra `/pcbf26/vendas-2/` (`noindex`, `pcbf26_vendas_2`). O upsell foi refeito no mesmo
+design e virou a `/pcbf26/upsell/` (rastreio `pcbf26_upsell`, o mesmo script de 1 clique da Guru); o anterior foi pra
+`/pcbf26/upsell-2/` (`pcbf26_upsell_2`). `/pcbf26/vendas-nova/` redireciona (301) pra `/pcbf26/vendas/` no `_redirects`.
+Presentes: ficou só a Imersão Receitas para Engravidar, pra quem comprar até 23h59 (aviso no cartão de preço e na barra).
+Logo da Pink Friday: o "pôster" (Anton), desenhado em SVG dentro da página.
+

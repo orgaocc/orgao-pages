@@ -1,0 +1,64 @@
+/* Upsell pós-compra da Pink Friday · só o que é desta página. O resto vem do pagina.css (o mesmo da página de vendas). */
+
+.barra-ok { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--verde); }
+.barra-ok .i { width: 18px; height: 18px; stroke-width: 2.5; }
+
+/* topo: menor que o da página de vendas, a pessoa acabou de comprar */
+header.up-topo .cont { min-height: 680px; }
+.up-topo .gigante { font-size: clamp(120px, 15vw, 232px); }
+.passos { display: flex; flex-wrap: wrap; gap: 8px; }
+.passos span { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; font: 700 13px/16px var(--fonte); letter-spacing: .06em; text-transform: uppercase; }
+.passos .feito { background: rgba(23,135,74,.22); color: #b9f2cf; box-shadow: inset 0 0 0 1px rgba(46,200,120,.45); }
+.passos .feito .i { width: 16px; height: 16px; stroke-width: 2.5; }
+.passos .agora { background: rgba(255,113,200,.16); color: var(--rosa); box-shadow: inset 0 0 0 1px rgba(255,113,200,.4); }
+.up-topo .de-por { max-width: 34ch; }
+
+/* os dois cuidados */
+.up-itens { background: var(--off); }
+.up-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-3); max-width: 1180px; margin: 0 auto; align-items: stretch; }
+.up-card { background: #fff; border-radius: 28px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--fio-claro), var(--sombra-card); display: flex; flex-direction: column; }
+.up-img { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--rosa-claro); }
+.up-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-entrada); }
+.up-img-kit img { object-fit: contain; padding: 16px; background: #fff; }
+.up-card:hover .up-img img { transform: scale(1.04); }
+.up-n { position: absolute; left: 20px; top: 16px; font: 500 italic 64px/1 var(--fonte-acento); color: var(--pink); text-shadow: 0 2px 12px rgba(255,255,255,.7); }
+.up-txt { padding: var(--e-4); display: flex; flex-direction: column; gap: 12px; }
+.up-rot { display: inline-flex; align-items: center; gap: 8px; font: 700 12px/16px var(--fonte); letter-spacing: .12em; text-transform: uppercase; color: var(--pink-texto); }
+.up-rot .i { width: 18px; height: 18px; }
+.up-txt h3 { font: 700 24px/32px var(--fonte); letter-spacing: -0.01em; color: var(--tinta); }
+.up-txt p { color: var(--tinta-2); font-size: 16px; line-height: 25px; }
+.up-chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.up-chips li { padding: 8px 14px; border-radius: 999px; background: var(--rosa-claro); color: var(--magenta); font: 700 14px/18px var(--fonte); box-shadow: inset 0 0 0 1px var(--blush); }
+.up-obs { font-size: 14px !important; line-height: 22px !important; }
+
+/* a oferta */
+.up-oferta-grade { display: grid; grid-template-columns: 1.1fr .9fr; gap: var(--e-8); align-items: center; max-width: 1180px; }
+.up-oferta-txt { display: flex; flex-direction: column; gap: var(--e-3); align-items: flex-start; }
+.up-oferta-txt .cb-corpo { color: rgba(255,255,255,.82); font-size: 17px; line-height: 27px; }
+.up-resumo { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.up-resumo li { display: flex; gap: 12px; align-items: center; font: 700 16px/22px var(--fonte); color: #fff; }
+.up-resumo .i { width: 24px; height: 24px; padding: 4px; border-radius: 50%; background: var(--rosa); color: var(--noite); stroke-width: 2.5; box-sizing: border-box; flex: none; }
+.up-preco { position: relative; background: #fff; color: var(--tinta); border-radius: 28px; padding: var(--e-5); display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+  box-shadow: 0 40px 80px -32px rgba(31,9,19,.7); }
+.up-preco-tit { font: 700 18px/26px var(--fonte); color: var(--tinta); }
+.up-por { margin-top: 8px; font: 700 12px/16px var(--fonte); letter-spacing: .12em; text-transform: uppercase; color: var(--pink-texto); }
+.up-preco .cb-preco { color: var(--tinta); font-size: 80px; }
+.up-vista { color: var(--tinta-2); }
+.up-vista b { color: var(--tinta); }
+.up-preco .cb-btn { width: 100%; margin-top: var(--e-2); }
+.up-seguro { align-self: center; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; line-height: 18px; color: var(--tinta-2); }
+.up-seguro .i { width: 16px; height: 16px; }
+.up-termos { font-size: 12px; line-height: 18px; color: var(--tinta-2); margin-top: 8px; }
+
+@media (max-width: 860px) {
+  .up-grade, .up-oferta-grade { grid-template-columns: 1fr; gap: var(--e-4); }
+  header.up-topo .cont { min-height: 0; }
+}
+@media (max-width: 640px) {
+  .up-txt { padding: var(--e-3); }
+  .up-txt h3 { font-size: 20px; line-height: 28px; }
+  .up-preco { padding: var(--e-4) var(--e-3); }
+  .up-preco .cb-preco { font-size: 56px; }
+  .up-n { font-size: 48px; }
+  .passos span { font-size: 12px; padding: 6px 12px; }
+}
