@@ -268,8 +268,12 @@ header.topo .cont { display: grid; grid-template-columns: minmax(0, 1.05fr) minm
 /* ---------- 10. presentes: ingresso ---------- */
 .presentes { overflow: hidden; }
 .ingresso { display: grid; grid-template-columns: 300px 1fr 128px; max-width: 1080px; margin: 0 auto; border-radius: 28px; background: var(--vinho); box-shadow: inset 0 0 0 1px rgba(255,113,200,.25), 0 40px 80px -32px rgba(0,0,0,.7); position: relative; }
-.ing-img { background: radial-gradient(circle at 50% 45%, rgba(255,180,120,.35), rgba(31,9,19,0) 60%), #0c0306; border-radius: 28px 0 0 28px; display: grid; place-items: center; padding: var(--e-3); }
-.ing-img img { width: 100%; mix-blend-mode: screen; }
+.ing-img { position: relative; border-radius: 28px 0 0 28px; overflow: hidden; min-height: 100%; background: var(--vinho); }
+/* foto do presente (ilustrativa, Magnific 30/11): preenche o lado esquerdo e se dissolve no ingresso */
+.ing-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%;
+  -webkit-mask-image: linear-gradient(90deg, #000 62%, rgba(0,0,0,.55) 84%, transparent 100%); mask-image: linear-gradient(90deg, #000 62%, rgba(0,0,0,.55) 84%, transparent 100%);
+  transition: transform 1.2s var(--ease-entrada); }
+.ingresso:hover .ing-img img { transform: scale(1.04); }
 .ing-meio { padding: var(--e-5); display: flex; flex-direction: column; gap: var(--e-3); align-items: flex-start; }
 .ing-rot { font: 700 13px/16px var(--fonte); letter-spacing: .14em; text-transform: uppercase; color: var(--rosa); }
 .ing-meio ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 14px; }
@@ -340,8 +344,8 @@ header.topo .cont { display: grid; grid-template-columns: minmax(0, 1.05fr) minm
   .casa-arte .aneis { width: 280px; }
   .preco { position: static; }
   .ingresso { grid-template-columns: 1fr; }
-  .ing-img { border-radius: 28px 28px 0 0; padding: var(--e-2); }
-  .ing-img img { width: 220px; }
+  .ing-img { border-radius: 28px 28px 0 0; height: 280px; }
+  .ing-img img { -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent 100%); mask-image: linear-gradient(180deg, #000 60%, transparent 100%); }
   .ing-canhoto { border-left: 0; border-top: 2px dashed rgba(255,113,200,.4); flex-direction: row; gap: 10px; padding: var(--e-2); }
   .ing-canhoto::before, .ing-canhoto::after { left: auto; top: -15px; }
   .ing-canhoto::before { left: -14px; } .ing-canhoto::after { right: -14px; bottom: auto; }
