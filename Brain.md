@@ -64,3 +64,12 @@ Pendências: `link_checkout` vazio nas duas (o produto da T58 ainda não existe 
 
 Entraram `/pcbf26/quiz/` e `/pcbf26/carta/` (briefing da Bruna "Quiz de Anamnese e Carta de Vendas"). O quiz salva cada resposta no n8n (`pc-quiz-anamnese-evento`) e no navegador (retoma de onde parou), manda o envio final pra `pc-quiz-anamnese-enviar` e abre a carta em `/pcbf26/carta/?id=<sid>`, que espera a IA terminar (`pc-quiz-anamnese-carta`). O rastreio é só o script do onePixel no head. O checkout da carta é o mesmo da `/pcbf26/vendas/`, preenchido com os dados que ficaram no navegador e decorado pelo VK/onePixel igual ao pré-checkout. O fluxo do n8n e o prompt da IA não ficam neste repositório.
 
+## Pink Friday: página de vendas nova (2026-11-30, Luan)
+
+Entrou `/pcbf26/vendas-nova/`, versão nova da página de vendas no design system do Programa Conceber (`conceber.css`:
+ameixa, noite, off-white, Manrope + Playfair itálica). Fica `noindex` e fora da `/pcbf26/vendas/` até o time aprovar;
+se aprovar, é só trocar de pasta. Usa o mesmo `link_checkout` e o mesmo `lancamento` (`PC-T57-BF`) da `/vendas/`, com
+rastreio próprio (`pcbf26_vendas_nova`), o onePixel no head e o `shared/precheckout.js` (o modal pega as cores pelas
+variáveis `--pc-*` da classe `.cb-pagina`). Imagens e fontes em `assets/` (cache de 1 dia pela regra do `_headers`).
+A fonte de trabalho (copy, princípios, imagens originais) fica fora deste repositório.
+
