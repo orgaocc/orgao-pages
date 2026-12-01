@@ -418,3 +418,9 @@ header.topo .cont { display: grid; grid-template-columns: minmax(0, 1.05fr) minm
   .parede { height: auto; -webkit-mask-image: none; mask-image: none; }
   .col > [aria-hidden="true"] { display: none; }
 }
+
+/* Safari do iPhone: imagem com largura em % deixava a caixa crescer até o tamanho original (720 px) e estourava a tela.
+   Nenhum bloco com imagem pode crescer por causa dela. */
+.cena, .cena figure, .col, .peca, .bloco, .bloco-img, .up-card, .up-img, .pilar, .lados > *, .quem-grade > *, .oferta-grade > *, .grade-dentro > * { min-width: 0; }
+.cena figure { width: auto; max-width: 100%; }
+.peca img, .bloco-img img { max-width: 100%; }
