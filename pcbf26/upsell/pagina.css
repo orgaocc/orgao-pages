@@ -85,13 +85,13 @@ header.topo .cont { display: grid; grid-template-columns: minmax(0, 1.05fr) minm
 
 /* ---------- 2. a espera: linha do tempo ---------- */
 .espera .cb-sub { color: rgba(255,255,255,.72); }
-.cenas { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e-4); max-width: 1180px; margin: 0 auto; }
+.cenas { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; gap: var(--e-4); max-width: 1180px; margin: 0 auto; }
 /* a linha passa pelo meio das pílulas (pílula de 40px: centro a 20px) e se desenha quando a seção entra */
 .cenas::before { content: ""; position: absolute; left: 0; right: 0; top: 19px; height: 2px; border-radius: 2px;
   background: linear-gradient(90deg, var(--rosa), var(--pink) 60%, rgba(211,42,129,.2));
   transform: scaleX(0); transform-origin: left; transition: transform 1.6s var(--ease-movimento); }
 .cenas.vis::before { transform: scaleX(1); }
-.cena { position: relative; display: flex; flex-direction: column; gap: var(--e-3); }
+.cena { position: relative; display: flex; flex-direction: column; gap: var(--e-3); min-width: 0; }
 .cena:nth-child(2) { margin-top: 0; }
 .cena .quando { position: relative; z-index: 1; align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 18px 0 8px;
   border-radius: 999px; background: var(--noite); box-shadow: inset 0 0 0 1.5px rgba(255,113,200,.55);
@@ -102,9 +102,9 @@ header.topo .cont { display: grid; grid-template-columns: minmax(0, 1.05fr) minm
 .cenas.vis .cena:nth-child(1) .quando { transition-delay: .2s; }
 .cenas.vis .cena:nth-child(2) .quando { transition-delay: .8s; }
 .cenas.vis .cena:nth-child(3) .quando { transition-delay: 1.4s; }
-.cena figure { margin: 0; border-radius: var(--raio); overflow: hidden; aspect-ratio: 1 / 1; background: var(--vinho); }
+.cena figure { position: relative; margin: 0; height: 0; padding-top: 100%; border-radius: var(--raio); overflow: hidden; background: var(--vinho); -webkit-mask-image: -webkit-radial-gradient(white, black); }
 /* as cenas geradas vêm com uma moldura escura fina: o zoom de 6% corta sempre, não só no mouse */
-.cena figure img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 1.2s var(--ease-entrada); }
+.cena figure img { position: absolute; inset: 0; top: 0; left: 0; width: 100%; height: 100%; max-width: 100%; object-fit: cover; transform: scale(1.06); transition: transform 1.2s var(--ease-entrada); }
 .cena:hover figure img { transform: scale(1.1); }
 .cena p { font: 400 17px/26px var(--fonte); color: rgba(255,255,255,.86); max-width: 30ch; }
 .virada { margin: var(--e-12) auto 0; max-width: 18em; text-align: center; font: 700 56px/64px var(--fonte); letter-spacing: -0.02em; }
@@ -155,9 +155,9 @@ header.topo .cont { display: grid; grid-template-columns: minmax(0, 1.05fr) minm
 .bloco { position: relative; background: #fff; border-radius: var(--raio); padding: var(--e-3); box-shadow: inset 0 0 0 1px var(--fio-claro); display: flex; flex-direction: column; gap: var(--e-2); }
 .bloco h3 { font: 700 22px/30px var(--fonte); letter-spacing: -0.01em; margin-top: var(--e-1); }
 .bloco-img { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; border-radius: 16px; overflow: hidden; }
-.bloco-img.um { grid-template-columns: 1fr; position: relative; }
+.bloco-img.um { grid-template-columns: minmax(0, 1fr); position: relative; }
 .bloco-img img { width: 100%; height: 220px; object-fit: cover; border-radius: 16px; transform: scale(1.03); }
-.b-grande .bloco-img { grid-template-columns: 1fr; position: relative; }
+.b-grande .bloco-img { grid-template-columns: minmax(0, 1fr); position: relative; }
 .b-grande .bloco-img img + img { display: none; }
 .ui { box-shadow: var(--sombra-mock); }
 .ui-semana { position: absolute; right: 36px; top: 40px; width: 220px; background: #fff; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
@@ -322,39 +322,39 @@ header.topo .cont { display: grid; grid-template-columns: minmax(0, 1.05fr) minm
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .virada { font-size: 44px; line-height: 52px; }
   .cartao-ao-vivo { display: none; }
-  .viveu-grade, .talita-grade, .perg-grade { grid-template-columns: 1fr; gap: var(--e-6); }
+  .viveu-grade, .talita-grade, .perg-grade { grid-template-columns: minmax(0, 1fr); gap: var(--e-6); }
   .perg-tit { position: static; }
   .ui-semana { right: 24px; }
 }
 @media (max-width: 860px) {
-  header.topo .cont { grid-template-columns: 1fr; min-height: 0; gap: 0; }
+  header.topo .cont { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 0; }
   .topo-txt { padding: var(--e-6) 0 var(--e-3); }
   .topo-foto { min-height: 0; height: 540px; }
   .gigante { top: auto; bottom: 120px; transform: none; font-size: 96px; right: -8px; }
   header.topo::before { background: linear-gradient(180deg, rgba(31,9,19,.94) 0%, rgba(31,9,19,.75) 45%, rgba(31,9,19,.2) 75%, rgba(31,9,19,.85) 100%); }
-  .par { grid-template-columns: 1fr; gap: var(--e-2); margin-bottom: var(--e-6); }
+  .par { grid-template-columns: minmax(0, 1fr); gap: var(--e-2); margin-bottom: var(--e-6); }
   /* linha do tempo vertical: a linha passa pelo meio das pílulas, à esquerda */
-  .cenas { grid-template-columns: 1fr; gap: var(--e-6); }
+  .cenas { grid-template-columns: minmax(0, 1fr); gap: var(--e-6); }
   .cenas::before { left: 19px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; transform: scaleY(0); transform-origin: top;
     background: linear-gradient(180deg, var(--rosa), var(--pink) 60%, rgba(211,42,129,.2)); }
   .cenas.vis::before { transform: scaleY(1); }
-  .cena figure { margin: 0 0 0 52px; aspect-ratio: 4 / 3; }
+  .cena figure { margin: 0 0 0 52px; padding-top: 75%; }
   .cena p { margin-left: 52px; }
-  .lados, .quem-grade, .oferta-grade, .grade-dentro { grid-template-columns: 1fr; }
+  .lados, .quem-grade, .oferta-grade, .grade-dentro { grid-template-columns: minmax(0, 1fr); }
   .ui-semana { right: 36px; top: 36px; }
-  .casa { grid-template-columns: 1fr; padding: var(--e-5) var(--e-4) 0; margin-top: var(--e-6); gap: 0; }
+  .casa { grid-template-columns: minmax(0, 1fr); padding: var(--e-5) var(--e-4) 0; margin-top: var(--e-6); gap: 0; }
   .casa-arte { min-height: 300px; }
   .casa-arte img { transform: translate(-50%, -46%) rotate(-10deg); width: 230px; }
   .casa-arte .aneis { width: 280px; }
   .preco { position: static; }
-  .ingresso { grid-template-columns: 1fr; }
+  .ingresso { grid-template-columns: minmax(0, 1fr); }
   .ing-img { border-radius: 28px 28px 0 0; height: 280px; }
   .ing-img img { -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent 100%); mask-image: linear-gradient(180deg, #000 60%, transparent 100%); }
   .ing-canhoto { border-left: 0; border-top: 2px dashed rgba(255,113,200,.4); flex-direction: row; gap: 10px; padding: var(--e-2); }
   .ing-canhoto::before, .ing-canhoto::after { left: auto; top: -15px; }
   .ing-canhoto::before { left: -14px; } .ing-canhoto::after { right: -14px; bottom: auto; }
   .ing-canhoto b { font-size: 40px; }
-  .fecho-painel { grid-template-columns: 1fr; }
+  .fecho-painel { grid-template-columns: minmax(0, 1fr); }
   .fecho-foto { min-height: 380px; order: -1; }
   .fecho-foto img { -webkit-mask-image: linear-gradient(0deg, transparent 0%, rgba(0,0,0,.3) 14%, rgba(0,0,0,.75) 30%, #000 45%); mask-image: linear-gradient(0deg, transparent 0%, rgba(0,0,0,.3) 14%, rgba(0,0,0,.75) 30%, #000 45%); }
   .fecho-txt { padding: var(--e-4) var(--e-3) var(--e-5); }
@@ -374,7 +374,7 @@ header.topo .cont { display: grid; grid-template-columns: minmax(0, 1.05fr) minm
   .flutua small { display: none; }
   .f1 { left: 0; top: 20%; } .f2 { right: 0; top: 42%; } .f3 { left: 0; bottom: 14%; }
   .virada { font-size: 32px; line-height: 40px; margin-top: var(--e-8); }
-  .bento { grid-template-columns: 1fr; }
+  .bento { grid-template-columns: minmax(0, 1fr); }
   .pilar { min-height: 0; flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: var(--e-2); min-height: 168px; align-content: flex-end; }
   .pilar.chamada { padding-right: var(--e-3); }
   .pilar .n { font-size: 40px; margin: 0; }
@@ -385,7 +385,7 @@ header.topo .cont { display: grid; grid-template-columns: minmax(0, 1.05fr) minm
   .lado-sozinha, .lado-com, .quem-sim, .pilha, .preco, .quem-nao { padding: var(--e-4) var(--e-3); }
   .lados li, .quem-grade li { font-size: 16px; line-height: 24px; }
   .bloco-img img, .b-grande .bloco-img img { height: 180px; }
-  .bloco-img { grid-template-columns: 1fr; } .bloco-img img + img { display: none; }
+  .bloco-img { grid-template-columns: minmax(0, 1fr); } .bloco-img img + img { display: none; }
   .casa-txt .cb-h2 { font-size: 24px; line-height: 32px; }
   .parede { grid-template-columns: repeat(2, minmax(0, 1fr)); height: 560px; }
   .parede .col.lenta { display: none; }
