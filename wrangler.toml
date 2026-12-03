@@ -1,6 +1,10 @@
 name = "jpe-cd"
 compatibility_date = "2026-04-28"
+# Só /dash/* passa pelo script (dash do webinar, 02/12/2026); o resto é arquivo estático, como antes.
+main = "_worker/dash.js"
 
 [assets]
 directory = "./"
+binding = "ASSETS"
 not_found_handling = "404-page"
+run_worker_first = ["/dash/*"]
