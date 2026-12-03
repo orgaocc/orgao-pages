@@ -6,3 +6,4 @@ vault
 *.md
 *.sql
 wrangler.toml
+_worker
