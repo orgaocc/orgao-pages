@@ -68,3 +68,19 @@ exemplo público (Big Buck Bunny no archive.org), só pra ter imagem; o real vai
 - O primeiro horário já vem escolhido no formato da copy ("Quarta-feira, 18/11, às 7h"); a linha
   "Imersão gratuita · Ao vivo · [data e horário]" mostra a próxima sessão. O formulário manda também `vk_source` e `vk_ad_id`.
 - Continua em modo de teste (sem `webhook_url`) e `noindex`. Fica só nesta branch (prévia), fora da main.
+
+## v4 de Natal (04/12/2026)
+
+- O que é: a inscrição da imersão com a copy de Natal (`v4/`), aprovada pelo Luan pra subir em `/webinar/v4/`.
+  Mesmo formulário, horários, modal e barra fixa das outras (usa o `js/app.js` e o `js/config.js` sem mudança;
+  a página só troca `form`/`source` pra `webinar_v4`).
+- Arquivo próprio: `v4/index.html` com `css/v4.css`. **Não sai do `montar-versoes.mjs`** e não usa o `_modelo.html`
+  nem o `css/captura.css`; mexer na v4 é mexer nesses dois arquivos.
+- Movimento de entrada só da v4: `js/v4-bibliotecas.js` (GSAP, ScrollTrigger e SplitText 3.15.0 juntos, sem CDN) e
+  `js/v4-movimento.js` (blocos marcados com `data-mov`). O texto nasce visível; sem JavaScript ou com movimento
+  reduzido nada se esconde. O topo não anima.
+- Imagens `img/natal-*.webp`: as fotos do ensaio da Dra. Talita (sem IA nela) e os cenários de Natal gerados no
+  Magnific. A foto do topo é a 079 recortada e montada sobre a parede (`natal-talita-topo.webp` no celular,
+  `natal-talita-topo-largo.webp` no computador). Como cada uma foi feita, com os prompts e o script da montagem, está em
+  `orgao-cc/material-conceber/natal-v4/LEIA-ME.md`, fora deste repositório.
+- Continua `noindex` e em aprovação. Ainda fora do rotador e da dash de conversão.
