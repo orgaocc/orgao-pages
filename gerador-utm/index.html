@@ -1,0 +1,1073 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Gerador de UTM · Órgão</title>
+
+<meta name="description" content="Gerador de links com UTM do Órgão: cola o link de qualquer página (vendas, captura, webinar), escolhe o canal e copia o link pronto. Com a regra de cada campo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400..800;1,400..600&family=Fraunces:ital,opsz,wght@1,9..144,300..500&family=Geist+Mono:wght@400..600&display=swap">
+<style data-ds-orgao>
+/* ==========================================================================
+   Órgão · design system v1 (proposta, 16/11/2026)
+   Tokens, base e componentes. Vale pra página, relatório e sistema do Órgão.
+   Fontes (Google Fonts): Figtree (texto e títulos), Fraunces itálica (acento),
+   Geist Mono (rótulo). Escala em múltiplos de 8, com 14, 18 e 22.
+   Fundo padrão: claro. Fundos alternativos: data-fundo="petroleo" e "laranja".
+   ========================================================================== */
+
+:root {
+  /* marca */
+  --og-laranja: #ff7700;          /* a cor do Órgão: botão, ícone, fundo de peça */
+  --og-laranja-destaque: #e06000; /* laranja em texto grande (24 px pra cima) no claro */
+  --og-laranja-tinta: #b34700;    /* laranja em texto pequeno no claro (link, rótulo), 5:1 */
+  --og-laranja-claro: #ff8a1f;    /* laranja em texto sobre petróleo */
+  --og-ambar: #ffb300;            /* o fim do degradê da marca; 2ª série de gráfico */
+  --og-petroleo: #013547;         /* o azul do Órgão: fundo de marca e títulos */
+  --og-abismo: #021b24;           /* petróleo profundo: texto sobre laranja */
+  --og-areia: #f6f3ee;            /* fundo claro */
+  --og-branco: #ffffff;
+  --og-positivo: #1e8e5a;
+  --og-negativo: #c8372d;
+
+  /* papéis (claro) */
+  --fundo: var(--og-areia);
+  --superficie: var(--og-branco);
+  --superficie-2: #efeae2;
+  --tinta: #0b2a35;
+  --tinta-1: rgb(11 42 53 / 0.92);
+  --tinta-2: rgb(11 42 53 / 0.72);
+  --tinta-3: rgb(11 42 53 / 0.56);
+  --fio: rgb(1 53 71 / 0.12);
+  --fio-forte: rgb(1 53 71 / 0.24);
+  --titulo: var(--og-petroleo);
+  --destaque: var(--og-laranja-destaque);
+  --destaque-tinta: var(--og-laranja-tinta);
+  --acao: var(--og-laranja);
+  --acao-texto: var(--og-abismo);
+  --acao-hover: #ff8a1f;
+  --positivo: var(--og-positivo);
+  --negativo: var(--og-negativo);
+  --codigo-fundo: #efeae2;
+
+  /* tipo */
+  --fonte: "Figtree", system-ui, sans-serif;
+  --fonte-acento: "Fraunces", Georgia, serif;
+  --fonte-mono: "Geist Mono", ui-monospace, monospace;
+
+  --t-display: 64px; --a-display: 72px;
+  --t-h1: 48px;      --a-h1: 56px;
+  --t-h2: 32px;      --a-h2: 40px;
+  --t-h3: 24px;      --a-h3: 32px;
+  --t-sub: 22px;     --a-sub: 32px;
+  --t-corpo: 18px;   --a-corpo: 28px;
+  --t-texto: 16px;   --a-texto: 24px;
+  --t-pequeno: 14px; --a-pequeno: 24px;
+
+  /* espaço (grade de 8) */
+  --e-1: 8px; --e-2: 16px; --e-3: 24px; --e-4: 32px; --e-5: 40px;
+  --e-6: 48px; --e-8: 64px; --e-10: 80px; --e-12: 96px; --e-16: 128px;
+  --gutter: 48px;
+  --container: 1280px;
+  --leitura: 800px;
+
+  /* forma */
+  --r-controle: 8px;
+  --r-cartao: 16px;
+  --r-grande: 24px;
+  --r-pilula: 999px;
+  --sombra: 0 1px 2px rgb(2 27 36 / 0.06), 0 8px 24px rgb(2 27 36 / 0.06);
+  --mola: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* fundo petróleo: a página inteira ou um trecho */
+[data-fundo="petroleo"] {
+  --fundo: var(--og-petroleo);
+  --superficie: #0a4458;
+  --superficie-2: #0d4e64;
+  --tinta: #ffffff;
+  --tinta-1: rgb(255 255 255 / 0.92);
+  --tinta-2: rgb(255 255 255 / 0.72);
+  --tinta-3: rgb(255 255 255 / 0.56);
+  --fio: rgb(255 255 255 / 0.14);
+  --fio-forte: rgb(255 255 255 / 0.28);
+  --titulo: #ffffff;
+  --destaque: var(--og-laranja-claro);
+  --destaque-tinta: var(--og-laranja-claro);
+  --codigo-fundo: #012a39;
+}
+
+/* fundo laranja: só peça curta (capa, chamada). Texto em abismo, nunca branco. */
+[data-fundo="laranja"] {
+  --fundo: var(--og-laranja);
+  --superficie: rgb(255 255 255 / 0.18);
+  --superficie-2: rgb(255 255 255 / 0.26);
+  --tinta: var(--og-abismo);
+  --tinta-1: rgb(2 27 36 / 0.92);
+  --tinta-2: rgb(2 27 36 / 0.76);
+  --tinta-3: rgb(2 27 36 / 0.64);
+  --fio: rgb(2 27 36 / 0.16);
+  --fio-forte: rgb(2 27 36 / 0.32);
+  --titulo: var(--og-abismo);
+  --destaque: var(--og-abismo);
+  --destaque-tinta: var(--og-abismo);
+  --acao: var(--og-abismo);
+  --acao-texto: #ffffff;
+  --acao-hover: var(--og-petroleo);
+}
+
+@media (max-width: 720px) {
+  :root {
+    --t-display: 40px; --a-display: 48px;
+    --t-h1: 32px;      --a-h1: 40px;
+    --t-h2: 24px;      --a-h2: 32px;
+    --t-h3: 22px;      --a-h3: 32px;
+    --t-sub: 18px;     --a-sub: 28px;
+    --t-corpo: 16px;   --a-corpo: 24px;
+    --gutter: 16px;
+  }
+}
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--tinta-1);
+  font: 400 var(--t-texto) / var(--a-texto) var(--fonte);
+  -webkit-font-smoothing: antialiased;
+}
+[data-fundo] { background: var(--fundo); color: var(--tinta-1); }
+h1, h2, h3, h4 { color: var(--titulo); margin: 0; text-wrap: balance; letter-spacing: -0.02em; }
+p, li { text-wrap: pretty; }
+p { margin: 0; }
+a { color: var(--destaque-tinta); text-underline-offset: 3px; }
+img { max-width: 100%; display: block; }
+::selection { background: var(--og-laranja); color: var(--og-abismo); }
+:focus-visible { outline: 2px solid var(--og-laranja); outline-offset: 2px; border-radius: 4px; }
+
+.og-display { font-size: var(--t-display); line-height: var(--a-display); font-weight: 600; letter-spacing: -0.035em; }
+.og-h1 { font-size: var(--t-h1); line-height: var(--a-h1); font-weight: 600; letter-spacing: -0.03em; }
+.og-h2 { font-size: var(--t-h2); line-height: var(--a-h2); font-weight: 600; }
+.og-h3 { font-size: var(--t-h3); line-height: var(--a-h3); font-weight: 600; letter-spacing: -0.01em; }
+.og-sub { font-size: var(--t-sub); line-height: var(--a-sub); color: var(--tinta-2); font-weight: 400; }
+.og-corpo { font-size: var(--t-corpo); line-height: var(--a-corpo); }
+.og-pequeno { font-size: var(--t-pequeno); line-height: var(--a-pequeno); color: var(--tinta-2); }
+
+/* o acento: um trecho do título em Fraunces itálica, na cor de destaque */
+.og-acento {
+  font-family: var(--fonte-acento);
+  font-style: italic;
+  font-weight: 400;
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  color: var(--destaque);
+  letter-spacing: -0.01em;
+}
+/* destaque de apoio: peso, nunca itálico no texto corrido */
+.og-forte { font-weight: 700; color: var(--tinta); }
+
+/* rótulo: mono, caixa alta, com o arco do "ò" na frente */
+.og-rotulo {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 500 14px / 24px var(--fonte-mono);
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--destaque-tinta);
+}
+.og-rotulo::before {
+  /* o acento grave do ò: só o arco de cima, inclinado */
+  content: ""; width: 16px; height: 16px; flex: none; margin-right: -4px;
+  border: 3px solid transparent; border-top-color: var(--og-laranja);
+  border-radius: 50%; transform: rotate(-40deg) translate(-2px, 4px);
+}
+.og-rotulo.sem-arco::before { display: none; }
+.og-mono { font-family: var(--fonte-mono); font-size: 14px; }
+.og-num { font-variant-numeric: tabular-nums; }
+
+/* ---------- componentes ---------- */
+
+/* botão */
+.og-botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 24px; border-radius: var(--r-pilula);
+  font: 700 16px / 24px var(--fonte); text-decoration: none; cursor: pointer;
+  border: 2px solid transparent;
+  background: var(--acao); color: var(--acao-texto);
+  transition: background 0.2s var(--mola), transform 0.2s var(--mola);
+}
+.og-botao:hover { background: var(--acao-hover); }
+.og-botao:active { transform: translateY(1px); }
+.og-botao.secundario { background: transparent; color: var(--tinta); border-color: var(--fio-forte); }
+.og-botao.secundario:hover { border-color: var(--tinta); }
+.og-botao.fantasma { background: transparent; color: var(--destaque-tinta); padding: 0 8px; }
+.og-botao.pequeno { min-height: 40px; padding: 0 16px; font-size: 14px; }
+.og-botao .seta {
+  width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--acao-texto); color: var(--acao); margin-right: -12px;
+}
+
+/* etiqueta (status) */
+.og-etiqueta {
+  display: inline-flex; align-items: center; gap: 8px; height: 24px; padding: 0 8px;
+  border-radius: 6px; font: 500 14px / 24px var(--fonte-mono); letter-spacing: 0.02em;
+  background: var(--superficie-2); color: var(--tinta-1); white-space: nowrap;
+}
+.og-etiqueta::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: 0.9; }
+.og-etiqueta.sem-ponto::before { display: none; }
+.og-etiqueta.laranja { background: rgb(255 119 0 / 0.14); color: var(--og-laranja-tinta); }
+.og-etiqueta.positivo { background: rgb(30 142 90 / 0.12); color: var(--og-positivo); }
+.og-etiqueta.negativo { background: rgb(200 55 45 / 0.12); color: var(--og-negativo); }
+.og-etiqueta.neutro { color: var(--tinta-2); }
+[data-fundo="petroleo"] .og-etiqueta.laranja { color: var(--og-laranja-claro); background: rgb(255 138 31 / 0.16); }
+[data-fundo="petroleo"] .og-etiqueta.positivo { color: #5fd39b; background: rgb(95 211 155 / 0.14); }
+[data-fundo="petroleo"] .og-etiqueta.negativo { color: #ff8a80; background: rgb(255 138 128 / 0.14); }
+
+/* cartão */
+.og-cartao {
+  background: var(--superficie); border: 1px solid var(--fio);
+  border-radius: var(--r-cartao); padding: var(--e-3);
+}
+.og-cartao.grande { border-radius: var(--r-grande); padding: var(--e-4); }
+.og-cartao h3 { font-size: 18px; line-height: 24px; font-weight: 700; letter-spacing: 0; }
+.og-cartao p { color: var(--tinta-2); font-size: 16px; line-height: 24px; margin-top: 8px; }
+
+/* número grande (KPI) */
+.og-numero { display: flex; flex-direction: column; gap: 8px; }
+.og-numero .valor {
+  font: 600 48px / 56px var(--fonte); letter-spacing: -0.03em; color: var(--titulo);
+  font-variant-numeric: tabular-nums;
+}
+.og-numero .valor small { font-size: 24px; letter-spacing: -0.01em; color: var(--tinta-2); font-weight: 500; }
+.og-numero .legenda { font-size: 16px; line-height: 24px; color: var(--tinta-2); }
+.og-numero .linha-fina { font: 500 14px / 24px var(--fonte-mono); color: var(--tinta-3); }
+@media (max-width: 720px) { .og-numero .valor { font-size: 40px; line-height: 48px; } }
+
+/* tabela de dados */
+.og-tabela-caixa { overflow-x: auto; border: 1px solid var(--fio); border-radius: var(--r-cartao); background: var(--superficie); }
+.og-tabela { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 24px; color: var(--tinta-1); }
+.og-tabela th {
+  text-align: left; font: 500 14px / 24px var(--fonte-mono); letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--tinta-3); padding: 16px 16px 8px; border-bottom: 1px solid var(--fio); white-space: nowrap;
+}
+.og-tabela td { padding: 16px; border-bottom: 1px solid var(--fio); vertical-align: top; }
+.og-tabela tr:last-child td { border-bottom: 0; }
+.og-tabela .n, .og-tabela th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.og-tabela tfoot td { font-weight: 700; color: var(--tinta); border-top: 2px solid var(--fio-forte); }
+.og-tabela td small { display: block; color: var(--tinta-3); font-size: 14px; }
+
+/* aviso */
+.og-aviso {
+  display: grid; grid-template-columns: 24px 1fr; gap: 16px; padding: 24px;
+  border-radius: var(--r-cartao); background: rgb(255 119 0 / 0.10); color: var(--tinta-1);
+  border: 1px solid rgb(255 119 0 / 0.28);
+}
+.og-aviso .marca { width: 24px; height: 24px; border-radius: 50%; background: var(--og-laranja); color: var(--og-abismo); display: grid; place-items: center; font: 700 14px/1 var(--fonte); }
+.og-aviso strong { color: var(--tinta); }
+.og-aviso.neutro { background: var(--superficie-2); border-color: var(--fio); }
+.og-aviso.neutro .marca { background: var(--og-petroleo); color: #fff; }
+
+/* barras (gráfico simples, sem biblioteca) */
+.og-barras { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; gap: 4px; height: 200px; }
+.og-barras .b { position: relative; background: var(--og-laranja); border-radius: 4px 4px 0 0; min-height: 2px; }
+.og-barras .b.zero { background: var(--fio); }
+.og-barras .b.serie-2 { background: var(--og-petroleo); }
+[data-fundo="petroleo"] .og-barras .b.serie-2 { background: var(--og-ambar); }
+.og-barras .b:hover { filter: brightness(1.08); }
+.og-barras .b span {
+  position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%);
+  font: 500 14px / 16px var(--fonte-mono); color: var(--tinta-2); white-space: nowrap;
+}
+.og-eixo { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; margin-top: 8px; font: 500 14px / 16px var(--fonte-mono); color: var(--tinta-3); }
+.og-eixo span { text-align: center; white-space: nowrap; overflow: visible; }
+/* muitos dias: no celular fica um rótulo a cada quatro */
+@media (max-width: 720px) { .og-eixo.denso span:not(:nth-child(4n+1)) { visibility: hidden; } }
+
+/* linha com fio (no lugar de lista com marcador) */
+.og-linhas { display: grid; }
+.og-linhas > * { padding: 16px 0; border-top: 1px solid var(--fio); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: baseline; }
+.og-linhas > *:last-child { border-bottom: 1px solid var(--fio); }
+.og-linhas .n { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--tinta); }
+
+/* código */
+.og-codigo {
+  position: relative; background: var(--codigo-fundo); border-radius: var(--r-cartao);
+  padding: 24px; font: 400 14px / 24px var(--fonte-mono); color: var(--tinta-1);
+  overflow-x: auto; white-space: pre; margin: 0;
+}
+
+/* grades utilitárias */
+.og-grade { display: grid; gap: var(--e-2); }
+.og-grade.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.og-grade.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.og-grade.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 960px) { .og-grade.c4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .og-grade.c2, .og-grade.c3, .og-grade.c4 { grid-template-columns: minmax(0, 1fr); } }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+</style>
+<style>
+  html { scroll-behavior: smooth; }
+  .faixa { padding: 48px var(--gutter) 128px; position: relative; overflow: hidden; }
+  .faixa .dentro, .corpo { max-width: 1120px; margin: 0 auto; }
+  .faixa img { width: 128px; }
+  .faixa .og-rotulo { margin-top: 48px; }
+  .faixa h1 { margin-top: 8px; max-width: 800px; }
+  .faixa .og-sub { margin-top: 16px; max-width: 720px; }
+  .corpo { padding: 0 var(--gutter) 64px; box-sizing: content-box; }
+  .numeros { margin-top: -80px; position: relative; }
+  .numeros .og-cartao { box-shadow: var(--sombra); }
+  .numeros .valor { font-size: 32px; line-height: 40px; }
+  .numeros .og-cartao.alerta .valor { color: var(--og-laranja-destaque); }
+  .numeros .og-barra { height: 8px; border-radius: 4px; background: var(--fio); overflow: hidden; margin-top: 8px; }
+  .numeros .og-barra i { display: block; height: 100%; background: var(--og-laranja); border-radius: 4px; }
+  .indice { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+  .indice a { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: var(--r-pilula); border: 1px solid var(--fio-forte); color: var(--tinta); font-size: 14px; line-height: 24px; font-weight: 600; text-decoration: none; }
+  .indice a:hover { border-color: var(--tinta); }
+  .sec { padding-top: 64px; scroll-margin-top: 0; }
+  .sec > .og-rotulo { margin-bottom: 8px; }
+  .sec > p.apoio { margin-top: 8px; max-width: 720px; color: var(--tinta-2); font-size: var(--t-corpo); line-height: var(--a-corpo); }
+  .sec > .og-grade, .sec > .og-tabela-caixa, .sec > .og-cartao, .sec > .og-aviso, .sec > .gerador { margin-top: 32px; }
+  .sec h3.og-h3 { margin-top: 48px; }
+  .sec h3.og-h3 + * { margin-top: 16px; }
+  .og-tabela td code { white-space: nowrap; }
+  .og-tabela td.rotulo-linha { font-weight: 700; color: var(--tinta); white-space: nowrap; }
+  .og-tabela code, .og-cartao code, .og-aviso code, p code { font: 500 14px/24px var(--fonte-mono); color: var(--tinta); background: var(--superficie-2); padding: 0 4px; border-radius: 4px; overflow-wrap: anywhere; }
+  .ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .chip-ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex: none; background: rgb(255 119 0 / .12); color: var(--og-laranja-tinta); }
+
+  /* ---------- gerador ---------- */
+  .gerador { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; align-items: start; }
+  .form { padding: 32px; border-radius: var(--r-grande); }
+  .campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+  .campo.cheio { grid-column: 1 / -1; }
+  .campo label { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; font: 700 14px/24px var(--fonte); color: var(--tinta); }
+  .campo label span { font: 500 14px/24px var(--fonte-mono); color: var(--tinta-3); font-weight: 500; }
+  .campo input, .campo select { width: 100%; height: 48px; padding: 0 16px; border: 1px solid var(--fio-forte); border-radius: 8px; background: var(--og-areia); color: var(--tinta); font: 400 16px/24px var(--fonte); -webkit-appearance: none; appearance: none; }
+  /* seletor de canal (no lugar do select do navegador) */
+  .seletor { position: relative; }
+  .seletor-botao { width: 100%; height: 56px; display: flex; align-items: center; gap: 16px; padding: 0 16px 0 8px; border: 1px solid var(--fio-forte); border-radius: 8px; background: var(--og-areia); color: var(--tinta); font: 600 16px/24px var(--fonte); text-align: left; cursor: pointer; transition: border-color .2s var(--mola), background .2s var(--mola); }
+  .seletor-botao:hover { border-color: var(--tinta-3); }
+  .seletor-botao:focus-visible, .seletor-botao[aria-expanded="true"] { outline: 2px solid var(--og-laranja); outline-offset: 0; border-color: transparent; background: #fff; border-radius: 8px; }
+  .seletor-botao .nome { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .seletor-botao .sm, .opcao .sm { font: 500 14px/24px var(--fonte-mono); color: var(--tinta-3); white-space: nowrap; }
+  .seletor-botao .abre { width: 20px; height: 20px; color: var(--tinta-2); transition: transform .3s var(--mola); }
+  .seletor-botao[aria-expanded="true"] .abre { transform: rotate(180deg); }
+  .mini-ic { width: 40px; height: 40px; border-radius: 8px; display: grid; place-items: center; flex: none; background: rgb(255 119 0 / .12); color: var(--og-laranja-tinta); }
+  .seletor-lista { position: absolute; z-index: 20; top: calc(100% + 8px); left: 0; right: 0; max-height: 432px; overflow: auto; padding: 8px; background: #fff; border: 1px solid var(--fio); border-radius: 16px; box-shadow: 0 24px 56px rgb(2 27 36 / .18); outline: none; }
+  .seletor-lista .grupo-rot { padding: 8px 8px 4px; font: 500 14px/24px var(--fonte-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-3); }
+  .seletor-lista .grupo-rot:not(:first-child) { margin-top: 8px; border-top: 1px solid var(--fio); padding-top: 16px; }
+  .opcao { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto 20px; gap: 16px; align-items: center; padding: 8px; border-radius: 8px; cursor: pointer; }
+  .opcao b { display: block; font-size: 16px; line-height: 24px; font-weight: 600; color: var(--tinta); }
+  .opcao.ativa { background: var(--og-areia); }
+  .opcao .ok { width: 20px; height: 20px; color: var(--og-laranja); stroke-width: 2.5; visibility: hidden; }
+  .opcao[aria-selected="true"] .ok { visibility: visible; }
+  .opcao[aria-selected="true"] .mini-ic { background: var(--og-laranja); color: var(--og-abismo); }
+  .campo input:focus, .campo select:focus { outline: 2px solid var(--og-laranja); outline-offset: 0; border-color: transparent; background-color: #fff; }
+  .campo small { display: block; margin-top: 8px; font-size: 14px; line-height: 24px; color: var(--tinta-3); }
+  /* WhatsApp do comercial: mensagem e tag (19/11) */
+  .atalho { margin-top: 8px; padding: 0; border: 0; background: none; color: var(--og-laranja-tinta); font: 600 14px/24px var(--fonte); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .bloco-wpp { display: grid; gap: 24px; padding-top: 24px; border-top: 1px solid var(--fio); }
+  .bloco-wpp[hidden] { display: none; }
+  .bloco-wpp > * { min-width: 0; }
+  .bloco-wpp .cab-wpp { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .bloco-wpp .cab-wpp b { display: block; font-size: 18px; line-height: 24px; color: var(--tinta); }
+  .bloco-wpp .cab-wpp p { margin: 0; font-size: 14px; line-height: 24px; color: var(--tinta-2); }
+  /* seletor da mensagem: nome em cima, frase embaixo (quebra linha, nunca vaza) */
+  .seletor-msg-botao { height: auto; min-height: 56px; padding: 8px 16px; }
+  .seletor-msg-botao .nome b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .seletor-msg-botao .nome small { display: block; margin: 0; font: 400 14px/24px var(--fonte); color: var(--tinta-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .opcao-msg { grid-template-columns: minmax(0, 1fr) 20px; padding: 8px 16px; }
+  .opcao-msg .frase { display: block; font-size: 14px; line-height: 24px; color: var(--tinta-2); }
+  .chip-canal { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: var(--r-pilula); background: rgb(255 119 0 / .12); color: var(--og-laranja-tinta); font: 600 14px/24px var(--fonte); vertical-align: top; }
+  .opcao-msg[aria-selected="true"] .ok { visibility: visible; }
+  .campo textarea { width: 100%; min-height: 96px; margin-top: 8px; padding: 12px 16px; border: 1px solid var(--fio-forte); border-radius: 8px; background: var(--og-areia); color: var(--tinta); font: 400 16px/24px var(--fonte); resize: vertical; box-sizing: border-box; }
+  .campo textarea:focus { outline: 2px solid var(--og-laranja); outline-offset: 0; border-color: transparent; background-color: #fff; }
+  .salvo { font-size: 14px; line-height: 24px; color: rgb(255 255 255 / .8); }
+  .salvo:empty { display: none; }
+  .salvo button { margin-left: 8px; padding: 0; border: 0; background: none; color: var(--og-laranja-claro); font: 600 14px/24px var(--fonte); text-decoration: underline; cursor: pointer; }
+  .links-wpp .og-linhas > * { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; }
+  .links-wpp .msg { display: block; color: var(--tinta); font-size: 16px; line-height: 24px; }
+  .links-wpp small { display: block; font-size: 14px; line-height: 24px; color: var(--tinta-3); }
+  .links-wpp .tag { font: 500 14px/24px var(--fonte-mono); color: var(--og-laranja-tinta); }
+  .links-wpp .usos { font: 600 14px/24px var(--fonte-mono); color: var(--tinta-2); white-space: nowrap; }
+
+  .saida { position: sticky; top: 24px; padding: 24px; border-radius: var(--r-grande); display: grid; gap: 16px; }
+  .saida .og-rotulo { margin: 0; }
+  .link-pronto { min-height: 120px; padding: 16px; border-radius: 12px; background: rgb(2 27 36 / .4); font: 400 14px/24px var(--fonte-mono); color: rgb(255 255 255 / .88); overflow-wrap: anywhere; word-break: break-all; }
+  .link-pronto b { color: var(--og-laranja-claro); font-weight: 500; }
+  .link-pronto i { color: rgb(255 255 255 / .48); font-style: normal; }
+  .link-pronto.vazio { color: rgb(255 255 255 / .48); }
+  .botoes { display: flex; flex-wrap: wrap; gap: 8px; }
+  .botoes .og-botao { cursor: pointer; }
+  .og-botao.secundario { color: #fff; border-color: rgb(255 255 255 / .28); }
+  .og-botao.secundario:hover { border-color: #fff; }
+  .avisos { display: grid; gap: 8px; }
+  .avisos:empty { display: none; }
+  .avisos p { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 8px; font-size: 14px; line-height: 24px; color: rgb(255 255 255 / .8); }
+  .avisos p::before { content: "!"; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--og-laranja); color: var(--og-abismo); font: 700 14px/1 var(--fonte); }
+  .avisos p.ok::before { content: "✓"; background: #5fd39b; }
+  .partes { display: grid; gap: 8px; }
+  .partes div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 8px; font: 500 14px/24px var(--fonte-mono); }
+  .partes dt { color: rgb(255 255 255 / .56); }
+  .partes dd { margin: 0; color: #fff; overflow-wrap: anywhere; }
+  .partes dd.falta { color: rgb(255 255 255 / .32); }
+
+  .todos { padding: 0; overflow: hidden; }
+  .todos .cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 24px 16px; }
+  .todos .cab h3 { font-size: 22px; line-height: 32px; font-weight: 600; }
+  .todos .cab p { margin: 0; font-size: 14px; color: var(--tinta-3); }
+  .linha-canal { display: grid; grid-template-columns: 40px 200px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 16px 24px; border-top: 1px solid var(--fio); }
+  .linha-canal .chip-ic { width: 40px; height: 40px; }
+  .linha-canal b { display: block; font-size: 16px; line-height: 24px; color: var(--tinta); }
+  .linha-canal span.sm { font: 500 14px/24px var(--fonte-mono); color: var(--tinta-3); }
+  .linha-canal code.url { display: block; background: none; padding: 0; font: 400 14px/24px var(--fonte-mono); color: var(--tinta-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .copiar { height: 40px; padding: 0 16px; border-radius: var(--r-pilula); border: 1px solid var(--fio-forte); background: transparent; color: var(--tinta); font: 600 14px/24px var(--fonte); cursor: pointer; white-space: nowrap; }
+  .copiar:hover { border-color: var(--tinta); }
+  .copiar.feito { background: var(--og-positivo); border-color: var(--og-positivo); color: #fff; }
+
+  .historico .og-linhas > * { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .historico code { display: block; background: none !important; padding: 0 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--tinta-2) !important; }
+  .historico small { display: block; font-size: 14px; line-height: 24px; color: var(--tinta-3); }
+
+  /* ---------- campos e regras ---------- */
+  .campo-card { padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+  .campo-card .topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .campo-card .nome { font: 600 18px/24px var(--fonte-mono); color: var(--og-petroleo); }
+  .campo-card h3 { font-size: 22px !important; line-height: 32px !important; font-weight: 600 !important; }
+  .campo-card .ex { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 16px; }
+  .campo-card .ex code { background: var(--og-areia); }
+  .campo-card.escuro { background: var(--og-petroleo); border-color: transparent; }
+  .campo-card.escuro h3, .campo-card.escuro .nome { color: #fff; }
+  .campo-card.escuro p { color: rgb(255 255 255 / .72); }
+  .campo-card.escuro code { background: rgb(255 255 255 / .1); color: #fff; }
+
+  .regra { padding: 24px; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .regra h3 { font-size: 18px !important; line-height: 28px !important; }
+  .regra .dado { display: inline-block; margin-top: 16px; font: 500 14px/24px var(--fonte-mono); color: var(--og-laranja-tinta); }
+
+  .codigo-meta { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 24px; border-radius: var(--r-cartao); background: var(--og-petroleo); }
+  .codigo-meta code { font: 400 16px/28px var(--fonte-mono); color: #fff; overflow-wrap: anywhere; background: none; padding: 0; }
+  .codigo-meta code b { color: var(--og-laranja-claro); font-weight: 500; }
+  .codigo-meta .copiar { color: #fff; border-color: rgb(255 255 255 / .28); }
+
+  /* ---------- dados ---------- */
+  .grafico { padding: 32px; }
+  .grafico .legenda { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; font-size: 14px; line-height: 24px; color: var(--tinta-2); }
+  .grafico .legenda span { display: inline-flex; align-items: center; gap: 8px; }
+  .grafico .legenda i { width: 12px; height: 12px; border-radius: 3px; }
+  .colunas-mes { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 8px; align-items: end; height: 240px; border-bottom: 1px solid var(--fio-forte); }
+  .colunas-mes .col { position: relative; display: flex; flex-direction: column-reverse; height: 100%; justify-content: flex-start; }
+  .colunas-mes .col i { display: block; width: 100%; }
+  .colunas-mes .col i:first-child { border-radius: 0 0 2px 2px; }
+  .colunas-mes .col i:last-of-type { border-radius: 6px 6px 0 0; }
+  .colunas-mes .col span { position: absolute; left: 50%; transform: translateX(-50%); font: 500 14px/24px var(--fonte-mono); color: var(--tinta); white-space: nowrap; }
+  .eixo-mes { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 8px; margin-top: 8px; font: 500 14px/24px var(--fonte-mono); color: var(--tinta-3); text-align: center; }
+  .s-pc { background: var(--og-laranja); } .s-ddt { background: var(--og-petroleo); } .s-out { background: var(--fio-forte); }
+  .barrinha { display: inline-block; vertical-align: middle; width: 96px; height: 8px; border-radius: 4px; background: var(--fio); overflow: hidden; margin-right: 8px; }
+  .barrinha i { display: block; height: 100%; background: var(--og-laranja); }
+  .og-tabela .n { white-space: nowrap; }
+
+  .passos-envio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .passos-envio .og-cartao { padding: 24px; }
+  .passos-envio .nn { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--og-laranja); color: var(--og-abismo); font: 700 18px/1 var(--fonte); margin-bottom: 24px; }
+  .passos-envio h3 { font-size: 22px !important; line-height: 32px !important; font-weight: 600 !important; }
+
+  .rodape-fonte { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--fio); font-size: 14px; line-height: 24px; color: var(--tinta-3); }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 24px); opacity: 0; pointer-events: none; padding: 8px 24px; border-radius: var(--r-pilula); background: var(--og-abismo); color: #fff; font: 600 14px/24px var(--fonte); transition: opacity .3s var(--mola), transform .3s var(--mola); z-index: 50; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 960px) {
+    .gerador { grid-template-columns: minmax(0, 1fr); }
+    .saida { position: static; }
+    .linha-canal { grid-template-columns: 40px minmax(0, 1fr) auto; }
+    .linha-canal code.url { grid-column: 2 / -1; grid-row: 2; }
+    .passos-envio { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 720px) {
+    .faixa { padding-bottom: 96px; }
+    .faixa .og-rotulo { margin-top: 32px; }
+    .numeros { margin-top: -64px; }
+    .form { padding: 24px 16px; }
+    .campos { grid-template-columns: minmax(0, 1fr); }
+    .saida { padding: 16px; }
+    .botoes .og-botao { width: 100%; }
+    .linha-canal { padding: 16px; gap: 8px 16px; }
+    .todos .cab { padding: 16px; }
+    .partes div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .seletor-botao .sm { display: none; }
+    .opcao { grid-template-columns: 40px minmax(0, 1fr) 20px; gap: 8px 16px; }
+    .opcao .sm { grid-column: 2; grid-row: 2; margin-top: -8px; }
+    .opcao .ok { grid-column: 3; grid-row: 1 / 3; }
+    .opcao-msg { grid-template-columns: minmax(0, 1fr) 20px; padding: 8px; }
+    .opcao-msg .ok { grid-column: 2; grid-row: 1; }
+    .seletor-msg-botao .nome small { white-space: normal; }
+    .codigo-meta { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+    .codigo-meta code { font-size: 14px; line-height: 24px; }
+    .grafico { padding: 16px; }
+    .colunas-mes, .eixo-mes { gap: 4px; }
+    .colunas-mes { height: 200px; }
+    .colunas-mes .col span { display: none; }
+    .colunas-mes .col.topo-3 span { display: block; }
+    .eixo-mes { font-size: 14px; }
+    .og-tabela thead { display: none; }
+    .og-tabela, .og-tabela tbody, .og-tabela tr, .og-tabela td { display: block; }
+    .og-tabela tr { padding: 16px; border-bottom: 1px solid var(--fio); }
+    .og-tabela tr:last-child { border-bottom: 0; }
+    .og-tabela td, .og-tabela tr:last-child td { padding: 0; border: 0; text-align: left !important; }
+    .og-tabela td + td { margin-top: 8px; color: var(--tinta-2); }
+    .og-tabela td.rotulo-linha { white-space: normal; }
+  }
+</style>
+<style>
+  /* sem os cartões de número, o topo fecha sem a sobra que eles cobriam */
+  .faixa { padding-bottom: 64px; }
+  @media (max-width: 720px) { .faixa { padding-bottom: 48px; } }
+</style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 0 1-12.3 7.6L3.5 20.5l1-4.5A8.5 8.5 0 1 1 20.5 12z"/></symbol>
+    <symbol id="i-robo" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></symbol>
+    <symbol id="i-email" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></symbol>
+    <symbol id="i-grupo" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2 .8 3.5 2.8 3.5 5.5"/></symbol>
+    <symbol id="i-pessoa" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/></symbol>
+    <symbol id="i-alvo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-raio" viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11l-1 8.5 8.5-11.5H12z"/></symbol>
+    <symbol id="i-texto" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></symbol>
+    <symbol id="i-igual" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14"/></symbol>
+    <symbol id="i-etiqueta" viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol>
+    <symbol id="i-carrinho" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11.5l2-8H6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-abre" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-lapis" viewBox="0 0 24 24"><path d="M15 4l5 5L9 20H4v-5z"/><path d="M13 6l5 5"/></symbol>
+  </svg>
+
+  <header class="faixa" data-fundo="petroleo">
+    <div class="dentro">
+      <img src="orgao-no-escuro.webp" alt="òrgão.cc">
+      <span class="og-rotulo">Ferramenta</span>
+      <h1 class="og-h1">Gerador de UTM: <span class="og-acento">toda venda com origem</span></h1>
+      <p class="og-sub">Cola o link de qualquer página (vendas, captura, webinar), escolhe o canal e copia o link pronto. Vale pro Programa Conceber, pro Detox da Tentante, pro Jejum e pro que vier.</p>
+    </div>
+  </header>
+
+  <main class="corpo">
+    
+
+    <nav class="indice" aria-label="Seções">
+      <a href="#gerador">Gerador</a>
+      <a href="#campos">Os cinco campos</a>
+      <a href="#regras">As regras</a>
+      <a href="#canais">Canal por canal</a>
+      <a href="#meta">Meta Ads</a>
+      
+      <a href="#antes">Antes de mandar</a>
+    </nav>
+
+    <!-- 1 · gerador -->
+    <section class="sec" id="gerador">
+      <span class="og-rotulo">1 · Gerador</span>
+      <h2 class="og-h2">Cola o link, escolhe o canal, <span class="og-acento">copia</span></h2>
+      <p class="apoio">Ele escreve do jeito certo sozinho: minúscula, sem acento, sem espaço, tira UTM velha que já estiver no link e emenda com o <code>?</code> ou o <code>&amp;</code> que o link pedir.</p>
+
+      <div class="gerador">
+        <form class="og-cartao form" id="form" onsubmit="return false" autocomplete="off">
+          <div class="campos">
+            <div class="campo cheio">
+              <label for="g-pagina">Link da página <span>vendas, captura, webinar...</span></label>
+              <input id="g-pagina" type="url" inputmode="url" placeholder="https://p.grupoconceber.com/pc-lps/">
+              <small>O link da página, nunca o do checkout.</small>
+              <button type="button" class="atalho" id="atalho-wpp">Link pro WhatsApp do comercial</button>
+            </div>
+            <div class="campo cheio">
+              <label id="rot-canal"><b id="rot-canal-txt">Canal</b> <span>utm_source + utm_medium</span></label>
+              <input type="hidden" id="g-canal" value="ig-bio">
+              <div class="seletor" id="seletor">
+                <button type="button" class="seletor-botao" id="g-canal-botao" aria-haspopup="listbox" aria-expanded="false" aria-controls="g-canal-lista" aria-labelledby="rot-canal g-canal-botao"></button>
+                <div class="seletor-lista" id="g-canal-lista" role="listbox" tabindex="-1" aria-labelledby="rot-canal" hidden></div>
+              </div>
+            </div>
+            <div class="campo">
+              <label for="g-campanha">Lançamento <span>utm_campaign</span></label>
+              <input id="g-campanha" type="text" placeholder="pct33, ddt-t58, black_friday_2026">
+              <small>Um nome por lançamento, igual em todo canal.</small>
+            </div>
+            <div class="campo">
+              <label for="g-term">Peça ou pessoa <span>utm_term</span></label>
+              <input id="g-term" type="text" placeholder="story-17-11, live-21-10">
+              <small id="ajuda-term">Recomendado. É o que separa uma peça da outra.</small>
+            </div>
+            <div class="campo cheio">
+              <label for="g-content">Variação <span>utm_content · opcional</span></label>
+              <input id="g-content" type="text" placeholder="versao-b, botao-topo, grupo-a">
+            </div>
+            <div class="campo cheio bloco-wpp" id="bloco-wpp" hidden>
+              <div class="cab-wpp"><span class="mini-ic"><svg class="ic"><use href="#i-chat"/></svg></span><div><b>WhatsApp do comercial</b><p>A lead abre o WhatsApp com esta mensagem já escrita. Quando ela manda, o Unnichat põe a tag sozinho.</p></div></div>
+              <div>
+                <label id="rot-msg">Mensagem que a lead manda <span>vai pronta</span></label>
+                <div class="seletor" id="seletor-msg">
+                  <button type="button" class="seletor-botao seletor-msg-botao" id="g-msg-botao" aria-haspopup="listbox" aria-expanded="false" aria-controls="g-msg-lista" aria-labelledby="rot-msg g-msg-botao"></button>
+                  <div class="seletor-lista" id="g-msg-lista" role="listbox" tabindex="-1" aria-labelledby="rot-msg" hidden></div>
+                </div>
+                <textarea id="g-msg" rows="3" placeholder="Olá! Vim do grupo da Black Friday e quero saber mais sobre o Programa Conceber."></textarea>
+                <small>Pode mudar o texto à vontade. Cada mensagem diferente vira uma origem diferente.</small>
+              </div>
+              <div>
+                <label for="g-tag">Tag no Unnichat <span>conexão Comercial</span></label>
+                <input id="g-tag" type="text" list="tags-salvas" placeholder="[WPP] [PC] GRUPO BLACK FRIDAY">
+                <datalist id="tags-salvas"></datalist>
+                <small id="g-tag-ajuda">Sempre começa com [WPP], pra saber que veio do link do comercial (se faltar, entra sozinho). Se a tag não existir no Unnichat, ela é criada na primeira mensagem.</small>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <aside class="saida" data-fundo="petroleo" aria-live="polite">
+          <span class="og-rotulo">Link pronto</span>
+          <div class="link-pronto vazio" id="saida">Cola o link da página pra começar.</div>
+          <div class="botoes">
+            <button class="og-botao" type="button" id="copiar">Copiar link</button>
+            <button class="og-botao secundario" type="button" id="copiar-params">Só os parâmetros</button>
+          </div>
+          <div class="salvo" id="salvo" role="status"></div>
+          <div class="avisos" id="avisos"></div>
+          <dl class="partes" id="partes"></dl>
+        </aside>
+      </div>
+
+      <div class="links-wpp" id="links-wpp-caixa" hidden>
+        <h3 class="og-h3">Mensagens do WhatsApp já salvas</h3>
+        <p class="og-pequeno" style="margin-top:8px">Cada frase com a tag que ela dá no Unnichat e quantas conversas já chegaram por ela.</p>
+        <div class="og-linhas" id="links-wpp" style="margin-top:16px"></div>
+      </div>
+
+      <div class="og-cartao todos" style="margin-top:16px">
+        <div class="cab">
+          <div><h3>A mesma página, <span class="og-acento">em todos os canais</span></h3><p>Um link por canal, com o lançamento de cima. Copia o de cada lugar.</p></div>
+        </div>
+        <div id="todos"></div>
+      </div>
+
+      <div class="historico" id="historico-caixa" hidden>
+        <h3 class="og-h3">Os últimos que você copiou</h3>
+        <div class="og-linhas" id="historico"></div>
+        <p class="og-pequeno" style="margin-top:8px">Fica só neste navegador.</p>
+      </div>
+    </section>
+
+    <!-- 2 · campos -->
+    <section class="sec" id="campos">
+      <span class="og-rotulo">2 · Os cinco campos</span>
+      <h2 class="og-h2">Cada campo responde <span class="og-acento">uma pergunta</span></h2>
+      <p class="apoio">Se a resposta não cabe na pergunta, é o campo errado. Três são obrigatórios; os outros dois detalham.</p>
+      <div class="og-grade c3">
+        <div class="og-cartao campo-card"><div class="topo"><span class="nome">utm_source</span><span class="og-etiqueta positivo">obrigatório</span></div><h3>Por onde a pessoa chegou?</h3><p>O canal.</p><div class="ex"><code>instagram</code><code>manychat</code><code>unnichat</code><code>sendflow</code><code>mautic</code><code>comercial</code></div></div>
+        <div class="og-cartao campo-card"><div class="topo"><span class="nome">utm_medium</span><span class="og-etiqueta positivo">obrigatório</span></div><h3>De que jeito, dentro do canal?</h3><p>O formato.</p><div class="ex"><code>bio</code><code>stories</code><code>reels</code><code>direct</code><code>whatsapp</code><code>grupo</code></div></div>
+        <div class="og-cartao campo-card"><div class="topo"><span class="nome">utm_campaign</span><span class="og-etiqueta positivo">obrigatório</span></div><h3>Qual lançamento?</h3><p>Um nome só, igual em todo canal, do primeiro story ao último e-mail.</p><div class="ex"><code>pct33</code><code>ddt-t58</code><code>black_friday_2026</code></div></div>
+        <div class="og-cartao campo-card"><div class="topo"><span class="nome">utm_term</span><span class="og-etiqueta laranja">recomendado</span></div><h3>Qual peça ou qual pessoa?</h3><p>Sem ele, todos os stories do lançamento viram uma linha só.</p><div class="ex"><code>story-17-11</code><code>live-21-10</code><code>gabriel</code><code>quero</code></div></div>
+        <div class="og-cartao campo-card"><div class="topo"><span class="nome">utm_content</span><span class="og-etiqueta neutro">opcional</span></div><h3>Qual variação da peça?</h3><p>Quando a mesma peça sai em mais de uma versão.</p><div class="ex"><code>versao-b</code><code>botao-topo</code><code>grupo-a</code></div></div>
+        <div class="og-cartao campo-card"><div class="topo"><span class="nome">vk_source</span><span class="og-etiqueta neutro">automático</span></div><h3>Pra VK Metrics separar a origem</h3><p>O gerador põe sozinho pelo canal: <code>organic_bio</code>, <code>organic_email</code>, <code>organic_manychat</code> e assim por diante. No tráfego pago vai <code>paid_metaads</code>, junto com o <code>vk_ad_id</code>.</p></div>
+        <div class="og-cartao campo-card escuro"><div class="topo"><span class="nome">como escrever</span></div><h3>Minúscula, sem acento, sem espaço</h3><p>Espaço vira hífen. O gerador já faz isso, mas vale pra quem escreve à mão.</p><div class="ex"><code>ddt-t58</code><code>story-17-11</code></div></div>
+      </div>
+    </section>
+
+    <!-- 3 · regras -->
+    <section class="sec" id="regras">
+      <span class="og-rotulo">3 · As regras</span>
+      <h2 class="og-h2">Seis regras, cada uma <span class="og-acento">com o erro que ela evita</span></h2>
+      <div class="og-grade c3">
+        <div class="og-cartao regra"><span class="chip-ic"><svg class="ic"><use href="#i-carrinho"/></svg></span><div><h3>Sempre o link da página, nunca o do checkout</h3><p>A Dash descobre a origem pelo cadastro que a pessoa faz na página. Link direto pro checkout não tem cadastro, e a venda sai "(sem atribuição)".</p></div></div>
+        <div class="og-cartao regra"><span class="chip-ic"><svg class="ic"><use href="#i-igual"/></svg></span><div><h3>Mesma grafia sempre</h3><p>Pra Dash, <code>Instagram</code> e <code>instagram</code> são dois canais. Copia do gerador, não escreve de cabeça.</p><span class="dado">o Instagram chegou escrito de 7 jeitos</span></div></div>
+        <div class="og-cartao regra"><span class="chip-ic"><svg class="ic"><use href="#i-etiqueta"/></svg></span><div><h3>Um lançamento, um nome de campanha</h3><p>Decidido antes de abrir a captação e usado em todo canal.</p><span class="dado"><code>PC-LPS</code> e <code>pc-lps</code> no mesmo período</span></div></div>
+        <div class="og-cartao regra"><span class="chip-ic"><svg class="ic"><use href="#i-link"/></svg></span><div><h3>Nunca endereço de site dentro da UTM</h3><p>O canal é um nome curto da lista, não o link de onde a pessoa veio.</p></div></div>
+        <div class="og-cartao regra"><span class="chip-ic"><svg class="ic"><use href="#i-lapis"/></svg></span><div><h3>Não renomear anúncio que já está rodando</h3><p>A Dash casa o anúncio com o cadastro pelo nome. Renomeou, os cadastros antigos ficam órfãos.</p></div></div>
+        <div class="og-cartao regra"><span class="chip-ic"><svg class="ic"><use href="#i-raio"/></svg></span><div><h3>Canal novo entra no gerador antes de ser usado</h3><p>Lugar que ainda não está na lista: chama o Luan, o nome é criado e entra aqui. Assim ninguém inventa grafia.</p><span class="dado">a lista do gerador é a oficial</span></div></div>
+      </div>
+    </section>
+
+    <!-- 4 · canais -->
+    <section class="sec" id="canais">
+      <span class="og-rotulo">4 · Canal por canal</span>
+      <h2 class="og-h2">O que vai em <span class="og-acento">cada lugar</span></h2>
+      <p class="apoio">É a lista que o gerador usa. O <code>utm_term</code> sugerido é o que separa uma peça da outra dentro do mesmo canal.</p>
+      <div class="og-tabela-caixa">
+        <table class="og-tabela">
+          <thead><tr><th>Canal</th><th>utm_source</th><th>utm_medium</th><th>utm_term sugerido</th><th>Atenção</th></tr></thead>
+          <tbody id="tabela-canais"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5 · meta -->
+    <section class="sec" id="meta">
+      <span class="og-rotulo">5 · Meta Ads</span>
+      <h2 class="og-h2">No anúncio, o padrão <span class="og-acento">já está certo</span></h2>
+      <p class="apoio">O link do anúncio fica limpo. Isto vai no campo "Parâmetros de URL", no nível do anúncio. O Meta troca as chaves pelos nomes da campanha, do conjunto e do anúncio.</p>
+      <div class="codigo-meta" style="margin-top:32px">
+        <code id="meta-params"><b>utm_source</b>=facebookads&amp;<b>utm_medium</b>={{adset.name}}&amp;<b>utm_campaign</b>={{campaign.name}}&amp;<b>utm_term</b>={{ad.name}}&amp;<b>utm_content</b>={{placement}}&amp;<b>vk_ad_id</b>={{ad.id}}&amp;<b>vk_source</b>=paid_metaads</code>
+        <button class="copiar" type="button" data-copia="utm_source=facebookads&amp;utm_medium={{adset.name}}&amp;utm_campaign={{campaign.name}}&amp;utm_term={{ad.name}}&amp;utm_content={{placement}}&amp;vk_ad_id={{ad.id}}&amp;vk_source=paid_metaads">Copiar</button>
+      </div>
+      <div class="og-grade c2" style="margin-top:16px">
+        <div class="og-aviso"><span class="marca">!</span><div><strong>Post impulsionado pelo app do Instagram não troca as chaves.</strong> Chegaram cadastros com <code>{{campaign.name}}</code> escrito ao pé da letra. Nesse caso, gera o link aqui no gerador, com o nome escrito.</div></div>
+        <div class="og-aviso neutro"><span class="marca">i</span><div><strong>No Meta o nome pode ter barra e maiúscula.</strong> A Dash compara com o nome do Meta, então ali vale o nome como está. A regra de minúscula é pros links feitos à mão.</div></div>
+      </div>
+    </section>
+
+    
+
+    <!-- 7 · antes de mandar -->
+    <section class="sec" id="antes">
+      <span class="og-rotulo">6 · Antes de mandar</span>
+      <h2 class="og-h2">Três minutos <span class="og-acento">antes de distribuir</span></h2>
+      <div class="passos-envio" style="margin-top:32px">
+        <div class="og-cartao"><span class="nn">1</span><h3>Abre o link numa aba anônima</h3><p>A página carrega e o endereço continua com os <code>utm_</code> no fim. Se o endereço limpou, algo redirecionou e a marca se perdeu.</p></div>
+        <div class="og-cartao"><span class="nn">2</span><h3>Clica no botão de compra</h3><p>Abre o formulário de nome, e-mail e WhatsApp. É ele que grava a origem. Não precisa preencher.</p></div>
+        <div class="og-cartao"><span class="nn">3</span><h3>Confere na aba Leads da Dash</h3><p>Filtra pelo <code>utm_term</code> que você criou. Os cadastros daquele link aparecem em poucos minutos.</p></div>
+      </div>
+    </section>
+
+    
+  </main>
+
+  <div class="toast" id="toast" role="status">Copiado</div>
+
+<script>
+(function () {
+  var CANAIS = [
+    { id: 'ig-bio', vk: 'organic_bio', nome: 'Instagram · link da bio', s: 'instagram', m: 'bio', ic: 'insta', term: '', nota: 'Um link fixo; muda só na troca de lançamento' },
+    { id: 'ig-stories', vk: 'organic_stories', nome: 'Instagram · stories', s: 'instagram', m: 'stories', ic: 'insta', term: 'story-17-11', nota: 'A data do story no utm_term' },
+    { id: 'ig-post', vk: 'organic_post', nome: 'Instagram · post ou reels', s: 'instagram', m: 'post', ic: 'insta', term: 'post-17-11', nota: 'Reels: troca post por reels' },
+    { id: 'ig-direct', vk: 'organic_direct', nome: 'Instagram · direct', s: 'instagram', m: 'direct', ic: 'insta', term: 'nome-de-quem-mandou', nota: 'Mensagem mandada à mão' },
+    { id: 'manychat', vk: 'organic_manychat', nome: 'ManyChat', s: 'manychat', m: 'direct', ic: 'robo', term: 'palavra-chave', nota: 'A palavra-chave da automação no utm_term' },
+    { id: 'unnichat', vk: 'organic_unnichat', nome: 'Unnichat · disparo', s: 'unnichat', m: 'whatsapp', ic: 'chat', term: 'disparo-17-11', nota: 'Com dois enes: unichat é outro canal' },
+    { id: 'sendflow', vk: 'organic_sendflow', nome: 'Grupos · Sendflow', s: 'sendflow', m: 'grupo', ic: 'grupo', term: 'live-17-11', nota: 'Aviso de live também entra aqui' },
+    { id: 'comercial', vk: 'organic_comercial', nome: 'Comercial · vendedor', s: 'comercial', m: 'whatsapp', ic: 'pessoa', term: 'nome-do-vendedor', nota: 'Link da página, nunca o checkout' },
+    { id: 'suporte', vk: 'organic_suporte', nome: 'Suporte', s: 'suporte', m: 'whatsapp', ic: 'pessoa', term: 'nome-de-quem-mandou', nota: '' },
+    { id: 'mautic', vk: 'organic_email', nome: 'E-mail · Mautic', s: 'mautic', m: 'email', ic: 'email', term: 'nome-do-email', nota: 'O Mautic já põe sozinho no envio: no e-mail vai o link limpo' },
+    { id: 'youtube', vk: 'organic_youtube', nome: 'YouTube', s: 'youtube', m: 'video', ic: 'play', term: 'nome-do-video', nota: 'Descrição ou comentário fixado' },
+    { id: 'parceiro', vk: 'organic_parceiro', nome: 'Parceiro ou indicação', s: 'parceiro', m: 'indicacao', ic: 'pessoa', term: 'nome-do-parceiro', nota: '' }
+  ];
+  var $ = function (id) { return document.getElementById(id); };
+  var pagina = $('g-pagina'), canal = $('g-canal'), campanha = $('g-campanha'), term = $('g-term'), content = $('g-content');
+  var saida = $('saida'), avisos = $('avisos'), partes = $('partes'), todos = $('todos');
+
+  // ---------- WhatsApp do comercial (p.grupoconceber.com/wpp/), pedido da Bruna em 19/11 ----------
+  // A mensagem vai no link (msg=) e o n8n guarda frase + tag: quando a lead manda, o Unnichat ganha a tag.
+  // As frases são as mesmas da página /wpp/ (orgao-pages/wpp/index.html): mudou lá, muda aqui.
+  var WPP_PAGINA = 'https://p.grupoconceber.com/wpp/';
+  var N8N = 'https://n8n.orgao.cc/webhook/';
+  var FRASE = {
+    'ig-bio': 'Olá! Vim pelo link da bio e quero saber mais sobre o Programa Conceber.',
+    'ig-stories': 'Olá! Vi nos stories e quero saber mais sobre o Programa Conceber.',
+    'ig-post': 'Olá! Vi um post no Instagram e quero saber mais sobre o Programa Conceber.',
+    'ig-direct': 'Olá! Vim pelo direct do Instagram e quero saber mais sobre o Programa Conceber.',
+    'manychat': 'Olá! Vim pelo direct do Instagram e quero saber mais sobre o Programa Conceber.',
+    'unnichat': 'Olá! Recebi a mensagem de vocês e quero saber mais sobre o Programa Conceber.',
+    'sendflow': 'Olá! Vim do grupo do Conceber e quero saber mais sobre o Programa Conceber.',
+    'sendflow-black': 'Olá! Vim do grupo da Black Friday e quero saber mais sobre o Programa Conceber.',
+    'mautic': 'Olá! Recebi o e-mail de vocês e quero saber mais sobre o Programa Conceber.',
+    'youtube': 'Olá! Vi o vídeo no YouTube e quero saber mais sobre o Programa Conceber.',
+    'parceiro': 'Olá! Vim por indicação e quero saber mais sobre o Programa Conceber.',
+    'anuncio': 'Olá! Vi o anúncio e quero saber mais sobre o Programa Conceber.',
+    'geral': 'Olá! Quero saber mais sobre o Programa Conceber.'
+  };
+  var SUGESTOES = [['sendflow-black', 'Grupo da Black Friday'], ['sendflow', 'Grupo do Conceber'], ['ig-stories', 'Stories'], ['ig-bio', 'Link da bio'], ['ig-post', 'Post ou reels'], ['ig-direct', 'Direct do Instagram'], ['unnichat', 'Disparo no WhatsApp'], ['mautic', 'E-mail'], ['youtube', 'YouTube'], ['parceiro', 'Indicação'], ['anuncio', 'Anúncio']];
+  var TAG_CANAL = { 'ig-bio': 'BIO', 'ig-stories': 'STORIES', 'ig-post': 'POST', 'ig-direct': 'DIRECT', 'manychat': 'DIRECT', 'unnichat': 'DISPARO WHATSAPP', 'sendflow': 'GRUPO', 'comercial': 'COMERCIAL', 'suporte': 'SUPORTE', 'mautic': 'EMAIL', 'youtube': 'YOUTUBE', 'parceiro': 'INDICACAO' };
+  var msgBotao = $('g-msg-botao'), msgLista = $('g-msg-lista'), msg = $('g-msg'), tag = $('g-tag'), blocoWpp = $('bloco-wpp'), salvo = $('salvo');
+  var msgManual = false, tagManual = false, salvos = [];
+  // igual ao normalizar() do n8n (orgao-cc/links-whatsapp/codigo/normalizar.js)
+  function normalizar(t) { return String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+  function ehWpp(b) { return !!b.caminho && /^https?:\/\/p\.grupoconceber\.com\/wpp\/?$/i.test(b.caminho); }
+  function ehBlack() { return /black/.test(limpa(campanha.value)); }
+  function chaveFrase(c) { return c.id === 'sendflow' && ehBlack() ? 'sendflow-black' : (FRASE[c.id] ? c.id : 'geral'); }
+  function salvoPor(m) { var k = normalizar(m); return salvos.filter(function (x) { return x.chave === k; })[0]; }
+  function tagFinal(t) { t = String(t || '').replace(/\s+/g, ' ').trim(); return !t ? '' : (/^\[WPP\]/i.test(t) ? t.replace(/^\[wpp\]/i, '[WPP]') : '[WPP] ' + t); }
+  function tagPadrao(c, m) {
+    var ja = salvoPor(m); if (ja) return ja.tag;
+    var base = TAG_CANAL[c.id] || 'COMERCIAL', camp = limpa(campanha.value);
+    // [WPP] na frente: a tag veio do link do WhatsApp do comercial (pedido do Luan, 19/11)
+    if (c.id === 'sendflow' && ehBlack()) return '[WPP] [PC] GRUPO BLACK FRIDAY';
+    return '[WPP] [PC] ' + base + (camp ? ' ' + camp.replace(/[-_.]+/g, ' ').toUpperCase() : '');
+  }
+  var TITULO = { geral: 'Genérica do site' };
+  SUGESTOES.forEach(function (s) { TITULO[s[0]] = s[1]; });
+  // qual opção está valendo: a frase do canal (enquanto ela não mexe), uma sugestão, ou a escrita por ela
+  function escolhaMsg() {
+    if (!msgManual) return chaveFrase(atual());
+    var k = normalizar(msg.value), achou = 'outra';
+    Object.keys(FRASE).forEach(function (f) { if (normalizar(FRASE[f]) === k) achou = f; });
+    return achou;
+  }
+  function pintaMsg() {
+    var e = escolhaMsg(), doCanal = chaveFrase(atual());
+    var titulo = e === 'outra' ? 'Outra: escrita por você' : TITULO[e];
+    var frase = e === 'outra' ? 'Escreve no campo abaixo' : FRASE[e];
+    // só redesenha o que mudou: redesenhar no meio de um clique (o "change" do campo anterior dispara antes)
+    // fazia a lista não abrir
+    var botao = '<span class="nome"><b>' + esc(titulo) + (e === doCanal ? '<span class="chip-canal">do canal</span>' : '') + '</b><small>' + esc(frase) + '</small></span><svg class="ic abre"><use href="#i-abre"/></svg>';
+    if (botao !== pintaMsg.botao) { msgBotao.innerHTML = botao; pintaMsg.botao = botao; }
+    var lista = SUGESTOES.map(function (s) { return s[0]; });
+    if (lista.indexOf(doCanal) < 0) lista.unshift(doCanal);
+    var html = lista.map(function (k) {
+      return '<div class="opcao opcao-msg" role="option" id="msg-' + k + '" data-k="' + k + '" aria-selected="' + (k === e) + '"><div><b>' + esc(TITULO[k]) + (k === doCanal ? '<span class="chip-canal">do canal</span>' : '') + '</b><span class="frase">' + esc(FRASE[k]) + '</span></div><svg class="ic ok"><use href="#i-check"/></svg></div>';
+    }).join('') + '<div class="opcao opcao-msg" role="option" id="msg-outra" data-k="outra" aria-selected="' + (e === 'outra') + '"><div><b>Outra: escrever a minha</b><span class="frase">Abre o campo em branco pra você escrever</span></div><svg class="ic ok"><use href="#i-check"/></svg></div>';
+    if (html !== pintaMsg.lista) { msgLista.innerHTML = html; pintaMsg.lista = html; }
+  }
+  var msgAtiva = 0;
+  function opcoesMsg() { return [].slice.call(msgLista.querySelectorAll('.opcao')); }
+  function marcaMsg(i) {
+    var o = opcoesMsg(); msgAtiva = Math.max(0, Math.min(o.length - 1, i));
+    o.forEach(function (x, k) { x.classList.toggle('ativa', k === msgAtiva); });
+    msgLista.setAttribute('aria-activedescendant', o[msgAtiva].id); o[msgAtiva].scrollIntoView({ block: 'nearest' });
+  }
+  function abreMsg() {
+    msgLista.hidden = false; msgBotao.setAttribute('aria-expanded', 'true');
+    marcaMsg(opcoesMsg().map(function (x) { return x.dataset.k; }).indexOf(escolhaMsg()));
+    msgLista.focus({ preventScroll: true });
+  }
+  function fechaMsg(volta) { msgLista.hidden = true; msgBotao.setAttribute('aria-expanded', 'false'); if (volta) msgBotao.focus(); }
+  function escolheMsg(k) {
+    fechaMsg(k !== 'outra');
+    if (k === chaveFrase(atual())) { msgManual = false; }
+    else if (k === 'outra') { msgManual = true; msg.value = ''; }
+    else { msgManual = true; msg.value = FRASE[k]; }
+    if (!tagManual) tag.value = tagPadrao(atual(), msg.value);
+    salvo.textContent = ''; atualiza();
+    if (k === 'outra') msg.focus();
+  }
+
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function limpa(v) {
+    return (v || '').toString().trim().toLowerCase()
+      .normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/[\s\/\|]+/g, '-').replace(/[^a-z0-9_\-.]/g, '').replace(/-{2,}/g, '-');
+  }
+  function ic(n) { return '<svg class="ic"><use href="#i-' + n + '"/></svg>'; }
+
+  // base do link: tira utm_ antigas e devolve [base sem utm, outros parâmetros, avisos]
+  function preparaBase(cru) {
+    var a = [], t = (cru || '').trim();
+    if (!t) return { base: '', a: a };
+    if (!/^https?:\/\//i.test(t)) { t = 'https://' + t.replace(/^\/+/, ''); a.push('Faltava o https:// no começo: coloquei.'); }
+    var hash = '', i = t.indexOf('#');
+    if (i >= 0) { hash = t.slice(i); t = t.slice(0, i); }
+    var q = t.indexOf('?'), caminho = q >= 0 ? t.slice(0, q) : t, busca = q >= 0 ? t.slice(q + 1) : '';
+    var resto = [], tirou = 0;
+    busca.split('&').forEach(function (p) {
+      if (!p) return;
+      if (/^utm_/i.test(p)) tirou++; else resto.push(p);
+    });
+    if (tirou) a.push('O link já tinha ' + tirou + ' UTM: tirei e coloquei as novas.');
+    if (/checkout|pay\.hotmart|\/pay\/|clkdmg|guru\.com/i.test(caminho)) a.push('Isso parece link de checkout. A Dash só acha a origem pelo cadastro na página: usa o link da página.');
+    return { caminho: caminho, resto: resto, hash: hash, a: a };
+  }
+
+  function monta(c, b, mensagem) {
+    var camp = limpa(campanha.value), tm = limpa(term.value), ct = limpa(content.value);
+    var ps = [['utm_source', c.s], ['utm_medium', c.m], ['utm_campaign', camp], ['utm_term', tm], ['utm_content', ct], ['vk_source', c.vk]].filter(function (p) { return p[1]; });
+    // WhatsApp do comercial: a mensagem vai no fim, codificada (a página /wpp/ lê o msg=)
+    if (mensagem) ps.push(['msg', encodeURIComponent(mensagem.trim())]);
+    var q = b.resto.filter(function (p) { return !/^msg=/i.test(p); }).concat(ps.map(function (p) { return p[0] + '=' + p[1]; }));
+    var texto = b.caminho + (q.length ? '?' + q.join('&') : '') + b.hash;
+    var html = esc(b.caminho) + (q.length ? '<i>?</i>' : '') +
+      b.resto.filter(function (p) { return !/^msg=/i.test(p); }).map(esc).concat(ps.map(function (p) { return '<b>' + p[0] + '</b>=' + esc(p[1]); })).join('<i>&amp;</i>') + esc(b.hash);
+    return { texto: texto, html: html, params: ps.map(function (p) { return p[0] + '=' + p[1]; }).join('&'), camp: camp, tm: tm, ct: ct };
+  }
+  // o que vai pro n8n quando o link do WhatsApp é copiado
+  function pacote(c, mensagem, tg, link) {
+    return { mensagem: mensagem.trim(), tag: tagFinal(tg), utm_source: c.s, utm_medium: c.m, utm_campaign: limpa(campanha.value), utm_term: limpa(term.value), utm_content: limpa(content.value), canal: c.id, link: link };
+  }
+
+  function atual() { return CANAIS.filter(function (c) { return c.id === canal.value; })[0] || CANAIS[0]; }
+  var ultimo = null;
+
+  function atualiza() {
+    var c = atual(), b = preparaBase(pagina.value);
+    var lista = [], wpp = ehWpp(b);
+    blocoWpp.hidden = !wpp;
+    // no link do WhatsApp, "canal" é onde o link vai ser postado (não o comercial, que é o destino)
+    $('rot-canal-txt').textContent = wpp ? 'Onde o link vai ser postado' : 'Canal';
+    // peça e variação não fazem falta no link do WhatsApp: somem (Luan, 19/11); o valor digitado antes não vai no link
+    term.closest('.campo').hidden = wpp; content.closest('.campo').hidden = wpp;
+    if (wpp) { term.value = ''; content.value = ''; }
+    if (!b.caminho) {
+      saida.className = 'link-pronto vazio'; saida.textContent = 'Cola o link da página pra começar.'; ultimo = null;
+      partes.innerHTML = ''; avisos.innerHTML = ''; todos.innerHTML = '<div class="linha-canal"><span></span><span class="sm" style="grid-column:2/-1">Os links aparecem aqui quando tiver a página.</span></div>';
+      return;
+    }
+    if (wpp) {
+      if (!msgManual) msg.value = FRASE[chaveFrase(c)];
+      if (!tagManual) tag.value = tagPadrao(c, msg.value);
+      pintaMsg();
+    }
+    var r = monta(c, b, wpp ? msg.value : ''); ultimo = r;
+    r.wpp = wpp ? pacote(c, msg.value, tag.value, r.texto) : null;
+    saida.className = 'link-pronto'; saida.innerHTML = r.html;
+    lista = b.a.slice();
+    if (!r.camp) lista.push('Falta o lançamento (utm_campaign).');
+    if (campanha.value && limpa(campanha.value) !== campanha.value.trim()) lista.push('Lançamento ajustado pra ' + r.camp + ' (minúscula, sem acento, sem espaço).');
+    if (c.id === 'mautic') lista.push('No Mautic, o próprio envio já põe as UTMs. Só use este link fora do Mautic.');
+    if (wpp) {
+      var ja = salvoPor(msg.value);
+      if (normalizar(msg.value).length < 8) lista.push('Escreve a mensagem que a lead vai mandar.');
+      if (!tag.value.trim()) lista.push('Falta a tag do Unnichat.');
+      var tf = tagFinal(tag.value);
+      if (ja && ja.tag !== tf && tf) lista.push('Essa mensagem já dá a tag ' + ja.tag + '. Ao copiar, ela passa a dar ' + tf + ' em todo link com essa frase. Pra separar, muda alguma palavra da mensagem.');
+      if (normalizar(msg.value) === normalizar(FRASE.geral)) lista.push('Essa é a mensagem genérica do site: não dá pra saber a origem por ela. Usa uma frase do canal.');
+    }
+    if (!lista.length) avisos.innerHTML = '<p class="ok">Link no padrão.</p>';
+    else avisos.innerHTML = lista.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('');
+    partes.innerHTML = [['utm_source', c.s], ['utm_medium', c.m], ['utm_campaign', r.camp], ['utm_term', r.tm], ['utm_content', r.ct], ['vk_source', c.vk]].concat(wpp ? [['tag', tagFinal(tag.value)]] : []).map(function (p) {
+      return '<div><dt>' + p[0] + '</dt><dd' + (p[1] ? '' : ' class="falta"') + '>' + esc(p[1] || 'vazio') + '</dd></div>';
+    }).join('');
+    todos.innerHTML = CANAIS.map(function (k) {
+      var m = wpp ? FRASE[chaveFrase(k)] : '', x = monta(k, b, m);
+      var extra = wpp ? ' data-salvar="' + esc(JSON.stringify(pacote(k, m, tagPadrao(k, m), x.texto))) + '"' : '';
+      return '<div class="linha-canal"><span class="chip-ic">' + ic(k.ic) + '</span><div><b>' + esc(k.nome) + '</b><span class="sm">' + k.s + ' / ' + k.m + '</span></div><code class="url" title="' + esc(x.texto) + '">' + esc(x.texto) + '</code><button class="copiar" type="button" data-copia="' + esc(x.texto) + '" data-hist="' + esc(k.nome) + '"' + extra + '>Copiar</button></div>';
+    }).join('');
+  }
+
+  // salva frase + tag no n8n (depois de copiar: o clipboard precisa do clique, o envio pode esperar)
+  function salvar(p) {
+    if (!p || normalizar(p.mensagem).length < 8 || !p.tag) return;
+    salvo.textContent = 'Salvando a mensagem na lista do Unnichat...';
+    fetch(N8N + 'pc-wpp-link', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(p) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function () { salvo.textContent = 'Mensagem salva: quem mandar ganha a tag ' + p.tag + '.'; carregaSalvos(); })
+      .catch(function () {
+        salvo.innerHTML = 'Não deu pra salvar a mensagem, então a tag não vai entrar. <button type="button" id="tentar">Tentar de novo</button>';
+        $('tentar').onclick = function () { salvar(p); };
+      });
+  }
+  function carregaSalvos() {
+    fetch(N8N + 'pc-wpp-links').then(function (r) { return r.json(); }).then(function (d) {
+      salvos = (d && d.links) || [];
+      var tags = {}; salvos.forEach(function (x) { tags[x.tag] = 1; });
+      $('tags-salvas').innerHTML = Object.keys(tags).sort().map(function (t) { return '<option value="' + esc(t) + '">'; }).join('');
+      $('links-wpp-caixa').hidden = !salvos.length;
+      $('links-wpp').innerHTML = salvos.map(function (x) {
+        var quando = x.ultimo_uso_em ? ' · última em ' + new Date(x.ultimo_uso_em).toLocaleDateString('pt-BR') : '';
+        return '<div><div style="min-width:0"><span class="msg">' + esc(x.mensagem) + '</span><small><span class="tag">' + esc(x.tag) + '</span>' + (x.origem ? ' · ' + esc(x.origem) : '') + quando + '</small></div><span class="usos">' + x.usos + (x.usos === 1 ? ' conversa' : ' conversas') + '</span></div>';
+      }).join('');
+      atualiza();
+    }).catch(function () {});
+  }
+
+  function toast(t) { var e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(function () { e.classList.remove('on'); }, 1600); }
+  function copia(t, botao, rotulo) {
+    function ok() {
+      toast('Copiado');
+      if (botao) { var v = botao.textContent; botao.classList.add('feito'); botao.textContent = 'Copiado'; setTimeout(function () { botao.classList.remove('feito'); botao.textContent = v; }, 1600); }
+      if (rotulo) guarda(t, rotulo);
+    }
+    function velho() {
+      var a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.position = 'fixed'; a.style.opacity = '0';
+      document.body.appendChild(a); a.select(); try { document.execCommand('copy'); ok(); } catch (e) { toast('Não deu: seleciona e copia'); } document.body.removeChild(a);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, velho); else velho();
+  }
+
+  // histórico só neste navegador
+  var CHAVE = 'orgao-utm-historico';
+  function le() { try { return JSON.parse(localStorage.getItem(CHAVE) || '[]'); } catch (e) { return []; } }
+  function guarda(t, rotulo) {
+    var h = le().filter(function (x) { return x.t !== t; });
+    h.unshift({ t: t, r: rotulo, d: new Date().toLocaleDateString('pt-BR') });
+    try { localStorage.setItem(CHAVE, JSON.stringify(h.slice(0, 8))); } catch (e) {}
+    mostraHist();
+  }
+  function mostraHist() {
+    var h = le(); $('historico-caixa').hidden = !h.length;
+    $('historico').innerHTML = h.map(function (x) {
+      return '<div><div style="min-width:0"><small>' + esc(x.r) + ' · ' + esc(x.d) + '</small><code title="' + esc(x.t) + '">' + esc(x.t) + '</code></div><button class="copiar" type="button" data-copia="' + esc(x.t) + '">Copiar</button></div>';
+    }).join('');
+  }
+
+  // tabela de canais (seção 4)
+  $('tabela-canais').innerHTML = CANAIS.map(function (c) {
+    return '<tr><td class="rotulo-linha">' + esc(c.nome) + '</td><td><code>' + c.s + '</code></td><td><code>' + c.m + '</code></td><td>' + (c.term ? '<code>' + esc(c.term) + '</code>' : 'não precisa') + '</td><td>' + esc(c.nota || '') + '</td></tr>';
+  }).join('') + '<tr><td class="rotulo-linha">Meta Ads</td><td><code>facebookads</code></td><td><code>{{adset.name}}</code></td><td><code>{{ad.name}}</code></td><td>No campo Parâmetros de URL (seção 5)</td></tr>';
+
+  // seletor de canal: botão + lista, com teclado (setas, Enter, Esc)
+  var GRUPOS = [['Instagram', ['ig-bio', 'ig-stories', 'ig-post', 'ig-direct']], ['Mensagem e WhatsApp', ['manychat', 'unnichat', 'sendflow', 'comercial', 'suporte']], ['Outros', ['mautic', 'youtube', 'parceiro']]];
+  var botaoCanal = $('g-canal-botao'), listaCanal = $('g-canal-lista'), ativa = 0;
+  function porId(id) { return CANAIS.filter(function (c) { return c.id === id; })[0]; }
+  listaCanal.innerHTML = GRUPOS.map(function (g) {
+    return '<div class="grupo-rot" role="presentation">' + g[0] + '</div>' + g[1].map(function (id) {
+      var c = porId(id);
+      return '<div class="opcao" role="option" id="op-' + id + '" data-id="' + id + '" aria-selected="false"><span class="mini-ic">' + ic(c.ic) + '</span><b>' + esc(c.nome) + '</b><span class="sm">' + c.s + ' / ' + c.m + '</span><svg class="ic ok"><use href="#i-check"/></svg></div>';
+    }).join('');
+  }).join('');
+  var opcoes = [].slice.call(listaCanal.querySelectorAll('.opcao'));
+  function pintaBotao() {
+    var c = atual();
+    botaoCanal.innerHTML = '<span class="mini-ic">' + ic(c.ic) + '</span><span class="nome">' + esc(c.nome) + '</span><span class="sm">' + c.s + ' / ' + c.m + '</span><svg class="ic abre"><use href="#i-abre"/></svg>';
+    opcoes.forEach(function (o) { o.setAttribute('aria-selected', o.dataset.id === c.id ? 'true' : 'false'); });
+  }
+  function marca(i) {
+    ativa = Math.max(0, Math.min(opcoes.length - 1, i));
+    opcoes.forEach(function (o, k) { o.classList.toggle('ativa', k === ativa); });
+    listaCanal.setAttribute('aria-activedescendant', opcoes[ativa].id);
+    opcoes[ativa].scrollIntoView({ block: 'nearest' });
+  }
+  function abre() {
+    listaCanal.hidden = false; botaoCanal.setAttribute('aria-expanded', 'true');
+    marca(opcoes.map(function (o) { return o.dataset.id; }).indexOf(canal.value));
+    listaCanal.focus({ preventScroll: true });
+  }
+  function fecha(volta) { listaCanal.hidden = true; botaoCanal.setAttribute('aria-expanded', 'false'); if (volta) botaoCanal.focus(); }
+  function escolhe(id) { canal.value = id; pintaBotao(); fecha(true); atualiza(); }
+  botaoCanal.addEventListener('click', function () { if (listaCanal.hidden) abre(); else fecha(false); });
+  botaoCanal.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); abre(); } });
+  listaCanal.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); marca(ativa + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); marca(ativa - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); marca(0); }
+    else if (e.key === 'End') { e.preventDefault(); marca(opcoes.length - 1); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); escolhe(opcoes[ativa].dataset.id); }
+    else if (e.key === 'Escape') { e.preventDefault(); fecha(true); }
+    else if (e.key === 'Tab') { fecha(false); }
+  });
+  listaCanal.addEventListener('click', function (e) { var o = e.target.closest('.opcao'); if (o) escolhe(o.dataset.id); });
+  listaCanal.addEventListener('mousemove', function (e) { var o = e.target.closest('.opcao'); if (o) { var k = opcoes.indexOf(o); if (k !== ativa) marca(k); } });
+  document.addEventListener('click', function (e) { if (!listaCanal.hidden && !e.target.closest('#seletor')) fecha(false); });
+  pintaBotao();
+
+  [pagina, canal, campanha, term, content].forEach(function (el) { el.addEventListener('input', atualiza); el.addEventListener('change', atualiza); });
+  $('atalho-wpp').addEventListener('click', function () { pagina.value = WPP_PAGINA; msgManual = false; tagManual = false; salvo.textContent = ''; atualiza(); msg.focus(); });
+  msgBotao.addEventListener('click', function () { if (msgLista.hidden) abreMsg(); else fechaMsg(false); });
+  msgBotao.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); abreMsg(); } });
+  msgLista.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); marcaMsg(msgAtiva + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); marcaMsg(msgAtiva - 1); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); escolheMsg(opcoesMsg()[msgAtiva].dataset.k); }
+    else if (e.key === 'Escape') { e.preventDefault(); fechaMsg(true); }
+    else if (e.key === 'Tab') { fechaMsg(false); }
+  });
+  msgLista.addEventListener('click', function (e) { var o = e.target.closest('.opcao'); if (o) escolheMsg(o.dataset.k); });
+  msgLista.addEventListener('mousemove', function (e) { var o = e.target.closest('.opcao'); if (o) { var k = opcoesMsg().indexOf(o); if (k !== msgAtiva) marcaMsg(k); } });
+  document.addEventListener('click', function (e) { if (!msgLista.hidden && !e.target.closest('#seletor-msg')) fechaMsg(false); });
+  msg.addEventListener('input', function () { msgManual = true; salvo.textContent = ''; atualiza(); });
+  tag.addEventListener('input', function () { tagManual = !!tag.value.trim(); salvo.textContent = ''; atualiza(); });
+  $('copiar').addEventListener('click', function () { if (ultimo) { copia(ultimo.texto, this, atual().nome); salvar(ultimo.wpp); } else pagina.focus(); });
+  $('copiar-params').addEventListener('click', function () { if (ultimo) { copia(ultimo.params, this); salvar(ultimo.wpp); } else pagina.focus(); });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.copiar[data-copia]'); if (!b) return;
+    copia(b.getAttribute('data-copia'), b, b.getAttribute('data-hist'));
+    if (b.getAttribute('data-salvar')) { try { salvar(JSON.parse(b.getAttribute('data-salvar'))); } catch (x) {} }
+  });
+  carregaSalvos();
+
+  
+
+  atualiza(); mostraHist();
+})();
+</script>
+</body>
+</html>
