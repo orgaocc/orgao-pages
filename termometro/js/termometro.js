@@ -9,8 +9,8 @@
   var UTMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id'];
 
   var GROUPS = {
-    entra: { label: 'O que entra no seu corpo', aula: 'quando começamos o detox e eu explico o que tirar e o que incluir' },
-    corpo: { label: 'O que o seu corpo mostra', aula: 'quando você começa a observar cansaço, intestino e sono' },
+    entra: { label: 'O que entra no seu corpo', aula: 'segunda-feira, quando começamos o detox e eu explico o que tirar e o que incluir' },
+    corpo: { label: 'O que o seu corpo mostra', aula: 'segunda-feira, quando você começa a observar cansaço, intestino e sono' },
     ciclo: { label: 'A sua menstruação', aula: 'terça-feira, a aula em que eu leio a sua menstruação: cor, fluxo e cólica' },
   };
 
