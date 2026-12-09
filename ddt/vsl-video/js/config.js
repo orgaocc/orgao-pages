@@ -13,8 +13,8 @@ const CONFIG = {
   // Pra religar: inicio: "AAAA-MM-DDTHH:MM:00-03:00" aqui e a barra [data-contador] de volta no index.html.
 
   // Checkout do ingresso na Hotmart. 17/11: a Elisa decidiu não ter produto novo. É o Detox que já vende (ID 8009648), no preço
-  // "[PC] [T58] DDTM" (R$ 97 ou 12x de R$ 9,34, código dx5vmnqf), criado ao lado dos preços que já existiam. Vazio = o botão não abre o formulário.
-  link_checkout: "https://pay.hotmart.com/T106499003D?off=dx5vmnqf&checkoutMode=10",
+  // "[PC] [T59] DDTM" (R$ 97 ou 12x de R$ 9,34, código h2kqq9z0), criado ao lado dos preços que já existiam. Vazio = o botão não abre o formulário.
+  link_checkout: "https://pay.hotmart.com/T106499003D?off=h2kqq9z0&checkoutMode=10",
 
   // Pré-checkout: mesmos valores do formulário da página antiga do WordPress (popup 453324)
   lancamento: "PC-RDF",
