@@ -2,8 +2,9 @@
    CONFIG — ddt/vsl (Detox da Tentante, turma T58, lançamento de 7 a 13/12/2026)
    ============================================= */
 const CONFIG = {
-  // Começo da primeira aula: o contador do topo conta até aqui. A CONFIRMAR com a Bruna (a página antiga contava até as 20h do primeiro dia).
-  inicio: "2026-12-07T20:00:00-03:00",
+  // Começo da primeira aula (contador). 09/12/2026: a T59 ainda não tem data, então fica sem `inicio` (era "2026-12-07T20:00:00-03:00", da T58).
+  // Sem `inicio` o ddt.js não roda o contador; a barra do contador já tinha saído do HTML em 16/11 (pedido da Elisa, commit e1eca08).
+  // Pra religar: inicio: "AAAA-MM-DDTHH:MM:00-03:00" aqui e a barra [data-contador] de volta no index.html.
 
   // Checkout do ingresso na Hotmart. 17/11: a Elisa decidiu não ter produto novo. É o Detox que já vende (ID 8009648), no preço
   // "[PC] [T58] DDTM" (R$ 97 ou 12x de R$ 9,34, código dx5vmnqf), criado ao lado dos preços que já existiam. Vazio = o botão não abre o formulário.
