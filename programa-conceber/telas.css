@@ -1,0 +1,93 @@
+/* Primeiras telas da v5 (link da bio, Programa Conceber, Detox da Tentante) e a página longa do Programa Conceber.
+   Mesma grade da v4. Na v5: logo maior (248 px de largura no computador, 168 no celular; o do Detox, mais comprido,
+   296 e 200), primeira tela sem etiqueta.
+
+   Ajustes de 08/12 (ver "Régua da Dra." no principios.md):
+   - a hero acompanha a janela: altura da janela menos 96 px, entre 560 e 896 (a faixa da seção de baixo sempre aparece);
+   - a Dra. se dimensiona pela altura da hero: topo do cabelo a 10% da altura e a cabeça (cabelo ao queixo) com 30%,
+     o que deixa 3 cabeças visíveis até a base (corte logo abaixo das mãos), em todas as telas. Cada foto diz onde
+     começa o cabelo (--c) e quanto mede a cabeça (--f), em fração da altura do arquivo;
+   - sem @perfil no cabeçalho (saiu na quarta leva);
+   - o bloco de texto desce de tamanho em degraus do grid de 8 quando a janela é baixa. */
+.hero { --hero-h: max(560px, min(100svh - 96px, 896px)); color: var(--papel); display: flex; flex-direction: column; }
+.topo { display: flex; align-items: center; justify-content: space-between; padding-block: 40px 0; position: relative; z-index: 4; }
+.topo__logo { width: 248px; height: auto; display: block; }
+.topo__logo--detox { width: 296px; }
+.hero__grade { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 640px; align-items: center; position: relative; }
+.hero__texto { display: grid; gap: 24px; max-width: 600px; padding-block: 32px 64px; position: relative; z-index: 3; }
+.hero__texto .h1 em { color: var(--acento, var(--rosa-claro)); }
+.hero__sub { color: color-mix(in srgb, currentColor 86%, transparent); max-width: 520px; }
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 8px; }
+.credencial { font-size: 14px; line-height: 16px; letter-spacing: .04em; opacity: .8; }
+
+/* a cena: a caixa da Dra. A figura entra pela régua: cabelo a 10% da altura da caixa, cabeça com 30%.
+   --x desloca a foto na horizontal (fração da largura dela) quando o arquivo não tem a Dra. no meio.
+   A sombra dela cai na parede do lado oposto à janela (--sombra-x: negativo = janela à direita). */
+.cena { position: relative; overflow: clip; }
+.cena .dra { left: 50%; translate: calc(-50% + var(--x, 0) * 100%) 0; width: auto; max-width: none; z-index: 2; bottom: auto;
+  top: calc(10% - var(--c) * 30% / var(--f));
+  height: calc(30% / var(--f));
+  }
+/* a sombra dela na parede vai numa camada em volta da foto (.sombra, do tamanho da cena): no Chrome, a drop-shadow
+   aplicada direto na foto, que passa da base da hero, sai cortada na borda da caixa da imagem e desenha um retângulo.
+   Sem máscara na foto pelo mesmo motivo; a foto passa da base da hero (3 cabeças visíveis) e a hero corta. */
+.cena .sombra { position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  filter: drop-shadow(var(--sombra-x, -40px) 16px 40px var(--sombra-cor, rgba(12, 4, 8, .5))); }
+.cena .pilula { position: absolute; z-index: 4; }
+.cena .etiqueta, .cena .cartao { position: absolute; z-index: 5; }
+.cena .lacre { z-index: 6; }
+.cena .atras { position: absolute; z-index: 1; pointer-events: none; }
+
+/* computador: a hero tem a altura da janela menos a faixa; a caixa da Dra. vai do topo à base da hero, na coluna de
+   640 px (à direita no Programa e no Detox; à esquerda na bio, que é espelhada) */
+@media (min-width: 1101px) {
+  .hero { height: var(--hero-h); }
+  .hero__grade { position: static; }
+  .cena { position: absolute; top: 0; bottom: 0; width: 640px; left: calc(50% + min(640px, 50% - var(--lado)) - 640px); overflow: visible; }
+  /* fundo panorâmico (4:1) com o ponto da Dra. em --bg-cx da largura: o ponto cai no centro da coluna da foto e a
+     imagem cresce na altura da hero. Se a janela for larga e baixa a ponto de a imagem não chegar numa das bordas,
+     ela cresce o que faltar (ancorada embaixo): nunca sobra faixa de cor chapada nas laterais. */
+  .fundo-foto > picture img.fundo--regua {
+    --bg-h: max(var(--hero-h), (50vw + 320px) / (var(--bg-ar) * var(--bg-cx)), (50vw - 320px) / (var(--bg-ar) * (1 - var(--bg-cx))));
+    inset: auto auto 0 calc(50% + min(640px, 50% - var(--lado)) - 320px - var(--bg-ar) * var(--bg-cx) * var(--bg-h));
+    width: auto; height: var(--bg-h); max-width: none; object-fit: fill; }
+}
+/* janela baixa: degraus de 8 no bloco de texto e no cabeçalho, em vez de deixar encostar */
+@media (min-width: 1101px) and (max-height: 860px) {
+  .hero .h1 { font-size: 56px; line-height: 64px; }
+  .hero__texto { gap: 16px; padding-block: 24px 48px; }
+}
+@media (min-width: 1101px) and (max-height: 760px) {
+  .topo { padding-top: 24px; }
+  .hero .h1 { font-size: 48px; line-height: 56px; }
+  .hero__texto { gap: 16px; padding-block: 24px 40px; }
+  .hero__sub { font-size: 16px; line-height: 24px; }
+  .hero .btn { min-height: 48px; padding: 12px 24px; }
+}
+@media (min-width: 1101px) and (max-height: 680px) {
+  .hero .h1 { font-size: 40px; line-height: 48px; }
+  .hero__texto { padding-block: 16px 32px; }
+}
+
+/* a próxima seção aparece embaixo, numa faixa */
+.seguinte { padding-block: 48px 96px; background: var(--papel); color: var(--tinta); }
+.seguinte .h2 em { color: var(--rosa); }
+.nota-exemplo { margin-top: 64px; font-size: 14px; line-height: 16px; color: var(--suave); }
+
+/* ---------- tablet e celular: a Dra. vai embaixo do texto, numa caixa 640 x 760, com a mesma régua ---------- */
+@media (max-width: 1100px) {
+  .hero__grade { grid-template-columns: 1fr; }
+  .hero__texto { padding-block: 32px 24px; max-width: none; }
+  .cena { width: min(100%, 520px); aspect-ratio: 640 / 760; justify-self: center; }
+}
+@media (max-width: 767px) {
+  .topo { padding-block: 16px 0; }
+  .topo__logo { width: 168px; }
+  .topo__logo--detox { width: 200px; }
+  .hero__texto { gap: 16px; padding-block: 24px 8px; }
+  .acoes { gap: 16px 24px; }
+  .acoes .btn { width: 100%; }
+  .pilula { font-size: 16px; line-height: 24px; padding: 4px 16px; }
+  .seguinte { padding-block: 40px 64px; }
+  .nota-exemplo { margin-top: 40px; }
+}

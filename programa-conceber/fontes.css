@@ -1,0 +1,34 @@
+/* v5 · a tipografia escolhida pelo Luan em 08/12/2026 ("Essas são as fontes. [...] Cravado."):
+   Google Sans Flex em título (560) e texto, Redaction itálica no destaque colorido do título.
+   Redaction: licença a confirmar pelo Luan antes de qualquer publicação (fontes/LICENCA.md). */
+/* Google Sans Flex em três instâncias fixas (400, 560, 600) tiradas da variável oficial: o WebKit do teste não interpola o peso da variável */
+@font-face { font-family: "Google Sans Flex"; src: url("fontes/google-sans-flex/GoogleSansFlex-latin-400.woff2") format("woff2"); font-weight: 1 480; font-display: swap; }
+@font-face { font-family: "Google Sans Flex"; src: url("fontes/google-sans-flex/GoogleSansFlex-latin-560.woff2") format("woff2"); font-weight: 481 580; font-display: swap; }
+@font-face { font-family: "Google Sans Flex"; src: url("fontes/google-sans-flex/GoogleSansFlex-latin-600.woff2") format("woff2"); font-weight: 581 1000; font-display: swap; }
+@font-face { font-family: "Redaction"; src: url("fontes/redaction/Redaction-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+:root {
+  --fonte-titulo: "Google Sans Flex", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fonte-acento: "Redaction", Georgia, serif;
+  --fonte-texto: "Google Sans Flex", -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+/* título: 560 e apertado, como nos design systems do ONM; o destaque em Redaction itálica 400, um pouco maior pra casar a altura do x */
+h1, h2, h3 { font-weight: 560; letter-spacing: -0.035em; }
+.h1 { font-size: 64px; line-height: 72px; }
+.h2 { font-size: 48px; line-height: 56px; letter-spacing: -0.03em; }
+h1 em, h2 em, .h1 em, .h2 em { font-weight: 400; letter-spacing: -0.02em; font-size: 1.08em; line-height: 0; }
+strong em { font-weight: 400; letter-spacing: -0.01em; }
+/* o Safari ignora o peso quando há font-variation-settings: o tamanho óptico fica no automático */
+h1, h2, h3, .h1, .h2, .h3, .texto, body { font-variation-settings: normal; font-optical-sizing: auto; }
+.hero__sub, .texto { letter-spacing: -0.005em; }
+.cartao__titulo, .cartao__preco { font-weight: 560; letter-spacing: -0.02em; }
+.pilula { font-size: 20px; letter-spacing: -0.01em; }
+.lista-pilares strong { font-weight: 560 !important; letter-spacing: -0.02em; }
+.lista-pilares .n { font-size: 36px !important; }
+.btn { font-weight: 600; }
+.rotulo { font-weight: 600; letter-spacing: .12em; }
+@media (max-width: 767px) {
+  .h1 { font-size: 32px; line-height: 40px; letter-spacing: -0.03em; }
+  .h2 { font-size: 24px; line-height: 32px; letter-spacing: -0.02em; }
+  .pilula { font-size: 18px; }
+  .lista-pilares .n { font-size: 28px !important; }
+}

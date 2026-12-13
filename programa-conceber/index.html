@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programa Conceber</title>
+<meta name="description" content="Passaporte Conceber">
+<meta name="robots" content="noindex,nofollow">
+
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Programa Conceber">
+<meta property="og:site_name" content="Grupo Conceber">
+<meta property="og:image" content="https://grupoconceber.com/wp-content/uploads/2024/12/icon_conceber.png">
+
+<link rel="icon" href="https://grupoconceber.com/wp-content/uploads/2024/12/cropped-icon_conceber-32x32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://grupoconceber.com/wp-content/uploads/2024/12/cropped-icon_conceber-180x180.png">
+<link rel="stylesheet" href="marca.css">
+<link rel="stylesheet" href="telas.css">
+<link rel="stylesheet" href="fontes.css">
+<link rel="stylesheet" href="programa.css">
+<style>
+  /* Leva 6 (08/12): a página completa do Programa Conceber, com a copy da página de vendas normal
+     (grupoconceber.com/pc-lps/, refeita fiel em orgao-pages/pc-lps/ em 17/11): textos, itens, preço com a regra semanal,
+     lista de espera e assessor. Da campanha de novembro (pcbf26/vendas) ficaram só os depoimentos reais e, marcadas pra
+     confirmar, as perguntas frequentes. Estado anterior em guardado-leva5/. */
+
+  /* ---------- primeira tela: igual à tela do Programa Conceber da v5 ---------- */
+  .t-programa .hero { background: var(--noite); --veu: linear-gradient(90deg, rgba(51,16,31,.9) 0%, rgba(51,16,31,.6) 40%, rgba(51,16,31,.08) 66%), linear-gradient(0deg, rgba(51,16,31,.62) 0%, transparent 24%); }
+  .t-programa .fundo { object-position: 78% 50%; }
+  .t-programa .eyebrow { color: var(--rosa-claro); }
+  .t-programa .hero .semente { color: var(--papel); --cor-semente: var(--rosa-claro); }
+  .t-programa .marca { width: 112%; left: -6%; top: calc(10% - 56px); --cor: rgba(233, 169, 194, .34); }
+  .t-programa .pilula { left: 0; top: 60%; }
+
+  .bloco { padding-block: 128px; }
+  .eti { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 24px; }
+  .bloco .h2 em { color: var(--rosa); }
+  .cab { max-width: 720px; }
+  .cab .sub { color: var(--suave); margin-top: 16px; max-width: 560px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .acao { margin-top: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; }
+
+  /* Movimento (leva 6, GSAP local em js/). Sem JavaScript, ou com o movimento reduzido, nada fica escondido: o estado
+     inicial só vale quando o GSAP carregou (classe "mexe" no html, posta pelo script) e a pessoa não pediu menos movimento. */
+  @media (prefers-reduced-motion: no-preference) {
+    .mexe [data-entra], .mexe [data-depois] { opacity: 0; }
+  }
+  /* faixa da emenda: dois grupos iguais lado a lado; com movimento, a linha anda meio caminho e volta ao começo sem salto */
+  .faixa-emenda__linha { gap: 0; }
+  .faixa-emenda__grupo { display: flex; align-items: center; gap: 32px; padding-right: 32px; }
+  .faixa-emenda--anda .faixa-emenda__linha { left: 0; translate: none; will-change: transform; }
+  @media (max-width: 767px) { .faixa-emenda__grupo { gap: 24px; padding-right: 24px; } }
+
+  /* ---------- 1. A espera (leva 6): uma cena larga, a mesa de quem tenta, com as quatro frases que ela já ouviu
+     marcadas nos objetos (calendário, exames, teste, celular). As frases ficam embaixo, como legenda da foto. ---------- */
+  .espera { background: var(--papel); padding-top: 88px; }
+  .espera .eti { color: var(--rosa); }
+  .espera .eti .semente { color: var(--vinho); }
+  .espera .h2 { color: var(--vinho); }
+  .espera__cab { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 96px; align-items: end; }
+  .espera__cab .sub { color: var(--suave); max-width: 520px; }
+  .mesa { margin: 56px 0 0; }
+  .mesa__cena { position: relative; border-radius: 24px; overflow: clip; box-shadow: 0 24px 48px -40px rgba(94, 23, 52, .5); }
+  .mesa__cena img { display: block; width: 100%; height: auto; aspect-ratio: 3168 / 1344; object-fit: cover; }
+  .marco { position: absolute; left: var(--mx); top: var(--my); translate: -50% -50%; width: 40px; height: 40px; border-radius: 50%;
+    display: grid; place-items: center; background: var(--vinho); color: var(--papel); border: 2px solid var(--papel);
+    font-family: var(--fonte-acento); font-style: italic; font-size: 18px; line-height: 18px;
+    box-shadow: 0 0 0 8px rgba(247, 240, 230, .35), 0 8px 16px rgba(51, 16, 31, .3); }
+  .falas { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .fala { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding: 8px 32px 8px 0; }
+  .fala + .fala { padding-left: 32px; border-left: 1px solid var(--fio); }
+  .fala b { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--blush); color: var(--vinho);
+    font-family: var(--fonte-acento); font-style: italic; font-weight: 400; font-size: 16px; line-height: 16px; }
+  .fala q { font-family: var(--fonte-acento); font-style: italic; font-size: 22px; line-height: 32px; color: var(--vinho); quotes: "“" "”"; }
+  .espera__fecho { margin-top: 80px; padding-top: 40px; border-top: 1px solid var(--fio); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 96px; align-items: start; }
+  .espera__fecho .texto { color: var(--suave); max-width: 400px; }
+  .espera__fecho .texto b { color: var(--tinta); font-weight: 600; }
+  .espera__garante { font-family: var(--titulo); font-weight: 560; font-size: 40px; line-height: 48px; letter-spacing: -0.02em; color: var(--vinho); }
+  .espera__garante em { color: var(--rosa); }
+  .espera__assina { display: block; margin-top: 24px; font-family: var(--texto); font-size: 14px; line-height: 16px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--rosa); }
+
+  /* ---------- 2. A diferença (v4/v5), agora no linho pra não emendar no creme da espera ---------- */
+  .diferenca { background: var(--linho); color: var(--tinta); --sangra-largura: 44%; }
+  .diferenca .sangra__foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 70%, var(--linho) 100%); }
+  .diferenca .sangra__foto img { object-position: 30% 60%; }
+  .diferenca__grade { display: grid; grid-template-columns: 44% minmax(0, 1fr); }
+  /* leva 7: o antes e o depois em pares, lado a lado. O antes fica apagado; o depois, num cartão de papel, acende. */
+  .diferenca { padding-block: 64px; }
+  @media (min-width: 768px) and (max-height: 880px) { .diferenca { padding-block: 48px; } }
+  .diferenca__texto { grid-column: 2; padding-left: 48px; }
+  .diferenca .h2 { color: var(--vinho); max-width: 680px; }
+  .pares { margin-top: 24px; display: grid; grid-template-columns: max-content 24px minmax(0, 1fr); column-gap: 16px; }
+  .pares__cab, .pares ol, .par { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; }
+  .pares__cab { margin-bottom: 8px; }
+  .pares__cab .rotulo:first-child { color: var(--suave); }
+  .pares__cab .rotulo:last-child { grid-column: 3; padding-left: 20px; color: var(--rosa); }
+  .pares ol { list-style: none; margin: 0; padding: 0; row-gap: 8px; }
+  .par__antes { font-size: 18px; line-height: 24px; color: var(--suave); }
+  .par__seta { width: 24px; height: 16px; color: var(--rosa); opacity: .8; }
+  .par__depois { display: flex; align-items: center; gap: 12px; padding: 8px 20px; border-radius: 16px; background: var(--papel);
+    border: 1px solid rgba(94, 23, 52, .1); box-shadow: 0 12px 24px -20px rgba(94, 23, 52, .45);
+    font-family: var(--titulo); font-weight: 560; letter-spacing: -0.01em; font-size: 22px; line-height: 32px; color: var(--vinho); }
+  .par__depois .semente { flex: none; color: var(--vinho); }
+  .diferenca .acao { margin-top: 24px; }
+
+  /* ---------- 3. Os 7 Pilares: as sete células com foto (leva 5, refeita) ----------
+     Mesma grade da leva 4 (01 duplo, 2 + 1 + 1 e 4, linhas de 224). O 01 é exatamente o da leva 4: foto clara, escuro só
+     à esquerda, atrás do texto. Os outros seis seguem o mesmo jeito: foto com luz e cor, o assunto na parte de cima, e a
+     veladura só atrás do texto (um canto escuro atrás do número e um degradê embaixo atrás do nome e da linha). */
+  .pilares { background: var(--blush); color: var(--tinta);
+    --padrao-mascara: radial-gradient(ellipse 70% 80% at 50% 50%, transparent 55%, #000 100%); --padrao-dose: .7; }
+  .pilares__cab { max-width: 720px; margin-bottom: 48px; }
+  .pilares__cab .h2 { color: var(--vinho); }
+  .bento-pilares { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 224px; gap: 16px; }
+  .pil { position: relative; isolation: isolate; overflow: clip; border-radius: 24px; border: 1px solid transparent; background: var(--pinho);
+    padding: 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; color: var(--papel);
+    box-shadow: 0 16px 32px -28px rgba(94, 23, 52, .4); }
+  .pil img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+  .pil::before { content: ""; position: absolute; inset: 0; z-index: -1;
+    background:
+      linear-gradient(30deg, rgba(20,32,24,.9) 0%, rgba(20,32,24,.84) 46%, rgba(20,32,24,.55) 60%, rgba(20,32,24,0) 76%); }
+  .pil .n { font-family: var(--fonte-acento); font-style: italic; font-size: 40px; line-height: 40px; color: var(--salvia-clara); }
+  .pil strong { display: block; font-family: var(--fonte-titulo); font-weight: 560; letter-spacing: -0.02em; font-size: 22px; line-height: 32px; color: var(--papel); }
+  .pil p { margin-top: 8px; font-size: 16px; line-height: 24px; color: rgba(247, 240, 230, .86); }
+  .pil:not(.pil--foto) .n { text-shadow: 0 0 16px rgba(20, 32, 24, .7), 0 0 4px rgba(20, 32, 24, .5); }
+  /* o 01, igual à leva 4 */
+  .pil--foto { grid-column: span 2; }
+  .pil--foto img { object-position: 50% 62%; }
+  .pil--foto::before { background: linear-gradient(90deg, rgba(20,32,24,.86) 0%, rgba(20,32,24,.58) 45%, rgba(20,32,24,0) 75%); }
+  .pil--foto p { max-width: 280px; }
+  .pilares__fecho { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--fio); display: grid; grid-template-columns: minmax(0, 1fr) 416px; gap: 64px; align-items: center; }
+  .pilares__fecho .texto { max-width: 640px; color: var(--tinta); }
+  .pilares__fecho .btn { margin-top: 32px; }
+  .pilares__fecho figure { margin: 0; border-radius: 16px; overflow: clip; border: 1px solid var(--fio); box-shadow: 0 16px 32px -28px rgba(94, 23, 52, .4); }
+
+  /* ---------- 4. Por dentro: título fixo à esquerda, os três ganhos à direita; aulas e planner embaixo ---------- */
+  .dentro { background: var(--papel); }
+  .dentro__grade { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 96px; align-items: start; }
+  .dentro__cab { position: sticky; top: 64px; }
+  .dentro__cab .eti { color: var(--rosa); }
+  .dentro__cab .eti .semente { color: var(--vinho); }
+  .dentro__cab .h2 { color: var(--vinho); }
+  .ganhos { list-style: none; margin: 0; padding: 0; }
+  .ganho { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 24px; padding-block: 40px; border-top: 1px solid var(--fio); }
+  .ganho:first-child { border-top: 0; padding-top: 0; }
+  .ganho > b { font-family: var(--fonte-acento); font-style: italic; font-weight: 400; font-size: 48px; line-height: 56px; color: var(--rosa); }
+  .ganho h3 { color: var(--vinho); font-weight: 560; letter-spacing: -0.02em; }
+  .ganho ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; color: var(--suave); }
+  .ganho li { padding-left: 24px; position: relative; }
+  .ganho li::before { content: ""; position: absolute; left: 0; top: 13px; width: 12px; height: 1px; background: var(--rosa); }
+  .aulas { margin-top: 96px; background: var(--noite); border-radius: 32px; padding: 48px; color: var(--papel); }
+  .aulas__cab { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 32px; }
+  .aulas__cab .h3 { font-weight: 560; letter-spacing: -0.02em; }
+  .aulas__cab .h3 em { color: var(--rosa-claro); }
+  .aulas__cab p { color: rgba(247, 240, 230, .72); max-width: 420px; }
+  .aulas__grade { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .aulas__grade img { width: 100%; height: auto; aspect-ratio: 793 / 508; object-fit: cover; border-radius: 12px; }
+  .aulas__conta, .aulas__barra { display: none; }
+  /* com movimento (GSAP, tela de 768 pra cima): o bloco fica preso e as oito capas passam numa trilha só */
+  .aulas--trilho .aulas__janela { overflow: clip; margin-inline: -48px; padding-inline: 48px; }
+  .aulas--trilho .aulas__grade { display: flex; width: max-content; gap: 24px; will-change: transform; }
+  .aulas--trilho .aulas__grade li { width: 504px; flex: none; }
+  .aulas--trilho .aulas__grade img { border-radius: 16px; }
+  .aulas--trilho .aulas__conta { display: block; font-family: var(--fonte-acento); font-style: italic; font-size: 22px; line-height: 32px; color: rgba(247, 240, 230, .6); white-space: nowrap; }
+  .aulas--trilho .aulas__conta b { font-weight: 400; color: var(--rosa-claro); }
+  .aulas--trilho .aulas__barra { display: block; margin-top: 32px; height: 2px; border-radius: 2px; background: rgba(247, 240, 230, .16); overflow: clip; }
+  .aulas--trilho .aulas__barra i { display: block; height: 100%; background: var(--rosa-claro); transform-origin: 0 50%; transform: scaleX(0); }
+  .casa { margin-top: 96px; display: grid; grid-template-columns: 480px minmax(0, 1fr); gap: 96px; align-items: center; }
+  .casa__foto { background: var(--linho); border-radius: 32px; padding: 48px 64px; display: grid; place-items: center; }
+  .casa__foto img { width: 100%; max-width: 320px; height: auto; filter: drop-shadow(0 24px 32px rgba(42, 26, 32, .28)); rotate: -4deg; }
+  .casa .eti { color: var(--rosa); }
+  .casa .eti .semente { color: var(--vinho); }
+  .casa .h2 { color: var(--vinho); }
+  .casa p.texto { margin-top: 24px; color: var(--suave); max-width: 520px; }
+
+  /* ---------- 5. Quem viveu: a parede das fotos e mensagens reais (as mesmas da página no ar) ---------- */
+  .viveu { background: var(--linho); }
+  .viveu__cab { display: flex; justify-content: space-between; align-items: end; gap: 48px; }
+  .viveu__cab .eti { color: var(--rosa); }
+  .viveu__cab .eti .semente { color: var(--vinho); }
+  .viveu__cab .h2 { color: var(--vinho); max-width: 760px; }
+  .parede { position: relative; margin-top: 56px; max-height: 960px; overflow: clip; }
+  .parede::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 240px; background: linear-gradient(180deg, transparent, var(--linho)); pointer-events: none; }
+  .parede ul { list-style: none; margin: 0; padding: 0; columns: 4; column-gap: 16px; }
+  .parede li { break-inside: avoid; margin-bottom: 16px; }
+  .parede img { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--fio); background: var(--cartao); }
+  /* com movimento: as fotos viram colunas que passam devagar, uma subindo e a do lado descendo; param com o mouse em cima */
+  .parede__colunas { display: none; }
+  .parede--anda > ul { display: none; }
+  .parede--anda .parede__colunas { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 16px; align-items: start; height: 960px; }
+  .parede--anda .parede__colunas ul { columns: auto; display: flex; flex-direction: column; gap: 16px; padding-bottom: 16px; will-change: transform; }
+  .parede--anda .parede__colunas li { margin: 0; }
+  .parede--anda::before { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 96px; background: linear-gradient(0deg, transparent, var(--linho)); pointer-events: none; }
+  .parede--anda::after { z-index: 1; }
+  .viveu__nota { margin-top: 24px; color: var(--suave); }
+
+  /* ---------- 7. A Dra. (v4/v5) + a régua do ciclo na emenda de cima (creme encontra o escuro) ---------- */
+  .dra-sec { background: var(--noite); color: var(--papel); position: relative;
+    --padrao-mascara: radial-gradient(circle at 100% 100%, #000 0%, transparent 55%); }
+  .dra-sec > .regua { position: absolute; left: 0; right: 0; top: 24px; color: var(--rosa-claro); opacity: .45; }
+  .dra-sec__grade { display: grid; grid-template-columns: 480px minmax(0, 1fr); gap: 96px; align-items: center; }
+  .dra-sec .arco { width: 480px; }
+  .dra-sec .arco__fio { color: var(--ouro); opacity: .8; }
+  .dra-sec .eti { color: var(--rosa-claro); }
+  .dra-sec .h2 em { color: var(--rosa-claro); }
+  .dra-sec__texto { position: relative; padding: 48px 0 0 48px; }
+  .dra-sec__texto .vinheta { position: absolute; left: 0; top: 0; width: 96px; color: var(--ouro); opacity: .7; }
+  .dra-sec__texto > p.texto { margin-top: 24px; max-width: 560px; color: color-mix(in srgb, var(--papel) 86%, transparent); }
+  .dra-sec blockquote { margin: 32px 0 0; padding-left: 24px; border-left: 2px solid var(--rosa-claro); max-width: 600px;
+    font-family: var(--fonte-acento); font-style: italic; font-size: 22px; line-height: 32px; color: var(--papel); }
+  .fatos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 128px 128px; gap: 16px; margin-top: 40px; }
+  .fato { border-radius: 24px; border: 1px solid rgba(247, 240, 230, .16); background: rgba(247, 240, 230, .05); padding: 24px 32px;
+    display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+  .fato strong { font-family: var(--fonte-titulo); font-weight: 560; letter-spacing: -0.02em; font-size: 24px; line-height: 32px; color: var(--papel); }
+  .fato strong em { font-family: var(--fonte-acento); font-weight: 400; color: var(--rosa-claro); }
+  .fato span { font-size: 14px; line-height: 16px; letter-spacing: .04em; color: rgba(247, 240, 230, .72); }
+  .fato--livro { grid-row: 1 / 3; position: relative; isolation: isolate; overflow: clip; border-color: transparent; padding: 24px 32px; justify-content: flex-end; }
+  .fato--livro img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  .fato--livro::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(51,16,31,.88) 0%, rgba(51,16,31,.2) 46%, rgba(51,16,31,0) 70%); }
+
+  /* ---------- 8. Oferta: a lista à esquerda, o cartão de papel com o preço à direita ---------- */
+  .oferta { background: var(--vinho); color: var(--papel); --padrao-dose: .5;
+    --padrao-mascara: radial-gradient(ellipse 60% 70% at 0% 0%, #000 0%, transparent 70%); }
+  .oferta__grade { display: grid; grid-template-columns: minmax(0, 1fr) 496px; gap: 96px; align-items: center; }
+  .oferta .eti { color: var(--rosa-claro); }
+  .oferta .eti .semente { color: var(--papel); --cor-semente: var(--rosa-claro); }
+  .oferta .h2 em { color: var(--rosa-claro); }
+  .itens { list-style: none; margin: 40px 0 0; padding: 0; }
+  .itens li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 16px; padding-block: 16px; border-top: 1px solid rgba(247, 240, 230, .16); }
+  .itens li:first-child { border-top: 0; }
+  .itens .semente { margin-top: 4px; color: var(--papel); --cor-semente: var(--rosa-claro); }
+  .itens strong { display: block; font-weight: 600; font-size: 18px; line-height: 28px; }
+  .itens span { display: block; font-size: 16px; line-height: 24px; color: rgba(247, 240, 230, .76); }
+  .preco { padding: 48px 48px 40px; display: grid; gap: 8px; }
+  .preco__selo { justify-self: start; display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: var(--blush); color: var(--vinho); }
+  .preco__intro { margin-top: 16px; color: var(--suave); font-size: 16px; line-height: 24px; }
+  .preco__parcela { margin-top: 8px; font-family: var(--titulo); font-weight: 560; letter-spacing: -0.03em; font-size: 64px; line-height: 72px; color: var(--vinho); }
+  .preco__parcela small { font-size: 32px; letter-spacing: -0.01em; }
+  .preco__vista { font-size: 18px; line-height: 28px; color: var(--tinta); }
+  .preco .btn { margin-top: 24px; width: 100%; }
+  .preco__titulo { margin-top: 16px; font-family: var(--titulo); font-weight: 560; letter-spacing: -0.02em; font-size: 32px; line-height: 40px; color: var(--vinho); }
+  .preco__titulo + .preco__intro { margin-top: 8px; }
+  .preco[hidden] { display: none; }
+  .preco__seguro { margin-top: 16px; display: grid; gap: 8px; font-size: 14px; line-height: 16px; color: var(--suave); }
+  .preco__seguro p { display: flex; align-items: center; gap: 8px; }
+  .preco__seguro svg { width: 16px; height: 16px; flex: none; color: var(--ouro-escuro); }
+  .preco__seguro .link { font-size: 14px; line-height: 16px; color: var(--vinho); }
+
+  /* ---------- 9. Perguntas frequentes: título à esquerda, as perguntas abrindo à direita;
+     a semente marca a emenda com a oferta (escuro encontra o creme) ---------- */
+  .duvidas { background: var(--papel); position: relative; }
+  .no-emenda { position: absolute; left: 50%; top: 0; translate: -50% -50%; width: 64px; height: 64px; border-radius: 50%;
+    background: var(--papel); border: 1px solid var(--ouro); display: grid; place-items: center; box-shadow: 0 8px 24px rgba(20, 6, 12, .18); }
+  .no-emenda .semente { width: 24px; height: 24px; border-width: 6px; color: var(--vinho); }
+  .no-emenda .semente::after { width: 6px; height: 6px; }
+  .duvidas__grade { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 96px; align-items: start; }
+  .duvidas__cab .eti { color: var(--rosa); }
+  .duvidas__cab .eti .semente { color: var(--vinho); }
+  .duvidas__cab .h2 { color: var(--vinho); }
+  .duvidas__cab p.texto { margin-top: 16px; color: var(--suave); }
+  .duvidas__cab .link { display: inline-block; margin-top: 24px; color: var(--vinho); }
+  .perguntas details { border-top: 1px solid var(--fio); }
+  .perguntas details:last-child { border-bottom: 1px solid var(--fio); }
+  .perguntas summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) 32px; gap: 24px; align-items: center; padding-block: 24px;
+    font-family: var(--titulo); font-weight: 560; letter-spacing: -0.01em; font-size: 22px; line-height: 32px; color: var(--vinho); }
+  .perguntas summary::-webkit-details-marker { display: none; }
+  .perguntas summary::after { content: ""; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--fio);
+    background: linear-gradient(var(--rosa), var(--rosa)) center / 12px 2px no-repeat, linear-gradient(var(--rosa), var(--rosa)) center / 2px 12px no-repeat;
+    transition: background-size .4s cubic-bezier(.215, .61, .355, 1); }
+  /* FAQ (13/12): o + vira − recolhendo o traço de pé, no mesmo tempo e curva da abertura (0,4 s, power3.out). Com o JS,
+     a pergunta que está fechando ganha a classe "fechando" na hora do clique, então o ícone volta junto com o movimento. */
+  .perguntas details[open]:not(.fechando) summary::after { background-size: 12px 2px, 2px 0; }
+  @media (prefers-reduced-motion: reduce) { .perguntas summary::after { transition: none; } }
+  .perguntas summary:hover { color: var(--rosa); }
+  .perguntas summary:focus-visible { outline: 2px solid var(--rosa); outline-offset: 4px; border-radius: 4px; }
+  .perguntas details p { padding-bottom: 24px; color: var(--suave); max-width: 680px; }
+
+  /* ---------- 10. Fecho (v4) ---------- */
+  .fecho { color: var(--papel); background: var(--vinho);
+    --veu: linear-gradient(90deg, rgba(94,23,52,.96) 0%, rgba(94,23,52,.86) 45%, rgba(94,23,52,.35) 100%); min-height: 720px; display: grid; align-items: center; padding-block: 128px 208px; }
+  .fecho .fundo { object-position: 70% 40%; }
+  .fecho .linha { position: absolute; left: 0; right: 0; bottom: 16px; height: 200px; color: var(--rosa-claro); opacity: .4; z-index: 0; }
+  .fecho__texto { position: relative; z-index: 1; max-width: 640px; display: grid; gap: 24px; }
+  .fecho .h2 em { color: var(--rosa-claro); }
+  .fecho p.texto { color: color-mix(in srgb, var(--papel) 88%, transparent); }
+  .fecho .btn { justify-self: start; margin-top: 16px; }
+  .fecho__preco { font-size: 16px; line-height: 24px; color: rgba(247, 240, 230, .8); }
+
+  /* ---------- rodapé enxuto (leva 6, pedido do Luan): marca e aviso à esquerda; atendimento e redes à direita.
+     As redes são as quatro do rodapé da página de Natal (webinar/v4), em ícone de traço, num círculo de contorno fino. ---------- */
+  .rodape { background: var(--noite); color: var(--papel); padding-block: 96px 40px; }
+  .rodape__grade { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 48px 128px; align-items: start; }
+  .redes { display: flex; gap: 16px; }
+  .redes a { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(247, 240, 230, .32);
+    color: rgba(247, 240, 230, .9); transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+  .redes a:hover { background: var(--rosa-claro); border-color: var(--rosa-claro); color: var(--noite); text-decoration: none; }
+  .redes svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .rodape__marca img { width: 224px; height: auto; }
+  .rodape__marca p { margin-top: 24px; max-width: 360px; font-size: 14px; line-height: 24px; color: rgba(247, 240, 230, .7); }
+  .rodape h2 { font-family: var(--texto); font-size: 14px; line-height: 16px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--rosa-claro); margin-bottom: 24px; }
+  .rodape ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .rodape a { color: rgba(247, 240, 230, .86); text-decoration: none; font-size: 16px; line-height: 24px; transition: color .2s ease; }
+  .rodape a:hover { color: var(--papel); text-decoration: underline; text-underline-offset: 6px; }
+  .rodape a:focus-visible { outline: 2px solid var(--rosa-claro); outline-offset: 4px; border-radius: 4px; }
+  .rodape__base { margin-top: 80px; padding-top: 32px; border-top: 1px solid rgba(247, 240, 230, .14); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 48px;
+    font-size: 14px; line-height: 24px; color: rgba(247, 240, 230, .6); }
+  .rodape__base a { font-size: 14px; line-height: 24px; }
+
+  @media (max-width: 1100px) {
+    .dra-sec__grade { grid-template-columns: 1fr; gap: 48px; }
+    .dentro__grade, .duvidas__grade { grid-template-columns: 1fr; gap: 48px; }
+    .dentro__cab { position: static; }
+    .oferta__grade { grid-template-columns: 1fr; gap: 48px; }
+    .casa { grid-template-columns: 1fr; gap: 48px; }
+    .rodape__grade { grid-template-columns: 1fr 1fr; }
+    .rodape__marca { grid-column: 1 / -1; }
+    .espera__cab { grid-template-columns: 1fr; gap: 16px; }
+    .falas { grid-template-columns: 1fr 1fr; row-gap: 24px; }
+    .fala:nth-child(3) { padding-left: 0; border-left: 0; }
+    .espera__fecho { grid-template-columns: 1fr; gap: 24px; }
+  }
+  @media (max-width: 767px) {
+    .t-programa .hero { --veu: linear-gradient(180deg, rgba(51,16,31,.92) 0%, rgba(51,16,31,.74) 45%, rgba(51,16,31,.25) 100%); }
+    .t-programa .fundo { object-position: 60% 50%; }
+    .t-programa .cena { width: 100%; }
+    .t-programa .marca { width: 120%; left: -10%; top: 4%; }
+    .t-programa .pilula { left: 2%; top: 56%; }
+    .bloco { padding-block: 64px; }
+    .eti { margin-bottom: 16px; }
+    .acao { margin-top: 32px; }
+    .acao .btn { width: 100%; }
+    .espera { padding-top: 48px; }
+    .mesa { margin-top: 32px; }
+    .mesa__cena { border-radius: 16px; }
+    .mesa__cena img { aspect-ratio: 2216 / 1344; }
+    .marco { left: var(--mx-cel); width: 32px; height: 32px; font-size: 16px; line-height: 16px; box-shadow: 0 0 0 6px rgba(247, 240, 230, .35), 0 6px 12px rgba(51, 16, 31, .3); }
+    .falas { grid-template-columns: 1fr; row-gap: 0; margin-top: 24px; }
+    .fala, .fala + .fala, .fala:nth-child(3) { padding: 16px 0; border-left: 0; border-top: 1px solid var(--fio); }
+    .fala:first-child { border-top: 0; padding-top: 0; }
+    .fala { grid-template-columns: 32px minmax(0, 1fr); }
+    .fala q { font-size: 18px; line-height: 28px; }
+    .espera__fecho { margin-top: 40px; padding-top: 24px; }
+    .espera__garante { font-size: 24px; line-height: 32px; }
+    .espera__assina { margin-top: 16px; }
+    .diferenca { padding-top: 0; }
+    .diferenca .sangra__foto { position: relative; width: 100%; height: 320px; }
+    .diferenca .sangra__foto::after { background: linear-gradient(180deg, transparent 60%, var(--linho) 100%); }
+    .diferenca__grade { display: block; }
+    .diferenca__texto { padding: 32px 0 0; }
+    .diferenca { padding-bottom: 64px; }
+    .pares { margin-top: 24px; }
+    .pares { grid-template-columns: minmax(0, 5fr) 16px minmax(0, 7fr); column-gap: 8px; }
+    .pares__cab { margin-bottom: 8px; }
+    .pares__cab .rotulo { font-size: 12px; letter-spacing: .1em; }
+    .pares__cab .rotulo:last-child { padding-left: 16px; }
+    .par__antes { font-size: 16px; line-height: 24px; }
+    .par__seta { width: 16px; }
+    .par__depois { gap: 8px; padding: 8px 16px; border-radius: 12px; font-size: 18px; line-height: 24px; }
+    .par__depois .semente { display: none; }
+    .diferenca .acao { margin-top: 24px; }
+    .pilares { --padrao-mascara: linear-gradient(180deg, #000 0, transparent 96px, transparent calc(100% - 96px), #000 100%); }
+    .pilares__cab { margin-bottom: 24px; }
+    .bento-pilares { grid-template-columns: 1fr 1fr; grid-auto-rows: auto; gap: 8px; }
+    .pil { padding: 16px; border-radius: 16px; min-height: 224px; gap: 16px; }
+    .pil img { object-position: var(--x, 50%) 50%; }
+    .pil::before { background:
+      radial-gradient(ellipse 152px 120px at 0 0, rgba(20,32,24,.88) 0%, rgba(20,32,24,.76) 55%, rgba(20,32,24,0) 100%),
+      linear-gradient(0deg, rgba(20,32,24,.9) 0%, rgba(20,32,24,.86) 54%, rgba(20,32,24,.5) 68%, rgba(20,32,24,0) 80%); }
+    .pil--foto { min-height: 200px; padding: 24px; }
+    .pil--foto p { max-width: 208px; }
+    .pil--foto img { object-position: 50% 62%; }
+    .pil--foto::before { background: linear-gradient(90deg, rgba(20,32,24,.86) 0%, rgba(20,32,24,.58) 45%, rgba(20,32,24,0) 75%); }
+    .pil .n { font-size: 32px; line-height: 32px; }
+    .pil strong { font-size: 18px; line-height: 24px; }
+    .pil p { font-size: 14px; line-height: 20px; }
+    .pilares__fecho { margin-top: 32px; padding-top: 24px; grid-template-columns: 1fr; gap: 24px; }
+    .pilares__fecho .btn { width: 100%; }
+    .ganho { grid-template-columns: 48px minmax(0, 1fr); gap: 16px; padding-block: 24px; }
+    .ganho > b { font-size: 32px; line-height: 40px; }
+    .aulas { margin-top: 48px; border-radius: 24px; padding: 24px 16px; }
+    .aulas__cab { display: block; margin-bottom: 24px; }
+    .aulas__cab p { margin-top: 8px; }
+    .aulas__grade { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .aulas__grade img { border-radius: 8px; }
+    .casa { margin-top: 48px; gap: 32px; }
+    .casa__foto { padding: 32px; border-radius: 24px; }
+    .casa__foto img { max-width: 200px; }
+    .viveu__cab { display: block; }
+    .viveu__cab .btn { margin-top: 24px; width: 100%; }
+    .parede { margin-top: 32px; max-height: 720px; }
+    .parede ul { columns: 2; column-gap: 8px; }
+    .parede li { margin-bottom: 8px; }
+    .parede img { border-radius: 12px; }
+    .parede--anda .parede__colunas { height: 720px; gap: 8px; }
+    .parede--anda .parede__colunas ul { gap: 8px; padding-bottom: 8px; }
+    .dra-sec > .regua { top: 16px; }
+    .dra-sec { --padrao-mascara: linear-gradient(0deg, #000 0, transparent 160px); padding-top: 96px; }
+    .dra-sec .arco { width: min(100%, 320px); margin-inline: auto; }
+    .dra-sec__texto { padding: 32px 0 0 24px; }
+    .dra-sec__texto .vinheta { width: 56px; }
+    .dra-sec blockquote { font-size: 18px; line-height: 28px; padding-left: 16px; }
+    .fatos { grid-template-rows: 240px auto; gap: 8px; margin-top: 32px; }
+    .fato { padding: 16px; border-radius: 16px; min-height: 96px; }
+    .fato strong { font-size: 18px; line-height: 24px; }
+    .fato--livro { grid-row: 1; grid-column: 1 / 3; padding: 16px; }
+    .preco { padding: 32px 24px; }
+    .preco__parcela { font-size: 48px; line-height: 56px; }
+    .preco__parcela small { font-size: 24px; }
+    .no-emenda { width: 48px; height: 48px; }
+    .no-emenda .semente { width: 18px; height: 18px; border-width: 4px; }
+    .no-emenda .semente::after { width: 4px; height: 4px; }
+    .perguntas summary { font-size: 18px; line-height: 24px; padding-block: 16px; gap: 16px; }
+    .fecho { min-height: 0; padding-block: 96px 128px;
+      --veu: linear-gradient(180deg, rgba(94,23,52,.9) 0%, rgba(94,23,52,.86) 60%, rgba(94,23,52,.6) 100%); }
+    .fecho .fundo { object-position: 75% 50%; }
+    .fecho .linha { height: 96px; bottom: 16px; }
+    .fecho .btn { width: 100%; }
+    .rodape { padding-block: 64px 32px; }
+    .rodape__grade { grid-template-columns: 1fr; gap: 40px; }
+    .rodape__marca img { width: 168px; }
+    .rodape__base { margin-top: 48px; flex-direction: column; }
+  }
+</style>
+<script>
+  (function () { // sem variável global: o onePixel usa window.px
+    if (location.hostname !== 'p.grupoconceber.com') return;
+    var s = document.createElement('script');
+    s.src = 'https://px.grupoconceber.com/_px/t/pk_grupoconceber_d874174c9cdc.js';
+    s.async = true;
+    document.head.appendChild(s);
+  })();
+</script>
+</head>
+<body class="t-programa">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="seta" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="cadeado" viewBox="0 0 16 16"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v7h-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="escudo" viewBox="0 0 16 16"><path d="M8 1.5 2.5 3.5v4c0 3.2 2.3 5.8 5.5 7 3.2-1.2 5.5-3.8 5.5-7v-4zM5.5 8l1.8 1.8L10.8 6.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="conversa" viewBox="0 0 16 16"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+</svg>
+
+<section class="hero fundo-foto">
+  <picture>
+    <source media="(max-width: 767px)" srcset="fundos/vinho-tulipas-v5-900.webp">
+    <img class="fundo fundo--regua" src="fundos/vinho-tulipas-v5-tela.webp" width="4128" height="1024" style="--bg-ar: 4.03125; --bg-cx: .69" alt="" fetchpriority="high">
+  </picture>
+  <header class="topo area">
+    <img class="topo__logo" src="logo/antigo/programa-antigo-branco.webp" width="1083" height="293" alt="Programa Conceber">
+  </header>
+  <div class="hero__grade area">
+    <div class="hero__texto">
+      <p class="eyebrow rotulo"><i class="semente" aria-hidden="true"></i>12 semanas com a Dra. Talita Melo</p>
+      <h1 class="h1">O melhor acompanhamento para engravidar <em>de forma natural.</em></h1>
+      <p class="hero__sub texto">Programa semanal para engravidar de forma rápida, com mentorias, análises de exames e prescrição de suplementação.</p>
+      <div class="acoes">
+        <a class="btn" href="#oferta">Quero engravidar de forma natural <svg class="seta"><use href="#seta"/></svg></a>
+        <a class="link" href="#pilares">Como funciona</a>
+      </div>
+    </div>
+    <div class="cena">
+      <span class="atras orn orn--marca-dagua marca" aria-hidden="true"></span>
+      <span class="sombra"><img class="dra" src="img/dra-talita-020-v5.webp" width="748" height="1400" alt="Dra. Talita Melo" style="--f: .25; --c: .005"></span>
+      <span class="pilula">Dra. Talita Melo</span>
+    </div>
+  </div>
+</section>
+
+<div class="faixa-emenda" aria-label="O que o Programa Conceber entrega">
+  <div class="faixa-emenda__linha" aria-hidden="true" data-faixa>
+    <span class="faixa-emenda__grupo"><span>Acompanhamento de 12 semanas</span><i class="semente"></i><span>Os 7 Pilares da Fertilidade</span><i class="semente"></i><span>Mentorias semanais com a Dra. Talita</span><i class="semente"></i><span>Resposta das dúvidas em até 48h</span><i class="semente"></i><span>Planner físico na sua casa</span><i class="semente"></i><span>Acompanhamento de 12 semanas</span><i class="semente"></i><span>Os 7 Pilares da Fertilidade</span><i class="semente"></i><span>Mentorias semanais com a Dra. Talita</span><i class="semente"></i><span>Resposta das dúvidas em até 48h</span><i class="semente"></i><span>Planner físico na sua casa</span><i class="semente"></i></span>
+    <span class="faixa-emenda__grupo"><span>Acompanhamento de 12 semanas</span><i class="semente"></i><span>Os 7 Pilares da Fertilidade</span><i class="semente"></i><span>Mentorias semanais com a Dra. Talita</span><i class="semente"></i><span>Resposta das dúvidas em até 48h</span><i class="semente"></i><span>Planner físico na sua casa</span><i class="semente"></i><span>Acompanhamento de 12 semanas</span><i class="semente"></i><span>Os 7 Pilares da Fertilidade</span><i class="semente"></i><span>Mentorias semanais com a Dra. Talita</span><i class="semente"></i><span>Resposta das dúvidas em até 48h</span><i class="semente"></i><span>Planner físico na sua casa</span><i class="semente"></i></span>
+  </div>
+</div>
+
+<section class="bloco espera" id="espera">
+  <div class="area">
+    <header class="espera__cab" data-entra>
+      <div>
+        <p class="eti rotulo"><i class="semente" aria-hidden="true"></i>A espera</p>
+        <h2 class="h2">Como se não conseguir engravidar <em>fosse comum.</em></h2>
+      </div>
+      <p class="sub texto">Como especialistas em fertilidade, já ouvimos inúmeras histórias de tentantes que foram tratadas como estatísticas pelos profissionais que as atendiam, ou pela própria rede de apoio.</p>
+    </header>
+    <figure class="mesa" data-mesa>
+      <div class="mesa__cena">
+        <picture>
+          <source media="(max-width: 767px)" srcset="cenas/espera/mesa-espera-celular.webp">
+          <img src="cenas/espera/mesa-espera-2400.webp" srcset="cenas/espera/mesa-espera-1440.webp 1440w, cenas/espera/mesa-espera-2400.webp 2400w" sizes="(min-width: 1500px) 1440px, 100vw" width="2400" height="1018" alt="Uma mesa com toalha de linho rosa perto da janela: um calendário com dias riscados, um envelope aberto com resultados de exame, uma xícara de chá, um teste de gravidez sobre o guardanapo, o celular virado e um vaso de tulipas" loading="lazy">
+        </picture>
+        <span class="marco" style="--mx: 23%; --mx-cel: 10.4%; --my: 42%" aria-hidden="true" data-marco>1</span>
+        <span class="marco" style="--mx: 42%; --mx-cel: 37.5%; --my: 66%" aria-hidden="true" data-marco>2</span>
+        <span class="marco" style="--mx: 67%; --mx-cel: 73.2%; --my: 72%" aria-hidden="true" data-marco>3</span>
+        <span class="marco" style="--mx: 78.6%; --mx-cel: 89.8%; --my: 86%" aria-hidden="true" data-marco>4</span>
+      </div>
+      <figcaption>
+        <ol class="falas">
+          <li class="fala" data-fala><b aria-hidden="true">1</b><q>Não acha que já está velha para engravidar?</q></li>
+          <li class="fala" data-fala><b aria-hidden="true">2</b><q>Com esse diagnóstico, você não vai conseguir</q></li>
+          <li class="fala" data-fala><b aria-hidden="true">3</b><q>Você já tentou tanto. Ser mãe pode não ser pra você.</q></li>
+          <li class="fala" data-fala><b aria-hidden="true">4</b><q>Olha o tanto de dinheiro que você já gastou</q></li>
+        </ol>
+      </figcaption>
+    </figure>
+    <div class="espera__fecho" data-entra>
+      <p class="texto">Eu mesma, que hoje tenho dois filhos nos braços, já senti isso na pele. <b>Então, estou aqui para te garantir:</b></p>
+      <p class="espera__garante">Seu diagnóstico, sua idade ou os seus exames <em>não determinam a sua fertilidade.</em><span class="espera__assina">Dra. Talita Melo</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="bloco diferenca sangra sangra--esquerda">
+  <div class="sangra__foto"><img src="cenas/calendario-dia-marcado-retrato.webp" width="864" height="1080" alt="Calendário de mesa com um dia circulado a lápis, ao lado de uma caneca e de folhas de tulipa" loading="lazy"></div>
+  <div class="area diferenca__grade">
+    <div class="diferenca__texto">
+      <div data-entra>
+        <p class="eti rotulo" style="color: var(--rosa)"><i class="semente" aria-hidden="true" style="color: var(--vinho)"></i>Antes e depois</p>
+        <h2 class="h2">Não era falta de fé, a idade ou os diagnósticos. <em>Elas só precisavam de acompanhamento.</em></h2>
+      </div>
+      <div class="pares" data-pares>
+        <div class="pares__cab" aria-hidden="true"><span class="rotulo">Antes</span><span class="rotulo">Depois do Programa Conceber</span></div>
+        <ol>
+          <li class="par"><span class="par__antes"><span class="sr">Antes: </span>Falta de direção</span><svg class="par__seta" viewBox="0 0 32 16" aria-hidden="true"><path d="M1 8h28M23 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="par__depois" data-depois><i class="semente" aria-hidden="true"></i><span><span class="sr">Depois: </span>Plano prático e emocional</span></span></li>
+          <li class="par"><span class="par__antes"><span class="sr">Antes: </span>Marido distante</span><svg class="par__seta" viewBox="0 0 32 16" aria-hidden="true"><path d="M1 8h28M23 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="par__depois" data-depois><i class="semente" aria-hidden="true"></i><span><span class="sr">Depois: </span>Parceiro junto no processo</span></span></li>
+          <li class="par"><span class="par__antes"><span class="sr">Antes: </span>Tentativas solitárias</span><svg class="par__seta" viewBox="0 0 32 16" aria-hidden="true"><path d="M1 8h28M23 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="par__depois" data-depois><i class="semente" aria-hidden="true"></i><span><span class="sr">Depois: </span>Acompanhamento profissional</span></span></li>
+          <li class="par"><span class="par__antes"><span class="sr">Antes: </span>Alimentação desorganizada</span><svg class="par__seta" viewBox="0 0 32 16" aria-hidden="true"><path d="M1 8h28M23 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="par__depois" data-depois><i class="semente" aria-hidden="true"></i><span><span class="sr">Depois: </span>Alimentação direcionada</span></span></li>
+          <li class="par"><span class="par__antes"><span class="sr">Antes: </span>Não entender os exames</span><svg class="par__seta" viewBox="0 0 32 16" aria-hidden="true"><path d="M1 8h28M23 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="par__depois" data-depois><i class="semente" aria-hidden="true"></i><span><span class="sr">Depois: </span>Tudo explicado com clareza</span></span></li>
+        </ol>
+      </div>
+      <div class="acao"><a class="btn" href="#oferta">Vou engravidar também <svg class="seta"><use href="#seta"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloco pilares padrao padrao--semente-claro" id="pilares">
+  <div class="area">
+    <header class="pilares__cab" data-entra>
+      <p class="eti rotulo" style="color: var(--rosa)"><i class="semente" aria-hidden="true" style="color: var(--vinho)"></i>O método</p>
+      <h2 class="h2">Os 7 Pilares <em>da Fertilidade</em></h2>
+      <p class="cab sub texto" style="color: var(--suave); margin-top: 16px; max-width: 560px">As chances de você engravidar são muito maiores se você trabalhar estes 7 pilares fundamentais para quem quer engravidar.</p>
+    </header>
+    <ol class="bento-pilares">
+      <li class="pil pil--foto" data-pil>
+        <img src="fundos/mesa-posta-detox-900.webp" width="900" height="1200" alt="" loading="lazy">
+        <span class="n">01</span>
+        <div><strong>Detox</strong><p>Detox completo do corpo e da mente.</p></div>
+      </li>
+      <li class="pil" data-pil style="--x: 62%">
+        <img src="cenas/pilares/02-nutricao-cartao.webp" width="800" height="582" alt="" loading="lazy">
+        <span class="n">02</span>
+        <div><strong>Equilíbrio nutricional</strong><p>Alimentação que favorece o ciclo fértil.</p></div>
+      </li>
+      <li class="pil" data-pil style="--x: 88%">
+        <img src="cenas/pilares/03-hormonal-cartao.webp" width="800" height="582" alt="" loading="lazy">
+        <span class="n">03</span>
+        <div><strong>Equilíbrio hormonal</strong><p>Regulação hormonal natural e contínua.</p></div>
+      </li>
+      <li class="pil" data-pil style="--x: 30%">
+        <img src="cenas/pilares/04-atividade-cartao.webp" width="800" height="582" alt="" loading="lazy">
+        <span class="n">04</span>
+        <div><strong>Atividade física</strong><p>Treinos que ativam o seu sistema reprodutivo.</p></div>
+      </li>
+      <li class="pil" data-pil style="--x: 45%">
+        <img src="cenas/pilares/05-sono-cartao.webp" width="800" height="582" alt="" loading="lazy">
+        <span class="n">05</span>
+        <div><strong>Sono</strong><p>Sono profundo e restaurador.</p></div>
+      </li>
+      <li class="pil" data-pil style="--x: 58%">
+        <img src="cenas/pilares/06-emocional-cartao.webp" width="800" height="582" alt="" loading="lazy">
+        <span class="n">06</span>
+        <div><strong>Equilíbrio emocional</strong><p>Estabilidade emocional ao longo do ciclo.</p></div>
+      </li>
+      <li class="pil" data-pil style="--x: 55%">
+        <img src="cenas/pilares/07-masculina-cartao.webp" width="800" height="582" alt="" loading="lazy">
+        <span class="n">07</span>
+        <div><strong>Fertilidade masculina</strong><p>A participação ativa do parceiro.</p></div>
+      </li>
+    </ol>
+    <div class="pilares__fecho">
+      <div>
+        <p class="texto">Existem 7 pilares que, se bem trabalhados, podem te fazer engravidar já nos próximos meses.</p>
+        <a class="btn" href="#oferta">Quero acompanhamento para engravidar <svg class="seta"><use href="#seta"/></svg></a>
+      </div>
+      <figure>
+        <div class="etiqueta-foto">
+          <img src="elementos/etiqueta-linho-800.webp" width="800" height="451" alt="" loading="lazy">
+          <div class="etiqueta-foto__texto">
+            <span class="etiqueta-foto__rotulo">Programa Conceber</span>
+            <strong class="etiqueta-foto__titulo">12 semanas <em>de acompanhamento</em></strong>
+            <span class="etiqueta-foto__rodape">os 7 Pilares da Fertilidade</span>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="bloco dentro" id="por-dentro">
+  <div class="area">
+    <div class="dentro__grade">
+      <header class="dentro__cab" data-entra>
+        <p class="eti rotulo"><i class="semente" aria-hidden="true"></i>Por dentro</p>
+        <h2 class="h2">Veja tudo que <em>você vai receber.</em></h2>
+        <p class="texto" style="margin-top: 16px; color: var(--suave)">Orientação médica, apoio emocional e ferramentas práticas para melhorar sua fertilidade em 90 dias.</p>
+      </header>
+      <ol class="ganhos">
+        <li class="ganho" data-ganho>
+          <b aria-hidden="true">01</b>
+          <div>
+            <h3 class="h3">Rotina</h3>
+            <ul class="texto">
+              <li>Planner físico.</li>
+              <li>Planos alimentares desenvolvidos por nutricionistas.</li>
+              <li>Cardápios e receitas práticas para fertilidade.</li>
+              <li>Listas de compras semanais.</li>
+              <li>Treinos físicos com foco em ativação da fertilidade.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="ganho" data-ganho>
+          <b aria-hidden="true">02</b>
+          <div>
+            <h3 class="h3">Cuidado</h3>
+            <ul class="texto">
+              <li>Comunidade para dividir conquistas e desafios.</li>
+              <li>Mentorias semanais com a Dra. Talita, a Nutri Gabi e o corpo técnico.</li>
+              <li>Resposta das dúvidas em até 48h.</li>
+              <li>Análise do seu quadro geral, histórico e exames.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="ganho" data-ganho>
+          <b aria-hidden="true">03</b>
+          <div>
+            <h3 class="h3">Clareza</h3>
+            <ul class="texto">
+              <li>Material complementar sobre cada tema.</li>
+              <li>Aulas curtas, didáticas e aplicáveis à sua realidade.</li>
+              <li>Plataforma digital com acesso fácil e organizado.</li>
+              <li>Trilha de conhecimento semanal.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="aulas" data-aulas>
+      <div class="aulas__cab">
+        <div>
+          <h3 class="h3">Confira os conteúdos <em>da plataforma</em></h3>
+          <p class="menor">Capas das aulas como estão hoje na plataforma do Programa Conceber.</p>
+        </div>
+        <p class="aulas__conta" aria-hidden="true"><b data-aulas-n>01</b> / 08</p>
+      </div>
+      <div class="aulas__janela">
+        <ul class="aulas__grade" data-aulas-trilho>
+          <li><img src="plataforma/plat-01.webp" width="793" height="508" alt="Aula Exames avançados" loading="lazy"></li>
+          <li><img src="plataforma/plat-02.webp" width="793" height="508" alt="Aula Tempo de Espera" loading="lazy"></li>
+          <li><img src="plataforma/plat-03.webp" width="793" height="508" alt="Aula Nutrição e fertilidade masculina" loading="lazy"></li>
+          <li><img src="plataforma/plat-04.webp" width="793" height="508" alt="Aula Treino Semanal" loading="lazy"></li>
+          <li><img src="plataforma/plat-05.webp" width="793" height="508" alt="Aula Ciclo Menstrual" loading="lazy"></li>
+          <li><img src="plataforma/plat-06.webp" width="793" height="508" alt="Aula Saúde Mitocondrial" loading="lazy"></li>
+          <li><img src="plataforma/plat-07.webp" width="794" height="508" alt="Aula Hormônios da sexualidade" loading="lazy"></li>
+          <li><img src="plataforma/plat-08.webp" width="793" height="508" alt="Aula Idade e nutrição" loading="lazy"></li>
+        </ul>
+      </div>
+      <div class="aulas__barra" aria-hidden="true"><i data-aulas-barra></i></div>
+    </div>
+
+    <div class="casa">
+      <div class="casa__foto"><img src="img/planner-conceber.webp" width="500" height="548" alt="O Planner Conceber, de capa rosa e espiral" loading="lazy"></div>
+      <div data-entra>
+        <p class="eti rotulo"><i class="semente" aria-hidden="true"></i>Na sua casa</p>
+        <h2 class="h2">E o Programa Conceber <em>chega até a sua casa.</em></h2>
+        <p class="texto">O Planner Conceber, para acompanhar o ciclo menstrual e a alimentação, e o Box Conceber, entregue na sua casa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloco viveu" id="depoimentos">
+  <div class="area">
+    <div class="viveu__cab" data-entra>
+      <div>
+        <p class="eti rotulo"><i class="semente" aria-hidden="true"></i>Quem viveu</p>
+        <h2 class="h2">Elas ouviram dos médicos que não conseguiriam, <em>mas hoje têm um filho nos braços.</em></h2>
+      </div>
+      <a class="btn" href="#oferta">Quero conquistar meu positivo! <svg class="seta"><use href="#seta"/></svg></a>
+    </div>
+    <div class="parede" data-parede>
+      <ul>
+        <li><img src="depoimentos/aluna-01.webp" width="480" height="442" alt="Foto enviada por uma aluna: o casal com o bebê no colo, ao lado da árvore de Natal" loading="lazy"></li>
+        <li><img src="depoimentos/dep-a2.webp" width="560" height="961" alt="Mensagem de uma aluna contando o nascimento do filho" loading="lazy"></li>
+        <li><img src="depoimentos/aluna-04.webp" width="451" height="569" alt="Foto enviada por uma aluna grávida" loading="lazy"></li>
+        <li><img src="depoimentos/dep-b3.webp" width="560" height="906" alt="Mensagem de uma aluna com a foto do chá revelação" loading="lazy"></li>
+        <li><img src="depoimentos/aluna-07.webp" width="457" height="618" alt="Foto enviada por uma aluna com o bebê recém-nascido" loading="lazy"></li>
+        <li><img src="depoimentos/dep-a5.webp" width="560" height="1212" alt="Mensagem de uma aluna agradecendo o acompanhamento" loading="lazy"></li>
+        <li><img src="depoimentos/dep-a1.webp" width="560" height="560" alt="Mensagem de uma aluna com a imagem do ultrassom" loading="lazy"></li>
+        <li><img src="depoimentos/aluna-05.webp" width="455" height="493" alt="Foto enviada por um casal de alunos anunciando a gravidez" loading="lazy"></li>
+        <li><img src="depoimentos/dep-b1.webp" width="560" height="560" alt="Mensagem de uma aluna grávida" loading="lazy"></li>
+        <li><img src="depoimentos/aluna-08.webp" width="480" height="320" alt="Foto enviada por uma família de alunos com os bebês" loading="lazy"></li>
+        <li><img src="depoimentos/dep-a7.webp" width="560" height="884" alt="Mensagem de uma aluna com o teste positivo" loading="lazy"></li>
+        <li><img src="depoimentos/aluna-10.webp" width="480" height="480" alt="Foto enviada por uma aluna grávida com a família" loading="lazy"></li>
+        <li><img src="depoimentos/aluna-02.webp" width="369" height="481" alt="Foto enviada por um casal de alunos com o teste positivo, na praia" loading="lazy"></li>
+        <li><img src="depoimentos/dep-b5.webp" width="560" height="486" alt="Mensagem de uma aluna contando a gestação" loading="lazy"></li>
+        <li><img src="depoimentos/aluna-11.webp" width="480" height="480" alt="Foto enviada por um casal de alunos à espera do bebê" loading="lazy"></li>
+        <li><img src="depoimentos/dep-a6.webp" width="560" height="747" alt="Mensagem de uma aluna contando o positivo" loading="lazy"></li>
+        <li><img src="depoimentos/aluna-09.webp" width="480" height="288" alt="Foto enviada por uma família de alunos no hospital, com o recém-nascido" loading="lazy"></li>
+        <li><img src="depoimentos/dep-b6.webp" width="506" height="452" alt="Mensagem de uma aluna com a imagem do ultrassom" loading="lazy"></li>
+      </ul>
+    </div>
+    <p class="viveu__nota menor">Fotos e mensagens reais, enviadas pelas alunas.</p>
+  </div>
+</section>
+
+<section class="bloco dra-sec padrao padrao--ciclo-escuro" id="dra">
+  <span class="orn orn--regua regua" aria-hidden="true"></span>
+  <div class="area dra-sec__grade">
+    <figure class="arco" style="margin:0">
+      <img class="arco__foto" src="img/dra-talita-057.webp" width="1000" height="1498" alt="Dra. Talita Melo sentada numa poltrona, com um livro nas mãos" loading="lazy">
+      <span class="orn orn--arco arco__fio" aria-hidden="true"></span>
+    </figure>
+    <div class="dra-sec__texto" data-entra>
+      <span class="orn orn--vinheta vinheta" aria-hidden="true"></span>
+      <p class="eti rotulo"><i class="semente" aria-hidden="true" style="color: var(--papel); --cor-semente: var(--rosa-claro)"></i>Quem vai cuidar de você</p>
+      <h2 class="h2">Quem sou eu para te ajudar <em>a engravidar?</em></h2>
+      <p class="texto">Meu nome é Talita Melo. Sou médica ginecologista, referência em fertilidade no Brasil, autora do livro FÉrtilidade e fundadora do Programa Conceber, um dos maiores programas de acompanhamento para quem quer engravidar no Brasil.</p>
+      <blockquote>“Com 7 diagnósticos, passei 10 anos no deserto da infertilidade e precisei enviar 5 filhos a Deus. Mas, hoje tenho 2 garotos lindos nos braços.”</blockquote>
+      <p class="texto">Isso só foi possível porque eu tratei os 7 Pilares da Fertilidade, que é justamente o que você pode começar a fazer agora, por meio do Programa Conceber.</p>
+      <div class="fatos">
+        <div class="fato fato--livro">
+          <img src="img/dra-talita-005-livro.webp" width="720" height="720" alt="As mãos da Dra. Talita Melo sobre o livro FÉrtilidade" loading="lazy">
+          <strong>Autora do livro <em>FÉrtilidade</em></strong>
+        </div>
+        <div class="fato"><strong>Ginecologista</strong><span>CRMMG 51.250 · RQE 32194</span></div>
+        <div class="fato"><strong>Fundadora do <em>Programa Conceber</em></strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloco oferta padrao padrao--semente-escuro" id="oferta">
+  <div class="area oferta__grade">
+    <div data-entra>
+      <p class="eti rotulo"><i class="semente" aria-hidden="true"></i>Tudo o que você recebe</p>
+      <h2 class="h2">Faça parte da mais completa <em>Mentoria em Fertilidade do Brasil.</em></h2>
+      <ul class="itens">
+        <li><i class="semente" aria-hidden="true"></i><div><strong>Programa Conceber</strong><span>Acompanhamento completo para engravidar.</span></div></li>
+        <li><i class="semente" aria-hidden="true"></i><div><strong>Panorama Fértil</strong><span>Orientação de exames.</span></div></li>
+        <li><i class="semente" aria-hidden="true"></i><div><strong>Prescrição de Suplementação</strong><span>Personalizada para você.</span></div></li>
+        <li><i class="semente" aria-hidden="true"></i><div><strong>Masterclasses sobre Diagnósticos</strong><span>SOP, endometriose, baixa reserva e outros.</span></div></li>
+        <li><i class="semente" aria-hidden="true"></i><div><strong>Conceber com Amor</strong><span>Para quando você engravidar.</span></div></li>
+        <li><i class="semente" aria-hidden="true"></i><div><strong>Box Conceber</strong><span>Entregue na sua casa.</span></div></li>
+        <li><i class="semente" aria-hidden="true"></i><div><strong>Cursos Complementares</strong><span>Trombofilia, espiritualidade, mobilidade e outros.</span></div></li>
+        <li><i class="semente" aria-hidden="true"></i><div><strong>Planner Conceber</strong><span>Ciclo menstrual, alimentação e outros.</span></div></li>
+      </ul>
+    </div>
+    <div class="cartao preco" data-oferta="aberta">
+      <span class="preco__selo rotulo">Inscrições abertas</span>
+      <p class="preco__intro">Mas, hoje, você pode começar seu acompanhamento:</p>
+      <p class="preco__parcela"><small>12x de</small> <span data-preco="parcela">R$ 299,90</span></p>
+      <p class="preco__vista">ou <span data-preco="avista">R$ 2.997,90</span> à vista</p>
+      <a class="btn" href="https://conceber.link/detox-inscricao-2" data-checkout>Quero engravidar nos próximos meses <svg class="seta"><use href="#seta"/></svg></a>
+      <div class="preco__seguro">
+        <p><svg><use href="#cadeado"/></svg>Compra segura</p>
+        <p><svg><use href="#escudo"/></svg>Garantia de 7 dias, conforme a lei.</p>
+        <p><svg><use href="#conversa"/></svg><a class="link" href="https://api.whatsapp.com/send/?phone=553182343964&amp;text=Ol%C3%A1!%20Tenho%20interesse%20em%20participar%20do%20Conceber%2C%20mas%20queria%20conversar%20com%20um%20assessor%20antes%20de%20fazer%20minha%20inscri%C3%A7%C3%A3o.">Falar com um assessor do Programa Conceber</a></p>
+      </div>
+    </div>
+    <div class="cartao preco" data-oferta="espera" hidden>
+      <span class="preco__selo rotulo">Inscrições fechadas neste momento</span>
+      <p class="preco__titulo">Quer receber um aviso quando as inscrições do Programa Conceber abrirem novamente?</p>
+      <p class="preco__intro">Entre na lista de espera para ser avisada sobre a próxima abertura e receber as informações do programa, ou fale com um assessor do Programa Conceber.</p>
+      <a class="btn" href="https://forms.grupoconceber.com/?fluent-form=43">Entrar na lista de espera! <svg class="seta"><use href="#seta"/></svg></a>
+      <div class="preco__seguro">
+        <p><svg><use href="#conversa"/></svg><a class="link" href="https://api.whatsapp.com/send/?phone=553182343964&amp;text=Ol%C3%A1!%20Conheci%20a%20proposta%20do%20Conceber%20no%20Detox%20e%20fiquei%20com%20algumas%20d%C3%BAvidas%20antes%20de%20concluir%20minha%20inscri%C3%A7%C3%A3o.%20Posso%20falar%20com%20um%20assessor%3F">Falar com um assessor do Programa Conceber</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloco duvidas" id="duvidas">
+  <span class="no-emenda" aria-hidden="true"><i class="semente"></i></span>
+  <div class="area duvidas__grade">
+    <header class="duvidas__cab" data-entra>
+      <p class="eti rotulo"><i class="semente" aria-hidden="true"></i>Dúvidas</p>
+      <h2 class="h2">Perguntas <em>frequentes</em></h2>
+      <p class="texto">Se ficou alguma dúvida de fora, fale com a equipe do Programa Conceber antes de entrar.</p>
+      <a class="link" href="https://api.whatsapp.com/send/?phone=553182343964&amp;text=Ol%C3%A1!%20Tenho%20interesse%20em%20participar%20do%20Conceber%2C%20mas%20queria%20conversar%20com%20um%20assessor%20antes%20de%20fazer%20minha%20inscri%C3%A7%C3%A3o.">Falar com um assessor do Programa Conceber</a>
+    </header>
+    <div class="perguntas">
+      <details>
+        <summary>O Programa Conceber é para mim, mesmo que eu já esteja tentando engravidar há anos?</summary>
+        <p class="texto">Sim! O Programa Conceber foi desenvolvido para mulheres que desejam se preparar para a gravidez, inclusive aquelas que já enfrentam dificuldades para engravidar. Durante 12 semanas, você terá orientações e acompanhamento para cuidar da sua fertilidade de forma mais completa.</p>
+      </details>
+      <details>
+        <summary>E se eu tiver SOP, endometriose, baixa reserva ovariana ou outros diagnósticos?</summary>
+        <p class="texto">O programa contempla orientações sobre diferentes condições que podem interferir na fertilidade, além de uma avaliação individual do seu histórico e exames. Os cuidados indicados dependerão das necessidades identificadas no seu caso.</p>
+      </details>
+      <details>
+        <summary>Como funciona o acompanhamento durante as 12 semanas?</summary>
+        <p class="texto">Você terá uma trilha semanal de aulas práticas, planos alimentares, orientações de atividade física, mentorias semanais com a Dra. Talita e sua equipe, além de uma comunidade para esclarecer dúvidas.</p>
+      </details>
+      <details>
+        <summary>O Planner Conceber está incluído?</summary>
+        <p class="texto">Sim! Você receberá o Planner físico no endereço cadastrado, conforme as condições de envio do programa.</p>
+      </details>
+      <details>
+        <summary>O Programa Conceber garante que vou engravidar?</summary>
+        <p class="texto">Não. A gravidez depende de diversos fatores individuais e do casal. O Programa Conceber oferece acompanhamento e orientações para apoiar sua preparação, mas não garante um resultado específico.</p>
+      </details>
+      <details>
+        <summary>Posso parcelar minha inscrição?</summary>
+        <p class="texto">Sim! Você pode fazer a sua inscrição em até 12x, ou à vista. O valor do momento está na oferta, logo acima.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="fecho fundo-foto">
+  <picture>
+    <source media="(max-width: 767px)" srcset="cenas/gestante-maos-linho-960.webp">
+    <img class="fundo" src="cenas/gestante-maos-linho-1920.webp" width="1920" height="1072" alt="">
+  </picture>
+  <span class="orn orn--linha linha" aria-hidden="true"></span>
+  <div class="area">
+    <div class="fecho__texto" data-entra>
+      <p class="eti rotulo" style="color: var(--rosa-claro)"><i class="semente" aria-hidden="true" style="color: var(--papel); --cor-semente: var(--rosa-claro)"></i>Programa Conceber</p>
+      <h2 class="h2">Os 7 Pilares aplicados <em>no seu dia a dia.</em></h2>
+      <p class="texto">Mentorias médicas semanais, cronogramas nutricionais focados em fertilidade, receitas, materiais sobre diagnósticos e ciclo menstrual, e análise médica de exames com prescrição de suplementação.</p>
+      <a class="btn" href="#oferta">Começar o acompanhamento agora <svg class="seta"><use href="#seta"/></svg></a>
+      <p class="fecho__preco" data-fecho-preco>12x de <span data-preco="parcela">R$ 299,90</span> ou <span data-preco="avista">R$ 2.997,90</span> à vista.</p>
+    </div>
+  </div>
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.75" y="3.75" width="16.5" height="16.5" rx="5"/><circle cx="12" cy="12" r="3.9"/><circle cx="16.9" cy="7.1" r=".4"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M15.25 4.25h-1.9a3.1 3.1 0 0 0-3.1 3.1v12.4M7.75 10.75h7"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2.75" y="5.75" width="18.5" height="12.5" rx="4"/><path d="M10.25 9.4v5.2l4.4-2.6z"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M12 3.75a8.25 8.25 0 0 0-7.1 12.45L3.75 20.25l4.15-1.1A8.25 8.25 0 1 0 12 3.75z"/><path d="M9.3 8.4c.2-.35.45-.4.7-.4h.35c.2 0 .35.1.45.35l.55 1.3c.1.2.05.45-.1.6l-.45.5c-.1.1-.1.3 0 .45a6.1 6.1 0 0 0 2.25 2.25c.15.1.35.1.45 0l.5-.45c.15-.15.4-.2.6-.1l1.3.55c.25.1.35.25.35.45v.35c0 .25-.05.5-.4.7a2.6 2.6 0 0 1-1.75.35 5.9 5.9 0 0 1-4.85-4.85 2.6 2.6 0 0 1 .35-1.75z"/></symbol>
+</svg>
+<footer class="rodape">
+  <div class="area">
+    <div class="rodape__grade">
+      <div class="rodape__marca">
+        <img src="logo/antigo/programa-antigo-branco.webp" width="1083" height="293" alt="Programa Conceber">
+        <p>O Programa Conceber oferece acompanhamento e orientação e não garante um resultado específico. Os resultados variam de pessoa para pessoa.</p>
+      </div>
+      <nav aria-labelledby="rod-atend">
+        <h2 id="rod-atend">Atendimento</h2>
+        <ul>
+          <li><a href="https://api.whatsapp.com/send/?phone=553182343964&amp;text=Ol%C3%A1!%20Tenho%20interesse%20em%20participar%20do%20Conceber%2C%20mas%20queria%20conversar%20com%20um%20assessor%20antes%20de%20fazer%20minha%20inscri%C3%A7%C3%A3o.">Falar com um assessor</a></li>
+          <li><a href="https://link.grupoconceber.com/suporte-conceber">Atendimento</a></li>
+          <li><a href="mailto:contato@grupoconceber.com">contato@grupoconceber.com</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="rod-redes">
+        <h2 id="rod-redes">Redes</h2>
+        <div class="redes">
+          <a href="https://www.instagram.com/programaconceber/" aria-label="Instagram do Programa Conceber"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a>
+          <a href="https://www.facebook.com/grupoconceber" aria-label="Facebook do Grupo Conceber"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a>
+          <a href="https://www.youtube.com/@ProgramaConceber" aria-label="YouTube do Programa Conceber"><svg aria-hidden="true"><use href="#i-youtube"/></svg></a>
+          <a href="https://link.grupoconceber.com/suporte-conceber" aria-label="WhatsApp do atendimento"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
+        </div>
+      </nav>
+    </div>
+    <div class="rodape__base">
+      <p>Copyright © 2026 · Todos os direitos reservados a Grupo Conceber</p>
+      <p><a href="https://grupoconceber.com/privacidade-e-uso/">Termos de Uso &amp; Políticas de Privacidade</a></p>
+      <p>48.966.701/0001-06 ORGAO CONSULTORIA E ACELERACAO DE NEGOCIOS LTDA</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/gsap.min.js" defer></script>
+<script src="js/ScrollTrigger.min.js" defer></script>
+<script src="js/pagina-programa-v2.js" defer></script>
+</body>
+</html>

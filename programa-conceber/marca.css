@@ -1,0 +1,189 @@
+/* ===========================================================
+   Grupo Conceber 2027 · direção v5 (08/12/2026) · proposta, nada aprovado
+   Base: a v4 inteira (paleta, padrões, cenas, logo Semente, Dra. real) com a tipografia que o Luan cravou:
+   Google Sans Flex (título 560 e texto) + Redaction itálica no destaque colorido do título (fontes.css).
+   Muda na v5: logo redesenhado nas fontes novas e maior; etiqueta sai da primeira tela e volta como foto de verdade
+   (.etiqueta-foto); bento sutil no link da bio e nos 7 Pilares; Detox com a Dra. dentro da cena.
+   Tamanhos em múltiplos de 8 (+14/18/22), sem clamp.
+   =========================================================== */
+:root {
+  /* rosa: Grupo e Programa Conceber */
+  --noite: #33101F;      /* fundo escuro rico (casa com a parede vinho das fotos) */
+  --vinho: #5E1734;      /* título e logo no claro */
+  --rosa: #B13A68;       /* a base viva: botão, destaque, semente */
+  --rosa-claro: #E9A9C2; /* itálico de destaque no escuro */
+  --blush: #F4E4E5;      /* fundo claro rosado */
+  /* neutros quentes */
+  --papel: #F7F0E6;
+  --linho: #EDE3D3;
+  --cartao: #FBF6EC;     /* papel de algodão das etiquetas */
+  --tinta: #2A1A20;
+  --suave: #6B5560;
+  --fio: #DCCDBB;
+  /* metal discreto, só em fio, ilhós e selo */
+  --ouro: #C9A46A;
+  --ouro-escuro: #7E5F2E;
+  /* verde: Detox da Tentante */
+  --pinho: #18261D;
+  --pinho-2: #22362A;
+  --oliva: #5E6C40;
+  --salvia: #A9B98A;
+  --salvia-clara: #CFD8B8;
+  --cha: #EEF0E2;
+
+  /* tipografia em três papéis: trocar só estas três linhas troca a letra da marca inteira */
+  --fonte-titulo: "Google Sans Flex", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fonte-acento: "Redaction", Georgia, serif; /* a expressão em itálico do título */
+  --fonte-texto: "Google Sans Flex", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --titulo: var(--fonte-titulo);
+  --texto: var(--fonte-texto);
+
+  --sombra-adesivo: drop-shadow(0 2px 0 rgba(43, 13, 27, .16)) drop-shadow(0 12px 16px rgba(43, 13, 27, .30));
+  --sombra-cartao: 0 2px 0 rgba(43, 13, 27, .10), 0 24px 48px rgba(20, 6, 12, .32);
+
+  --area: 1280px;
+  --lado: 24px;
+}
+@media (max-width: 767px) { :root { --lado: 16px; } }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--texto); color: var(--tinta); background: var(--papel); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+h1, h2, h3 { font-family: var(--titulo); font-weight: 400; letter-spacing: -0.012em; text-wrap: balance; margin: 0; }
+p { text-wrap: pretty; margin: 0; }
+em { font-style: italic; font-family: var(--fonte-acento); }
+
+.area { width: min(var(--area), 100% - 2 * var(--lado)); margin-inline: auto; }
+
+/* ---------- escala (computador) ---------- */
+.h1 { font-size: 64px; line-height: 72px; font-variation-settings: "opsz" 72; }
+.h2 { font-size: 48px; line-height: 56px; font-variation-settings: "opsz" 60; }
+.h3 { font-size: 24px; line-height: 32px; }
+.texto { font-size: 18px; line-height: 28px; }
+.menor { font-size: 16px; line-height: 24px; }
+.rotulo { font-family: var(--texto); font-size: 14px; line-height: 16px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+@media (max-width: 767px) {
+  .h1 { font-size: 32px; line-height: 40px; }
+  .h2 { font-size: 24px; line-height: 32px; }
+  .h3 { font-size: 18px; line-height: 24px; }
+  .texto { font-size: 16px; line-height: 24px; }
+}
+
+/* ---------- marcador da casa: o símbolo pequeno (anel com a semente) ---------- */
+.semente {
+  display: inline-block; width: 16px; height: 16px; border-radius: 50%; flex: none; position: relative;
+  border: 4px solid currentColor;
+}
+.semente::after {
+  content: ""; position: absolute; width: 4px; height: 4px; border-radius: 50%; left: 50%; bottom: 0; translate: -50% 0;
+  background: var(--cor-semente, var(--rosa));
+}
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; }
+
+/* ---------- botões ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 16px 32px;
+  border-radius: 999px; border: 0; background: var(--rosa); color: #fff; text-decoration: none;
+  font-family: var(--texto); font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: .01em;
+  box-shadow: 0 8px 24px rgba(20, 6, 12, .28), inset 0 1px 0 rgba(255, 255, 255, .18);
+}
+.btn--detox { background: var(--salvia-clara); color: var(--pinho); }
+.btn--claro { background: var(--vinho); color: var(--papel); }
+.link { color: inherit; font-size: 16px; line-height: 24px; font-weight: 600; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+
+
+/* ---------- pílula do nome (sólida, neutra) ---------- */
+.pilula {
+  display: inline-block; padding: 8px 16px; border-radius: 999px; background: var(--cartao); color: var(--tinta);
+  font-family: var(--fonte-acento); font-style: italic; font-size: 18px; line-height: 24px; white-space: nowrap;
+  box-shadow: 0 2px 0 rgba(43, 13, 27, .12), 0 10px 20px rgba(20, 6, 12, .25); rotate: var(--giro, 0deg);
+}
+
+/* ---------- etiqueta (v5): foto de verdade de uma etiqueta de papel de algodão, com ilhós de latão e cordão,
+   deitada reta no linho e fotografada de cima. O texto vai por cima, reto, na área lisa do papel, com a tinta
+   "assentada" no papel (multiply). Nunca na primeira tela, nunca girada, nunca recortada e solta: ela vive dentro
+   de um cartão ou de uma célula, com o linho em volta. A posição do texto vale pra foto etiqueta-linho-*.webp
+   (recorte 1880 x 1060 do original; área lisa do papel: 28,7% a 81,9% na largura, 21,7% a 77,4% na altura). ---------- */
+.etiqueta-foto { position: relative; aspect-ratio: 1880 / 1060; overflow: clip; border-radius: inherit; background: #d9cfc0; container-type: inline-size; }
+.etiqueta-foto > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.etiqueta-foto__texto { position: absolute; left: 31%; right: 20.5%; top: 24%; bottom: 25%; display: flex; flex-direction: column; justify-content: center; gap: 1.4cqi;
+  color: var(--vinho); mix-blend-mode: multiply; }
+.etiqueta-foto__rotulo { font-family: var(--fonte-texto); font-weight: 600; text-transform: uppercase; letter-spacing: .14em; font-size: max(12px, 2.2cqi); line-height: 1.2; color: var(--rosa); }
+.etiqueta-foto__titulo { font-family: var(--fonte-titulo); font-weight: 560; letter-spacing: -0.03em; font-size: max(18px, 4.8cqi); line-height: 1.08; }
+.etiqueta-foto__titulo em { font-weight: 400; letter-spacing: -0.01em; color: var(--rosa); }
+.etiqueta-foto__rodape { font-family: var(--fonte-texto); font-size: max(12px, 2.2cqi); line-height: 1.3; color: #6b5560; border-top: 1px solid rgba(94, 23, 52, .22); padding-top: 1.2cqi; }
+.etiqueta-foto--detox .etiqueta-foto__texto { color: var(--pinho); }
+.etiqueta-foto--detox .etiqueta-foto__rotulo, .etiqueta-foto--detox .etiqueta-foto__titulo em { color: var(--oliva); }
+.etiqueta-foto--detox .etiqueta-foto__rodape { border-top-color: rgba(24, 38, 29, .22); }
+
+/* ---------- selo de lacre (só no cartão de oferta) ---------- */
+.lacre { width: 88px; height: 88px; position: absolute; rotate: var(--giro, 8deg); filter: drop-shadow(0 4px 6px rgba(20, 6, 12, .35)); }
+
+/* ---------- cartão de oferta: papel de algodão, borda com filete, fita no canto ---------- */
+.cartao {
+  position: relative; background: linear-gradient(180deg, #FCF8F0, #F2E9DA); color: var(--tinta); border-radius: 8px;
+  padding: 32px; box-shadow: var(--sombra-cartao); rotate: var(--giro, 0deg);
+}
+.cartao::before { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(126, 95, 46, .35); border-radius: 4px; pointer-events: none; }
+
+/* ---------- foto da Dra.: recorte real, base que some no fundo ---------- */
+.dra { position: absolute; bottom: 0; height: auto; filter: brightness(.94) saturate(.96);
+  -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%); mask-image: linear-gradient(180deg, #000 78%, transparent 100%); }
+
+/* ---------- fundo de foto ---------- */
+.fundo-foto { position: relative; isolation: isolate; overflow: clip; }
+.fundo-foto > picture img, .fundo-foto > img.fundo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.fundo-foto::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--veu, none); }
+
+
+/* ===========================================================
+   v4 · elementos gráficos da marca (arquivos em elementos/, fonte em elementos/fonte/gerar_elementos.py)
+   Regras (resumo; a tela inteira está em elementos/regras.html):
+   - um padrão por seção, no máximo; nunca atrás de parágrafo (texto longo vai num cartão liso por cima);
+   - o padrão sangra até a borda da seção e some num véu perto do texto;
+   - marca-d'água: uma por página, cortada pela borda, atrás da pessoa ou de um número, nunca atrás de parágrafo;
+   - arco, divisor, vinheta, linha e régua: um de cada por página; o mesmo recurso não volta na seção vizinha.
+   =========================================================== */
+
+/* ---------- padrões: ladrilho em SVG, a cor e a opacidade já vêm no arquivo ---------- */
+.padrao { position: relative; isolation: isolate; }
+.padrao::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: var(--padrao); background-size: var(--ladrilho, auto); background-position: var(--padrao-pos, 0 0);
+  -webkit-mask-image: var(--padrao-mascara, none); mask-image: var(--padrao-mascara, none); opacity: var(--padrao-dose, 1); }
+.padrao--semente-claro  { --padrao: url("elementos/padrao-semente-claro.svg"); }
+.padrao--semente-escuro { --padrao: url("elementos/padrao-semente-escuro.svg"); }
+.padrao--semente-verde  { --padrao: url("elementos/padrao-semente-verde.svg"); }
+.padrao--ciclo-claro    { --padrao: url("elementos/padrao-ciclo-claro.svg"); }
+.padrao--ciclo-escuro   { --padrao: url("elementos/padrao-ciclo-escuro.svg"); }
+.padrao--ciclo-verde    { --padrao: url("elementos/padrao-ciclo-verde.svg"); }
+.padrao--tulipa-claro   { --padrao: url("elementos/padrao-tulipa-claro.svg"); }
+.padrao--tulipa-escuro  { --padrao: url("elementos/padrao-tulipa-escuro.svg"); }
+.padrao--tulipa-verde   { --padrao: url("elementos/padrao-tulipa-verde.svg"); }
+.padrao--curva-claro    { --padrao: url("elementos/padrao-curva-claro.svg"); }
+.padrao--curva-escuro   { --padrao: url("elementos/padrao-curva-escuro.svg"); }
+.padrao--curva-verde    { --padrao: url("elementos/padrao-curva-verde.svg"); }
+.padrao--broto-claro    { --padrao: url("elementos/padrao-broto-claro.svg"); }
+.padrao--broto-escuro   { --padrao: url("elementos/padrao-broto-escuro.svg"); }
+.padrao--broto-verde    { --padrao: url("elementos/padrao-broto-verde.svg"); }
+
+/* ---------- ornamentos em SVG com a cor do CSS (mask: o desenho vira a cor de --cor) ---------- */
+.orn { display: block; background: var(--cor, currentColor); -webkit-mask: var(--orn) center / 100% 100% no-repeat; mask: var(--orn) center / 100% 100% no-repeat; pointer-events: none; }
+.orn--marca-dagua { --orn: url("elementos/marca-dagua-simbolo.svg"); aspect-ratio: 1; }
+.orn--arco        { --orn: url("elementos/moldura-arco.svg"); }
+.orn--divisor     { --orn: url("elementos/divisor.svg"); aspect-ratio: 20 / 1; width: min(640px, 100%); }
+.orn--vinheta     { --orn: url("elementos/vinheta-canto.svg"); width: 128px; aspect-ratio: 1; -webkit-mask-size: contain; mask-size: contain; }
+.orn--linha       { --orn: url("elementos/linha-continua.svg"); }
+.orn--regua       { --orn: url("elementos/regua-ciclo.svg"); height: 32px; -webkit-mask: var(--orn) 0 0 / 224px 32px repeat-x; mask: var(--orn) 0 0 / 224px 32px repeat-x; }
+
+/* ---------- moldura em arco pra foto real (a foto recebe o mesmo arco; o fio fica 12 px pra fora) ---------- */
+.arco { position: relative; }
+.arco__foto { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 50% 50% 8px 8px / 37.5% 37.5% 8px 8px; }
+.arco__fio { position: absolute; inset: -16px -16px -16px -16px; z-index: 1; }
+
+/* ---------- cena fotografada que sangra pela borda da seção ---------- */
+.sangra { position: relative; overflow: clip; }
+.sangra__foto { position: absolute; top: 0; bottom: 0; width: var(--sangra-largura, 50%); }
+.sangra__foto img { width: 100%; height: 100%; object-fit: cover; }
+.sangra--esquerda .sangra__foto { left: 0; }
+.sangra--direita .sangra__foto { right: 0; }
