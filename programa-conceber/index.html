@@ -247,6 +247,22 @@
   .preco__seguro svg { width: 16px; height: 16px; flex: none; color: var(--ouro-escuro); }
   .preco__seguro .link { font-size: 14px; line-height: 16px; color: var(--vinho); }
 
+  /* ---------- 8b. Formulário de pré-checkout (13/12): o js/precheckout.js lê estas variáveis. Cores e fontes da página
+     (marca.css); o botão tem o jeito do .btn (rosa, pílula, Google Sans Flex 16/24 600, a mesma sombra e o mesmo hover). */
+  :root {
+    --pc-veu: rgba(51, 16, 31, .72);                       /* --noite com transparência */
+    --pc-fundo: var(--papel); --pc-raio: 24px; --pc-sombra: var(--sombra-cartao);
+    --pc-texto: var(--tinta); --pc-texto-2: var(--suave); --pc-destaque: var(--rosa); --pc-foco: rgba(177, 58, 104, .18);
+    --pc-titulo-cor: var(--vinho); --pc-titulo-peso: 560; --pc-titulo-espaco: -0.02em;
+    --pc-fechar-fundo: var(--blush); --pc-fechar-cor: var(--vinho);
+    --pc-borda: var(--fio); --pc-campo-fundo: var(--cartao); --pc-raio-campo: 16px;
+    --pc-fonte: var(--fonte-texto); --pc-fonte-titulo: var(--fonte-titulo);
+    --pc-btn-fundo: var(--rosa); --pc-btn-fundo-hover: #9A2F59; --pc-btn-cor: #fff; --pc-btn-peso: 600; --pc-btn-espaco: .01em;
+    --pc-btn-sombra: 0 8px 24px rgba(20, 6, 12, .28), inset 0 1px 0 rgba(255, 255, 255, .18);
+    --pc-btn-sombra-hover: 0 12px 28px rgba(20, 6, 12, .34), inset 0 1px 0 rgba(255, 255, 255, .18);
+    --pc-btn-foco: var(--rosa-claro); --pc-raio-btn: 999px;
+  }
+
   /* ---------- 9. Perguntas frequentes: título à esquerda, as perguntas abrindo à direita;
      a semente marca a emenda com a oferta (escuro encontra o creme) ---------- */
   .duvidas { background: var(--papel); position: relative; }
@@ -761,7 +777,7 @@
       <p class="preco__intro">Mas, hoje, você pode começar seu acompanhamento:</p>
       <p class="preco__parcela"><small>12x de</small> <span data-preco="parcela">R$ 299,90</span></p>
       <p class="preco__vista">ou <span data-preco="avista">R$ 2.997,90</span> à vista</p>
-      <a class="btn" href="https://conceber.link/detox-inscricao-2" data-checkout>Quero engravidar nos próximos meses <svg class="seta"><use href="#seta"/></svg></a>
+      <a class="btn" href="https://checkout.grupoconceber.com/pay/programa-conceber-inscricao-detox2?utm_source=mkt&amp;utm_medium=pagina&amp;utm_campaign=detox-dez26&amp;utm_content=2997" data-checkout>Quero engravidar nos próximos meses <svg class="seta"><use href="#seta"/></svg></a>
       <div class="preco__seguro">
         <p><svg><use href="#cadeado"/></svg>Compra segura</p>
         <p><svg><use href="#escudo"/></svg>Garantia de 7 dias, conforme a lei.</p>
@@ -877,5 +893,6 @@
 <script src="js/gsap.min.js" defer></script>
 <script src="js/ScrollTrigger.min.js" defer></script>
 <script src="js/pagina-programa-v2.js" defer></script>
+<script src="js/precheckout.js" defer></script>
 </body>
 </html>

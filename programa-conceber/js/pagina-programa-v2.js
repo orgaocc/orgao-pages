@@ -9,8 +9,17 @@
       A lista de espera (cartão e código) continua, mas só aparece com ?estado=espera.
       Os instantes são absolutos, com o fuso -03:00 escrito, comparados com Date.now(): o fuso do aparelho não muda nada.
       ?estado=grupo, 2797, 2997 ou espera força o estado. Sem JavaScript fica o que está no HTML (2997, link 2).
-      Valores e links pelos checkouts da Guru (conferidos em 13/12): detox-inscricao-1 = 12x R$ 279,90 ou R$ 2.797,90;
-      detox-inscricao-2 = 12x R$ 299,90 ou R$ 2.997,90. O botão de compra só troca o href, na mesma aba.
+      Valores pelos checkouts da Guru (conferidos em 13/12): detox1 = 12x R$ 279,90 ou R$ 2.797,90;
+      detox2 = 12x R$ 299,90 ou R$ 2.997,90.
+   1a. Pré-checkout (13/12/2026, igual às outras páginas do domínio): nos estados 2797 e 2997 o botão de compra abre o
+      formulário (nome, e-mail, WhatsApp) do js/precheckout.js, que grava o lead no n8n e leva pro link direto da Guru
+      (sem o encurtador conceber.link, que perdia as UTMs). Este script define window.CONFIG antes dele (os dois são
+      defer, na ordem do HTML). UTMs que chegam ao checkout:
+        - a URL da página tem utm_source (anúncio, disparo): vão todos os parâmetros da URL, sem padrão nenhum;
+        - não tem: utm_source=mkt, utm_medium=pagina, utm_campaign=detox-dez26, utm_content=2797 ou 2997, mais o resto
+          da URL (fbclid etc.).
+      "estado" e os dados da pessoa vindos da URL nunca vão no link. Estados grupo e espera: sem formulário, como antes.
+      Sem JavaScript o href do HTML é o link direto da 2997 com as UTMs padrão.
    2. O movimento (GSAP 3.15.0 e ScrollTrigger, arquivos locais em js/). Sem as bibliotecas, ou com o movimento
       reduzido, a página fica inteira e parada: o CSS só esconde alguma coisa quando o html ganha a classe "mexe". */
 
@@ -19,8 +28,26 @@
   const OFERTAS = {
     // grupo: o mesmo preço e texto do 2797; só o link do botão vai pro grupo VIP da T58 (campanha [PC][T58] DDTM - VIP)
     'grupo': { parcela: 'R$ 279,90', avista: 'R$ 2.797,90', checkout: 'https://sndflw.com/i/pct58-ddt-vip' },
-    '2797': { parcela: 'R$ 279,90', avista: 'R$ 2.797,90', checkout: 'https://conceber.link/detox-inscricao-1' },
-    '2997': { parcela: 'R$ 299,90', avista: 'R$ 2.997,90', checkout: 'https://conceber.link/detox-inscricao-2' }
+    // 2797 e 2997: links diretos da Guru, sem UTM fixa no cadastro da oferta (as UTMs entram pela regra do 1a)
+    '2797': { parcela: 'R$ 279,90', avista: 'R$ 2.797,90', checkout: 'https://checkout.grupoconceber.com/pay/programa-conceber-inscricao-detox1', form: true },
+    '2997': { parcela: 'R$ 299,90', avista: 'R$ 2.997,90', checkout: 'https://checkout.grupoconceber.com/pay/programa-conceber-inscricao-detox2', form: true }
+  };
+  // link do checkout com as UTMs da regra do 1a e o resto da URL da página (menos estado e dados da pessoa)
+  const FORA_DO_LINK = ['estado', 'name', 'nome', 'email', 'phone', 'phonenumber', 'phone_number', 'phone_local_code', 'whatsapp'];
+  const linkComUtm = (base, est) => {
+    const url = new URL(base);
+    const daPagina = new URLSearchParams(location.search);
+    if (!daPagina.get('utm_source')) {
+      url.searchParams.set('utm_source', 'mkt');
+      url.searchParams.set('utm_medium', 'pagina');
+      url.searchParams.set('utm_campaign', 'detox-dez26');
+      url.searchParams.set('utm_content', est);
+    }
+    daPagina.forEach((valor, chave) => {
+      if (FORA_DO_LINK.includes(chave) || url.searchParams.has(chave)) return;
+      url.searchParams.set(chave, valor);
+    });
+    return url.toString();
   };
   const ABRE_2797 = Date.parse('2026-12-14T07:45:00-03:00'); // segunda 14/12, 07:45 de Brasília: abre o carrinho
   const ABRE_2997 = Date.parse('2026-12-15T07:45:00-03:00'); // terça 15/12, 07:45 de Brasília
@@ -44,7 +71,31 @@
     const o = OFERTAS[estado];
     document.querySelectorAll('[data-preco="parcela"]').forEach((el) => { el.textContent = o.parcela; });
     document.querySelectorAll('[data-preco="avista"]').forEach((el) => { el.textContent = o.avista; });
-    document.querySelectorAll('[data-checkout]').forEach((a) => { a.href = o.checkout; });
+    const destino = o.form ? linkComUtm(o.checkout, estado) : o.checkout;
+    document.querySelectorAll('[data-checkout]').forEach((a) => { a.href = destino; });
+    if (o.form) {
+      // lido pelo js/precheckout.js (carrega depois deste); campos do lead como na /pc-lps/, textos do modal iguais
+      window.CONFIG = {
+        link_checkout: destino,
+        lancamento: 'PCT58',
+        utm_campaign: 'detox-dez26',
+        form: 'programa_conceber',
+        source: 'programa_conceber',
+        modal: {
+          titulo: 'Preencha o formulário abaixo:',
+          sub: '',
+          botao: 'QUERO PARTICIPAR',
+          aviso: 'Os dados coletados são tratados nos termos da Lei Geral de Proteção de Dados e você pode se descadastrar da nossa lista de contatos a qualquer momento.'
+        }
+      };
+      // seletor de país do WhatsApp: o mesmo da /pc-lps/, que só existe no domínio de produção (na prévia fica a
+      // máscara simples do precheckout.js). Liga sozinho no campo de telefone, mesmo carregando depois do modal.
+      if (location.hostname === 'p.grupoconceber.com') {
+        const tel = document.createElement('script');
+        tel.src = '/shared/telefone.js?v=1';
+        document.head.appendChild(tel);
+      }
+    }
   }
 
   /* ---------- 1b. perguntas frequentes (13/12) ----------
