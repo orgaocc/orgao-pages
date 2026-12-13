@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Carrinho aberto · Programa Conceber · ads estáticos</title>
+<style>
+@font-face { font-family: "Google Sans Flex"; src: url("fontes/GoogleSansFlex-latin-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Google Sans Flex"; src: url("fontes/GoogleSansFlex-latin-560.woff2") format("woff2"); font-weight: 560; font-display: swap; }
+@font-face { font-family: "Google Sans Flex"; src: url("fontes/GoogleSansFlex-latin-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Redaction"; src: url("fontes/Redaction-Italic.woff2") format("woff2"); font-style: italic; font-weight: 400; font-display: swap; }
+:root {
+  --noite: #33101F; --noite-2: #3E1527; --vinho: #5E1734; --rosa: #B13A68; --rosa-claro: #E9A9C2; --papel: #F7F0E6;
+  --ouro: #C9A46A; --fio: rgba(247, 240, 230, .14);
+  --texto: "Google Sans Flex", system-ui, sans-serif; --enfase: "Redaction", Georgia, serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--noite); color: var(--papel); font: 400 16px/1.5 var(--texto); -webkit-font-smoothing: antialiased; }
+main { max-width: 1280px; margin: 0 auto; padding: 64px 0 96px; }
+@media (max-width: 1343px) { main { padding-left: 32px; padding-right: 32px; } }
+
+.logo { display: block; width: 224px; height: auto; margin-bottom: 40px; }
+header { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px 48px; }
+.pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+.pill { font: 600 14px/1 var(--texto); letter-spacing: .1em; text-transform: uppercase; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--fio); color: rgba(247, 240, 230, .8); }
+.pill.r { border-color: rgba(233, 169, 194, .55); color: var(--rosa-claro); }
+h1 { font: 560 88px/1 var(--texto); letter-spacing: -.035em; margin: 0; }
+h1 em { font: italic 400 1.08em/1 var(--enfase); letter-spacing: -.01em; color: var(--rosa-claro); }
+.ab { font-size: 18px; line-height: 1.6; color: rgba(247, 240, 230, .86); max-width: 760px; margin: 32px 0 0; }
+.ab strong { font-weight: 600; color: var(--papel); }
+.tudo { display: inline-flex; align-items: center; gap: 12px; flex: none; min-height: 56px; padding: 0 28px; border-radius: 999px; background: var(--rosa); color: #fff;
+  font: 600 18px/1 var(--texto); text-decoration: none; box-shadow: 0 8px 24px rgba(20, 6, 12, .28); transition: background .15s; }
+.tudo small { font-weight: 400; font-size: 14px; opacity: .85; }
+.tudo:hover, .tudo:focus-visible { background: #9E2F5A; outline: 2px solid var(--rosa-claro); outline-offset: 3px; }
+
+section.blk { background: var(--noite-2); border: 1px solid var(--fio); border-radius: 16px; padding: 40px 32px 16px; margin-top: 56px; }
+.hn { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; margin: 0 0 8px; }
+h2 { font: 560 40px/1.1 var(--texto); letter-spacing: -.02em; margin: 0; }
+.num { font: 600 14px/1 var(--texto); letter-spacing: .04em; color: var(--rosa-claro); background: rgba(233, 169, 194, .1); border: 1px solid rgba(233, 169, 194, .5); border-radius: 999px; padding: 8px 12px; white-space: nowrap; }
+.gi { color: rgba(247, 240, 230, .72); margin: 0 0 24px; max-width: 760px; }
+
+.ad { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 32px; padding: 32px 0; border-top: 1px solid var(--fio); scroll-margin-top: 24px; }
+.info { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.selo { font: 600 14px/1 var(--texto); letter-spacing: .08em; color: var(--noite); background: var(--rosa-claro); border-radius: 6px; padding: 6px 10px; }
+.ad h3 { font: 560 32px/1.1 var(--texto); letter-spacing: -.02em; margin: 0; }
+code { font: 400 14px/1.4 var(--mono); color: rgba(247, 240, 230, .7); word-break: break-word; }
+.pecas { display: grid; grid-template-columns: 4fr 3fr; gap: 24px; max-width: 880px; }
+figure { margin: 0; min-width: 0; }
+figure img { width: 100%; height: auto; display: block; border-radius: 8px; background: #22090f; }
+figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 12px; }
+.fmt { font-size: 14px; color: rgba(247, 240, 230, .7); }
+.fmt b { font-weight: 600; color: var(--papel); margin-right: 4px; }
+.bt { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(233, 169, 194, .55);
+  color: var(--papel); font: 600 14px/1 var(--texto); text-decoration: none; transition: background .15s, color .15s; }
+.bt svg { color: var(--rosa-claro); flex: none; }
+.bt:hover, .bt:focus-visible { background: var(--rosa); border-color: var(--rosa); color: #fff; outline: none; }
+.bt:hover svg, .bt:focus-visible svg { color: #fff; }
+
+footer { margin-top: 48px; font-size: 14px; color: rgba(247, 240, 230, .5); }
+
+@media (max-width: 1023px) {
+  h1 { font-size: 64px; }
+  header { flex-direction: column; align-items: flex-start; }
+  .ad { grid-template-columns: 1fr; gap: 20px; }
+}
+@media (max-width: 640px) {
+  main { padding: 32px 16px 64px; }
+  .logo { width: 176px; margin-bottom: 32px; }
+  h1 { font-size: 40px; line-height: 1.05; }
+  .pills { margin-bottom: 16px; }
+  .ab { font-size: 16px; margin-top: 24px; }
+  .tudo { width: 100%; justify-content: center; }
+  h2 { font-size: 24px; }
+  section.blk { padding: 24px 16px 8px; margin-top: 40px; border-radius: 12px; }
+  .ad { padding: 24px 0; }
+  .ad h3 { font-size: 24px; }
+  .pecas { gap: 12px; }
+  figcaption { flex-direction: column; align-items: stretch; }
+  .fmt { font-size: 12px; }
+  .fmt b { display: block; }
+  .fmt .kb { display: none; }
+  .bt { justify-content: center; }
+}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="img/logo-programa-conceber.webp" alt="Programa Conceber" width="1083" height="293">
+  <header>
+    <div>
+      <div class="pills"><span class="pill">Ads estáticos</span><span class="pill r">Programa Conceber · carrinho aberto</span></div>
+      <h1>Carrinho aberto do <em>Programa Conceber</em></h1>
+    </div>
+    <a class="tudo" href="programa-conceber-carrinho-aberto.zip" download="programa-conceber-carrinho-aberto.zip"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span>Baixar tudo (.zip)</span><small>2.9 MB</small></a>
+  </header>
+  <p class="ab"><strong>5 anúncios, cada um em feed e stories</strong>, na identidade da página nova do Programa Conceber. Os arquivos baixam com o nome no padrão do time. No stories, texto e botão ficam fora dos 270 px de cima e dos 380 px de baixo, onde o Instagram põe o perfil e a caixa de resposta.</p>
+
+  <section class="blk" id="anuncios">
+    <div class="hn"><h2>Anúncios</h2><span class="num">5 ads · 10 arquivos</span></div>
+    <p class="gi">Feed em 3:4 (1080 × 1440) e stories em 9:16 (1080 × 1920), em JPG.</p>
+<article class="ad" id="e49">
+  <div class="info">
+    <span class="selo">E49</span>
+    <h3>Abri as vagas</h3>
+    <code>[PC][DDTM][E][49] ABRI AS VAGAS</code>
+  </div>
+  <div class="pecas">
+    <figure>
+      <img src="img/mini/pc-ddtm-e49-abri-as-vagas-feed.webp" alt="Eu abri as vagas do Programa Conceber. São 12 semanas comigo para você parar de tentar no escuro. Clica em Saiba mais!" width="540" height="720" loading="lazy" decoding="async">
+      <figcaption><span class="fmt"><b>Feed</b> <span>3:4 · 1080×1440</span><span class="kb"> · 254 KB</span></span>
+        <a class="bt" href="img/feed/pc-ddtm-e49-abri-as-vagas-feed.jpg" download="[PC][DDTM][E][49] ABRI AS VAGAS.jpg"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span>Baixar</span></a></figcaption>
+    </figure>
+    <figure>
+      <img src="img/mini/pc-ddtm-e49-abri-as-vagas-stories.webp" alt="Eu abri as vagas do Programa Conceber. São 12 semanas comigo para você parar de tentar no escuro. Clica em Saiba mais! (stories)" width="405" height="720" loading="lazy" decoding="async">
+      <figcaption><span class="fmt"><b>Stories</b> <span>9:16 · 1080×1920</span><span class="kb"> · 281 KB</span></span>
+        <a class="bt" href="img/stories/pc-ddtm-e49-abri-as-vagas-stories.jpg" download="[PC][DDTM][E][49] ABRI AS VAGAS STORIES.jpg"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span>Baixar</span></a></figcaption>
+    </figure>
+  </div>
+</article>
+<article class="ad" id="e50">
+  <div class="info">
+    <span class="selo">E50</span>
+    <h3>Vagas abertas</h3>
+    <code>[PC][DDTM][E][50] VAGAS ABERTAS</code>
+  </div>
+  <div class="pecas">
+    <figure>
+      <img src="img/mini/pc-ddtm-e50-vagas-abertas-feed.webp" alt="Vagas abertas para o Programa Conceber. 12 semanas para cuidar da sua fertilidade por inteiro. Quero minha vaga!" width="540" height="720" loading="lazy" decoding="async">
+      <figcaption><span class="fmt"><b>Feed</b> <span>3:4 · 1080×1440</span><span class="kb"> · 223 KB</span></span>
+        <a class="bt" href="img/feed/pc-ddtm-e50-vagas-abertas-feed.jpg" download="[PC][DDTM][E][50] VAGAS ABERTAS.jpg"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span>Baixar</span></a></figcaption>
+    </figure>
+    <figure>
+      <img src="img/mini/pc-ddtm-e50-vagas-abertas-stories.webp" alt="Vagas abertas para o Programa Conceber. 12 semanas para cuidar da sua fertilidade por inteiro. Quero minha vaga! (stories)" width="405" height="720" loading="lazy" decoding="async">
+      <figcaption><span class="fmt"><b>Stories</b> <span>9:16 · 1080×1920</span><span class="kb"> · 257 KB</span></span>
+        <a class="bt" href="img/stories/pc-ddtm-e50-vagas-abertas-stories.jpg" download="[PC][DDTM][E][50] VAGAS ABERTAS STORIES.jpg"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span>Baixar</span></a></figcaption>
+    </figure>
+  </div>
+</article>
+<article class="ad" id="e51">
+  <div class="info">
+    <span class="selo">E51</span>
+    <h3>Turma nova</h3>
+    <code>[PC][DDTM][E][51] TURMA NOVA</code>
+  </div>
+  <div class="pecas">
+    <figure>
+      <img src="img/mini/pc-ddtm-e51-turma-nova-feed.webp" alt="Turma nova do Programa Conceber aberta. 12 semanas comigo para preparar o seu corpo para engravidar. Quero minha vaga!" width="540" height="720" loading="lazy" decoding="async">
+      <figcaption><span class="fmt"><b>Feed</b> <span>3:4 · 1080×1440</span><span class="kb"> · 318 KB</span></span>
+        <a class="bt" href="img/feed/pc-ddtm-e51-turma-nova-feed.jpg" download="[PC][DDTM][E][51] TURMA NOVA.jpg"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span>Baixar</span></a></figcaption>
+    </figure>
+    <figure>
+      <img src="img/mini/pc-ddtm-e51-turma-nova-stories.webp" alt="Turma nova do Programa Conceber aberta. 12 semanas comigo para preparar o seu corpo para engravidar. Quero minha vaga! (stories)" width="405" height="720" loading="lazy" decoding="async">
+      <figcaption><span class="fmt"><b>Stories</b> <span>9:16 · 1080×1920</span><span class="kb"> · 382 KB</span></span>
+        <a class="bt" href="img/stories/pc-ddtm-e51-turma-nova-stories.jpg" download="[PC][DDTM][E][51] TURMA NOVA STORIES.jpg"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span>Baixar</span></a></figcaption>
+    </figure>
+  </div>
+</article>
+<article class="ad" id="e52">
+  <div class="info">
+    <span class="selo">E52</span>
+    <h3>Inscrições abertas</h3>
+    <code>[PC][DDTM][E][52] INSCRIÇÕES ABERTAS</code>
+  </div>
+  <div class="pecas">
+    <figure>
+      <img src="img/mini/pc-ddtm-e52-inscricoes-abertas-feed.webp" alt="Inscrições abertas. Programa Conceber. 12 semanas de acompanhamento comigo. Garanta a sua vaga" width="540" height="720" loading="lazy" decoding="async">
+      <figcaption><span class="fmt"><b>Feed</b> <span>3:4 · 1080×1440</span><span class="kb"> · 320 KB</span></span>
+        <a class="bt" href="img/feed/pc-ddtm-e52-inscricoes-abertas-feed.jpg" download="[PC][DDTM][E][52] INSCRIÇÕES ABERTAS.jpg"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span>Baixar</span></a></figcaption>
+    </figure>
+    <figure>
+      <img src="img/mini/pc-ddtm-e52-inscricoes-abertas-stories.webp" alt="Inscrições abertas. Programa Conceber. 12 semanas de acompanhamento comigo. Garanta a sua vaga (stories)" width="405" height="720" loading="lazy" decoding="async">
+      <figcaption><span class="fmt"><b>Stories</b> <span>9:16 · 1080×1920</span><span class="kb"> · 392 KB</span></span>
+        <a class="bt" href="img/stories/pc-ddtm-e52-inscricoes-abertas-stories.jpg" download="[PC][DDTM][E][52] INSCRIÇÕES ABERTAS STORIES.jpg"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span>Baixar</span></a></figcaption>
+    </figure>
+  </div>
+</article>
+<article class="ad" id="e53">
+  <div class="info">
+    <span class="selo">E53</span>
+    <h3>Portas abertas</h3>
+    <code>[PC][DDTM][E][53] PORTAS ABERTAS</code>
+  </div>
+  <div class="pecas">
+    <figure>
+      <img src="img/mini/pc-ddtm-e53-portas-abertas-feed.webp" alt="O Programa Conceber está de portas abertas pra você. 12 semanas comigo para preparar o seu corpo para engravidar. Quero minha vaga!" width="540" height="720" loading="lazy" decoding="async">
+      <figcaption><span class="fmt"><b>Feed</b> <span>3:4 · 1080×1440</span><span class="kb"> · 227 KB</span></span>
+        <a class="bt" href="img/feed/pc-ddtm-e53-portas-abertas-feed.jpg" download="[PC][DDTM][E][53] PORTAS ABERTAS.jpg"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span>Baixar</span></a></figcaption>
+    </figure>
+    <figure>
+      <img src="img/mini/pc-ddtm-e53-portas-abertas-stories.webp" alt="O Programa Conceber está de portas abertas pra você. 12 semanas comigo para preparar o seu corpo para engravidar. Quero minha vaga! (stories)" width="405" height="720" loading="lazy" decoding="async">
+      <figcaption><span class="fmt"><b>Stories</b> <span>9:16 · 1080×1920</span><span class="kb"> · 273 KB</span></span>
+        <a class="bt" href="img/stories/pc-ddtm-e53-portas-abertas-stories.jpg" download="[PC][DDTM][E][53] PORTAS ABERTAS STORIES.jpg"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span>Baixar</span></a></figcaption>
+    </figure>
+  </div>
+</article>
+  </section>
+
+  <footer>Dra. Talita Melo | Programa Conceber · página interna</footer>
+</main>
+</body>
+</html>
