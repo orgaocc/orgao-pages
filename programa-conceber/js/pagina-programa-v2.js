@@ -1,8 +1,9 @@
 /* Página do Programa Conceber, direção v5, v2 com o logo antigo (13/12/2026; a v1 congelada segue em pagina-programa.js).
    1. A oferta do momento, por datas fixas deste lançamento (Luan, 13/12/2026), no horário de Brasília:
-        antes de seg 14/12/2026 07:45            -> espera (inscrições fechadas, lista de espera)
-        de seg 14/12 07:45 até ter 15/12 07:45   -> 2797, link 1 (as primeiras 24 horas)
+        até ter 15/12/2026 07:45                 -> 2797, link 1 (aberta desde já: o Luan pediu em 13/12 o carrinho
+                                                    de seg 07:45 já no ar, sem depender da virada automática)
         de ter 15/12/2026 07:45 em diante        -> 2997, link 2 (sem data de fim)
+      A lista de espera (cartão e código) continua, mas só aparece com ?estado=espera.
       Os instantes são absolutos, com o fuso -03:00 escrito, comparados com Date.now(): o fuso do aparelho não muda nada.
       ?estado=2797, 2997 ou espera força o estado. Sem JavaScript fica o que está no HTML (2997, link 2).
       Valores e links pelos checkouts da Guru (conferidos em 13/12): detox-inscricao-1 = 12x R$ 279,90 ou R$ 2.797,90;
@@ -16,12 +17,10 @@
     '2797': { parcela: 'R$ 279,90', avista: 'R$ 2.797,90', checkout: 'https://conceber.link/detox-inscricao-1' },
     '2997': { parcela: 'R$ 299,90', avista: 'R$ 2.997,90', checkout: 'https://conceber.link/detox-inscricao-2' }
   };
-  const ABRE_2797 = Date.parse('2026-12-14T07:45:00-03:00'); // segunda 14/12, 07:45 de Brasília
   const ABRE_2997 = Date.parse('2026-12-15T07:45:00-03:00'); // terça 15/12, 07:45 de Brasília
   const estadoPelaHora = (agora) => {
     const t = typeof agora === 'number' ? agora : Date.now();
-    if (t < ABRE_2797) return 'espera';
-    if (t < ABRE_2997) return '2797';
+    if (t < ABRE_2997) return '2797'; // desde já até ter 15/12 07:45 (13/12: saiu a espera antes de seg 07:45)
     return '2997';
   };
   const pedido = new URLSearchParams(location.search).get('estado');
