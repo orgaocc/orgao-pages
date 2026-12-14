@@ -1,10 +1,10 @@
 /* Página do Programa Conceber, direção v5, v2 com o logo antigo (13/12/2026; a v1 congelada segue em pagina-programa.js).
    1. A oferta do momento, por datas fixas deste lançamento (Luan, 13/12/2026), no horário de Brasília:
-        até seg 14/12/2026 07:45                 -> grupo: tudo igual ao 2797 (selo, 12x R$ 279,90, R$ 2.797,90, texto
+        até seg 14/12/2026 07:20                 -> grupo: tudo igual ao 2797 (selo, 12x R$ 279,90, R$ 2.797,90, texto
                                                     do botão), mas o botão leva pro grupo VIP da T58 no Sendflow
                                                     (https://sndflw.com/i/pct58-ddt-vip), no lugar do checkout
                                                     (Luan, 13/12: disparo da Elisa antes do carrinho abrir)
-        de seg 14/12 07:45 até ter 15/12 07:45   -> 2797, link 1
+        de seg 14/12 07:20 até ter 15/12 07:45   -> 2797, link 1 (era 07:45; o Luan adiantou em 14/12 07h20)
         de ter 15/12/2026 07:45 em diante        -> 2997, link 2 (sem data de fim)
       A lista de espera (cartão e código) continua, mas só aparece com ?estado=espera.
       Os instantes são absolutos, com o fuso -03:00 escrito, comparados com Date.now(): o fuso do aparelho não muda nada.
@@ -49,11 +49,11 @@
     });
     return url.toString();
   };
-  const ABRE_2797 = Date.parse('2026-12-14T07:45:00-03:00'); // segunda 14/12, 07:45 de Brasília: abre o carrinho
+  const ABRE_2797 = Date.parse('2026-12-14T07:20:00-03:00'); // segunda 14/12: carrinho aberto desde 07:20 (o Luan adiantou a virada das 07:45)
   const ABRE_2997 = Date.parse('2026-12-15T07:45:00-03:00'); // terça 15/12, 07:45 de Brasília
   const estadoPelaHora = (agora) => {
     const t = typeof agora === 'number' ? agora : Date.now();
-    if (t < ABRE_2797) return 'grupo'; // desde já até seg 14/12 07:45: botão pro grupo VIP (13/12)
+    if (t < ABRE_2797) return 'grupo'; // antes de seg 14/12 07:20: botão pro grupo VIP (13/12)
     if (t < ABRE_2997) return '2797';
     return '2997';
   };
