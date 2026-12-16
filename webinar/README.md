@@ -84,3 +84,18 @@ exemplo público (Big Buck Bunny no archive.org), só pra ter imagem; o real vai
   `natal-talita-topo-largo.webp` no computador). Como cada uma foi feita, com os prompts e o script da montagem, está em
   `orgao-cc/material-conceber/natal-v4/LEIA-ME.md`, fora deste repositório.
 - Continua `noindex` e em aprovação. Ainda fora do rotador e da dash de conversão.
+
+## v5 na marca nova (16/12/2026)
+
+- O que é: a inscrição da imersão com a copy da v2, palavra por palavra, no design da direção v5 do Grupo Conceber
+  (marca nova). Aprovada pela Elisa em 16/12; o Luan mandou subir em `/webinar/v5/`.
+- Pasta própria: `v5/index.html` com `v5/css/v5.css`, `v5/img/`, `v5/fontes/` (Google Sans Flex e Redaction, com o
+  `OFL.txt`) e `v5/js/` (GSAP e ScrollTrigger locais, `movimento.js`, `telefone.js`, igual ao `/shared/telefone.js`).
+  Não sai do `montar-versoes.mjs`. Só entraram os arquivos que a página usa; a fonte de trabalho, com as levas
+  guardadas e os prints, fica em `orgao-cc/webinar-conceber/v5/`, fora deste repositório.
+- Config: usa o `js/config.js` compartilhado (feriados, lançamento e webhook iguais aos das outras) e troca só
+  `form`/`source` pra `webinar_v5`.
+- `v5/js/app.js` é próprio: o da v2 com a trava `window.PRODUCAO` (definida no `index.html`). O envio pro n8n, a ida
+  pra `obrigado/` e o onePixel só acontecem em `p.grupoconceber.com`; em `127.0.0.1` o formulário valida e mostra o
+  sucesso sem chamar ninguém.
+- `noindex`, como a v2 e a v4. Ainda fora do rotador e da dash de conversão.

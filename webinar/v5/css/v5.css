@@ -1,0 +1,712 @@
+/* ===========================================================
+   Imersão Detox para Engravidar · inscrição · V5 (09/12/2026)
+   Copy da v2, palavra por palavra. Cara da direção v5 do Grupo Conceber (marca-conceber-2027/direcao-v5):
+   vinho, rosa, papel e linho; Google Sans Flex no texto e nos títulos, Redaction itálica só no destaque.
+   Tamanhos em múltiplos de 8 (+14/18/22), sem clamp. Área útil 1280 (a primeira tela usa 1440).
+   =========================================================== */
+
+/* ---------- fontes (locais, copiadas da direção v5) ---------- */
+@font-face { font-family: "Google Sans Flex"; src: url("../fontes/google-sans-flex/GoogleSansFlex-latin-400.woff2") format("woff2"); font-weight: 1 480; font-display: swap; }
+@font-face { font-family: "Google Sans Flex"; src: url("../fontes/google-sans-flex/GoogleSansFlex-latin-560.woff2") format("woff2"); font-weight: 481 580; font-display: swap; }
+@font-face { font-family: "Google Sans Flex"; src: url("../fontes/google-sans-flex/GoogleSansFlex-latin-600.woff2") format("woff2"); font-weight: 581 1000; font-display: swap; }
+@font-face { font-family: "Redaction"; src: url("../fontes/redaction/Redaction-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+
+:root {
+  --noite: #33101F;
+  --vinho: #5E1734;
+  --rosa: #B13A68;
+  --rosa-claro: #E9A9C2;
+  --blush: #F4E4E5;
+  --papel: #F7F0E6;
+  --linho: #EDE3D3;
+  --cartao: #FBF6EC;
+  --tinta: #2A1A20;
+  --suave: #6B5560;
+  --fio: #DCCDBB;
+  --ouro: #C9A46A;
+  --ouro-escuro: #7E5F2E;
+  --erro: #A3261E;
+  --ok: #2E6B45;
+
+  --fonte: "Google Sans Flex", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --acento: "Redaction", Georgia, serif;
+  --sombra-cartao: 0 2px 0 rgba(43, 13, 27, .10), 0 24px 48px rgba(20, 6, 12, .32);
+
+  --area: 1280px;
+  --lado: 24px;
+}
+@media (max-width: 767px) { :root { --lado: 16px; } }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { font-family: var(--fonte); color: var(--tinta); background: var(--papel); -webkit-font-smoothing: antialiased;
+  font-size: 18px; line-height: 28px; letter-spacing: -0.005em; font-variation-settings: normal; font-optical-sizing: auto; overflow-x: clip; }
+img { display: block; max-width: 100%; }
+h1, h2, h3 { font-family: var(--fonte); font-weight: 560; letter-spacing: -0.03em; text-wrap: balance; margin: 0; }
+p { margin: 0; text-wrap: pretty; }
+em { font-family: var(--acento); font-style: italic; font-weight: 400; }
+h1 em, h2 em, .titulo em { letter-spacing: -0.015em; font-size: 1.08em; line-height: 0; }
+button { font: inherit; color: inherit; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.area { width: min(var(--area), 100% - 2 * var(--lado)); margin-inline: auto; }
+.area--larga { width: min(1440px, 100% - 2 * var(--lado)); margin-inline: auto; }
+
+.h2 { font-size: 48px; line-height: 56px; }
+.rotulo { font-size: 14px; line-height: 16px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.bloco { padding-block: 128px; position: relative; }
+@media (max-width: 767px) {
+  body { font-size: 16px; line-height: 24px; }
+  .h2 { font-size: 24px; line-height: 32px; letter-spacing: -0.02em; }
+  .bloco { padding-block: 64px; }
+}
+
+/* ---------- semente (o marcador da casa) ---------- */
+.semente { display: inline-block; width: 16px; height: 16px; border-radius: 50%; flex: none; position: relative; border: 4px solid currentColor; }
+.semente::after { content: ""; position: absolute; width: 4px; height: 4px; border-radius: 50%; left: 50%; bottom: 0; translate: -50% 0; background: var(--cor-semente, var(--rosa)); }
+
+/* ---------- textura: grão de papel nas seções claras (fundo nunca chapado) ---------- */
+.grao { isolation: isolate; }
+.grao::before { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none; opacity: .55;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .24 0 0 0 0 .2 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* ---------- padrões da marca (ladrilho em SVG; um por seção, some num véu perto do texto) ---------- */
+.padrao { isolation: isolate; }
+.padrao::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: var(--padrao); opacity: var(--padrao-dose, 1);
+  -webkit-mask-image: var(--padrao-mascara, none); mask-image: var(--padrao-mascara, none); }
+.padrao--semente-escuro { --padrao: url("../img/marca/padrao-semente-escuro.svg"); }
+.padrao--semente-claro { --padrao: url("../img/marca/padrao-semente-claro.svg"); }
+.padrao--tulipa-claro { --padrao: url("../img/marca/padrao-tulipa-claro.svg"); }
+.orn { display: block; background: var(--cor, currentColor); -webkit-mask: var(--orn) center / 100% 100% no-repeat; mask: var(--orn) center / 100% 100% no-repeat; pointer-events: none; }
+.orn--regua { --orn: url("../img/marca/regua-ciclo.svg"); height: 32px; -webkit-mask: var(--orn) 0 0 / 224px 32px repeat-x; mask: var(--orn) 0 0 / 224px 32px repeat-x; }
+.orn--arco { --orn: url("../img/marca/moldura-arco.svg"); }
+.orn--vinheta { --orn: url("../img/marca/vinheta-canto.svg"); aspect-ratio: 1; -webkit-mask-size: contain; mask-size: contain; }
+
+/* ---------- botões ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 16px 32px; border-radius: 999px; border: 0;
+  background: var(--rosa); color: #fff; text-decoration: none; cursor: pointer;
+  font-family: var(--fonte); font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: .06em;
+  box-shadow: 0 8px 24px rgba(20, 6, 12, .28), inset 0 1px 0 rgba(255, 255, 255, .18);
+  transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+.btn:hover { background: #9A2F59; transform: translateY(-2px); box-shadow: 0 12px 28px rgba(20, 6, 12, .34), inset 0 1px 0 rgba(255, 255, 255, .18); }
+.btn:active { transform: translateY(0); }
+.btn:focus-visible { outline: 3px solid var(--rosa-claro); outline-offset: 4px; }
+.btn:disabled { opacity: .7; cursor: progress; transform: none; }
+.btn--papel { background: var(--papel); color: var(--vinho); }
+.btn--papel:hover { background: #fff; }
+.btn--contorno { background: transparent; color: var(--vinho); box-shadow: inset 0 0 0 1px rgba(94, 23, 52, .4); }
+.btn--contorno:hover { background: var(--vinho); color: var(--papel); box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
+
+/* ---------- ponto "ao vivo" (pulsa devagar; parado com movimento reduzido) ---------- */
+.ao-vivo-ponto { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--rosa-claro); flex: none; animation: pulsar 1.8s ease-out infinite; }
+@keyframes pulsar { 0% { box-shadow: 0 0 0 0 rgba(233, 169, 194, .7); } 100% { box-shadow: 0 0 0 8px rgba(233, 169, 194, 0); } }
+@media (prefers-reduced-motion: reduce) { .ao-vivo-ponto, .hr-agora i { animation: none; } }
+
+/* ===========================================================
+   FORMULÁRIO (o mesmo no topo e no modal; mecânica do js/app.js da v2)
+   =========================================================== */
+.form-cartao { background: var(--cartao); color: var(--tinta); border-radius: 24px; padding: 24px; box-shadow: var(--sombra-cartao); position: relative; }
+.form-cartao::before { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(126, 95, 46, .22); border-radius: 18px; pointer-events: none; }
+.c-form { display: grid; gap: 8px; position: relative; }
+.campo, .hr-toggle { width: 100%; height: 56px; border-radius: 12px; border: 1px solid var(--fio); background: #fff; color: var(--tinta);
+  font-family: var(--fonte); font-size: 16px; line-height: 24px; padding: 0 16px; transition: border-color .2s ease, box-shadow .2s ease; }
+.campo::placeholder { color: #8A7880; opacity: 1; }
+.campo:focus, .hr-toggle:focus-visible { outline: 0; border-color: var(--rosa); box-shadow: 0 0 0 4px rgba(177, 58, 104, .16); }
+.campo:disabled { background: #f6f1ea; }
+.hp { position: absolute; left: -9999px; opacity: 0; width: 1px; height: 1px; }
+.horarios { position: relative; }
+.hr-toggle { position: relative; text-align: left; padding-right: 48px; cursor: pointer; display: flex; align-items: center; white-space: nowrap; overflow: hidden; }
+.hr-toggle > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; padding: 10px 0 10px 10px; margin: -10px 0 -10px -10px; }
+.hr-toggle svg { position: absolute; right: 16px; top: 50%; width: 16px; height: 16px; translate: 0 -50%; color: var(--rosa); }
+.hr-menu { position: absolute; top: 100%; left: 0; right: 0; z-index: 30; margin-top: 8px; background: #fff; border: 1px solid var(--fio); border-radius: 12px;
+  box-shadow: 0 16px 32px rgba(20, 6, 12, .22); overflow: hidden; }
+.hr-opcao { display: block; width: 100%; text-align: left; padding: 16px; line-height: 24px; border: 0; background: #fff; color: var(--tinta); cursor: pointer; font-size: 16px; }
+.hr-opcao + .hr-opcao { border-top: 1px solid var(--fio); }
+.hr-opcao:hover, .hr-opcao:focus-visible { background: var(--blush); outline: 0; }
+.hr-opcao small { display: block; color: var(--suave); font-size: 14px; line-height: 16px; margin-top: 4px; }
+.hr-agora { color: var(--rosa); font-weight: 600; }
+.hr-agora i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--rosa); margin-right: 8px; vertical-align: 2px; animation: pulsar-rosa 1.8s ease-out infinite; }
+@keyframes pulsar-rosa { 0% { box-shadow: 0 0 0 0 rgba(177, 58, 104, .55); } 100% { box-shadow: 0 0 0 8px rgba(177, 58, 104, 0); } }
+.c-form .btn { width: 100%; }
+.form-aviso { grid-column: 1 / -1; margin: 0; padding: 8px 16px; border-radius: 12px; text-align: center; font-size: 14px; line-height: 24px; border: 1px solid; }
+.form-aviso[hidden] { display: none; }
+.form-aviso--info { color: var(--vinho); border-color: rgba(94, 23, 52, .3); background: var(--blush); }
+.form-aviso--erro { color: var(--erro); border-color: rgba(163, 38, 30, .4); background: #FBECEA; }
+.form-aviso--ok { color: var(--ok); border-color: rgba(46, 107, 69, .4); background: #EAF3EC; font-weight: 600; }
+/* o seletor de país do telefone.js herda a fonte e a cor do campo */
+.c-form .tp-btn { color: var(--tinta); }
+
+/* ===========================================================
+   1. PRIMEIRA TELA
+   A hero acompanha a janela (altura menos 96, entre 560 e 896): a faixa de baixo aparece sempre.
+   A Dra. segue a régua da direção v5: topo do cabelo a 10% da altura, cabeça com 30% (3 cabeças até a base).
+   =========================================================== */
+.hero { --hero-h: max(608px, min(100svh - 96px, 896px)); position: relative; isolation: isolate; overflow: clip; color: var(--papel); background: var(--noite); }
+.hero__fundo img { position: absolute; z-index: -2; }
+/* o véu do texto */
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(43, 12, 26, .94) 0%, rgba(43, 12, 26, .86) 38%, rgba(43, 12, 26, .55) 53%, rgba(43, 12, 26, .12) 64%, rgba(43, 12, 26, 0) 72%),
+    linear-gradient(0deg, rgba(43, 12, 26, .5) 0%, rgba(43, 12, 26, 0) 22%); }
+/* o logo da página: Imersão Detox para Engravidar, em letra (Redaction itálica + Google Sans Flex) */
+.topo { display: flex; align-items: center; gap: 24px; padding-top: 40px; position: relative; z-index: 4; }
+.topo__imersao { display: grid; gap: 0; margin: 0; color: var(--papel); }
+.topo__imersao em { font-size: 32px; line-height: 40px; color: var(--rosa-claro); letter-spacing: -0.01em; }
+.topo__imersao b { font-weight: 560; font-size: 56px; line-height: 56px; letter-spacing: -0.04em; }
+.hero__grade { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 640px; align-items: center; }
+/* a coluna reservada pra Dra. acompanha a largura da figura (0,665 da altura da hero), pro texto ganhar espaço em janela baixa */
+@media (min-width: 1101px) { .hero__grade { grid-template-columns: minmax(0, 1fr) calc(344px + var(--hero-h) * .333); } }
+.hero__texto { position: relative; z-index: 3; display: grid; gap: 24px; padding-block: 32px 56px; padding-right: 32px; max-width: 800px; min-width: 0; }
+.marcas { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+.marcas__item { display: inline-flex; align-items: center; gap: 8px; color: var(--rosa-claro); }
+.marcas__item .semente { color: var(--papel); --cor-semente: var(--rosa-claro); }
+.marcas__sessao { font-size: 16px; line-height: 24px; letter-spacing: 0; text-transform: none; font-weight: 400; color: var(--papel); }
+.hero h1 { font-size: 48px; line-height: 56px; }
+.hero h1 em { color: var(--rosa-claro); }
+.hero__sub { font-size: 18px; line-height: 28px; color: rgba(247, 240, 230, .86); max-width: 640px; }
+/* uma coisa embaixo da outra, tudo à esquerda: logo, etiquetas, título, subtítulo, formulário (campos empilhados, cartão de 456) */
+.hero__acao { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; justify-items: start; }
+/* o texto do horário muda com a hora (9h, 9h15...): a coluna não pode crescer com ele, ele é que corta com reticências */
+.hero__texto { grid-template-columns: minmax(0, 1fr); }
+.c-form { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.hero .form-cartao { width: min(100%, 456px); }
+
+/* a cena (caixa da Dra.) */
+.cena { position: relative; overflow: clip; }
+.cena .sombra { position: absolute; inset: 0; z-index: 2; pointer-events: none; filter: drop-shadow(-40px 16px 40px rgba(12, 4, 8, .5)); }
+.cena .dra { position: absolute; left: 50%; translate: -50% 0; width: auto; max-width: none;
+  top: calc(10% - var(--c) * 30% / var(--f)); height: calc(30% / var(--f)); }
+.cena__fundo { display: none; }
+
+@media (min-width: 1101px) {
+  .hero { height: var(--hero-h); display: flex; flex-direction: column; }
+  .hero__grade { flex: 1; position: static; }
+  .cena { position: absolute; top: 0; bottom: 0; width: 640px; left: calc(50% + min(720px, 50% - var(--lado)) - 640px); overflow: visible; }
+  /* panorama 4:1: o centro da Dra. no arquivo (--bg-cx) cai no centro da coluna dela; a imagem cresce com a hero e
+     cresce mais se precisar pra cobrir as duas bordas (nunca sobra faixa de cor chapada) */
+  .hero__fundo img { --x: calc(50vw + min(720px, 50vw - var(--lado)) - 320px);
+    --bg-h: max(var(--hero-h), var(--x) / (var(--bg-ar) * var(--bg-cx)), (100vw - var(--x)) / (var(--bg-ar) * (1 - var(--bg-cx))));
+    bottom: 0; left: calc(var(--x) - var(--bg-ar) * var(--bg-cx) * var(--bg-h)); height: var(--bg-h); width: auto; max-width: none; }
+}
+/* janela baixa: o bloco desce em degraus de 8, em vez de encostar */
+@media (min-width: 1101px) and (max-height: 860px) {
+  .topo { padding-top: 24px; }
+  .topo__imersao em { font-size: 24px; line-height: 32px; }
+  .topo__imersao b { font-size: 48px; line-height: 48px; }
+  .hero h1 { font-size: 40px; line-height: 48px; }
+  .hero__texto { gap: 16px; padding-block: 24px 40px; }
+  .hero__sub { font-size: 16px; line-height: 24px; }
+  .hero .form-cartao { padding: 16px; }
+  .hero .form-cartao::before { inset: 6px; border-radius: 16px; }
+  .hero .campo, .hero .hr-toggle, .hero .c-form .btn { height: 48px; min-height: 48px; padding-block: 0; }
+}
+@media (min-width: 1101px) and (max-height: 680px) {
+  .topo { padding-top: 16px; }
+  .topo__imersao em { font-size: 22px; line-height: 24px; }
+  .topo__imersao b { font-size: 40px; line-height: 40px; }
+  .hero h1 { font-size: 32px; line-height: 40px; }
+  .hero__texto { gap: 16px; padding-block: 16px 24px; }
+  .hero .c-form { gap: 6px; }
+  .hero .form-cartao { padding: 12px; }
+  .hero .form-cartao::before { inset: 4px; border-radius: 18px; }
+  .hero .campo, .hero .hr-toggle, .hero .c-form .btn { height: 44px; min-height: 44px; }
+}
+
+/* tablet e celular: texto e formulário em cima; a Dra. embaixo, numa cena própria que vai de borda a borda */
+@media (max-width: 1100px) {
+  /* a sala do topo atrás do título: o recorte da luz da janela com a sombra da tulipa, escurecido pro texto ler;
+     vai até um pouco dentro da cena da Dra. e some num degradê */
+  .hero__fundo img { top: 0; left: 0; width: 100%; height: calc(100% - min(100vw * 760 / 640, 880px) + 120px);
+    object-fit: cover; object-position: 50% 42%;
+    -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 200px), transparent); mask-image: linear-gradient(180deg, #000 calc(100% - 200px), transparent); }
+  .hero::before { background: linear-gradient(180deg, rgba(43, 12, 26, .84) 0, rgba(43, 12, 26, .62) 240px, rgba(43, 12, 26, .58) 440px, rgba(43, 12, 26, .76) 720px, rgba(43, 12, 26, .9) 100%); }
+  .hero__grade { grid-template-columns: minmax(0, 1fr); }
+  .hero__texto { padding: 32px 0 40px; max-width: 720px; }
+  .cena { width: 100vw; margin-left: calc(50% - 50vw); aspect-ratio: 640 / 760; max-height: 880px; }
+  .cena__fundo { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; z-index: 0; }
+  .cena::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, var(--noite) 0%, rgba(51, 16, 31, 0) 18%); }
+}
+@media (max-width: 767px) {
+  .topo { padding-top: 16px; gap: 16px; }
+  .topo__imersao em { font-size: 22px; line-height: 24px; }
+  .topo__imersao b { font-size: 40px; line-height: 40px; }
+  .hero__texto { gap: 16px; padding: 24px 0 32px; }
+  .hero__acao { gap: 16px; }
+  .hero h1 { font-size: 32px; line-height: 40px; letter-spacing: -0.03em; }
+  .hero__sub { font-size: 16px; line-height: 24px; }
+  .marcas { gap: 8px 16px; }
+  .marcas__sessao { font-size: 14px; line-height: 16px; }
+  .form-cartao { padding: 16px; border-radius: 16px; }
+  .form-cartao::before { inset: 6px; border-radius: 12px; }
+  /* campos de 48 no celular: o botão fica inteiro na primeira tela com folga (390x844) */
+  .hero .campo, .hero .hr-toggle, .hero .c-form .btn { height: 48px; min-height: 48px; padding-block: 0; }
+}
+
+/* ---------- emenda da primeira tela: quem criou a imersão, numa faixa rosa ---------- */
+.emenda { background: var(--rosa); color: var(--papel); border-top: 1px solid rgba(233, 169, 194, .6); position: relative; }
+.emenda__miolo { display: flex; align-items: center; gap: 24px; padding-block: 20px; max-width: 1040px; }
+.emenda img { width: 56px; height: 56px; border-radius: 50%; flex: none; box-shadow: 0 0 0 2px var(--papel), 0 0 0 6px rgba(247, 240, 230, .25); }
+.emenda p { font-size: 16px; line-height: 24px; }
+@media (max-width: 767px) {
+  .emenda__miolo { align-items: flex-start; gap: 16px; padding-block: 24px; }
+  .emenda img { width: 48px; height: 48px; }
+  .emenda p { font-size: 14px; line-height: 20px; }
+}
+
+/* ===========================================================
+   2. NA IMERSÃO, VOCÊ VAI — a parede clara com a sombra das tulipas; bento sutil (4 itens + o termômetro)
+   =========================================================== */
+.imersao { background: var(--papel); overflow: clip; isolation: isolate; }
+.imersao__fundo { position: absolute; inset: 0; z-index: -3; }
+.imersao__fundo img { width: 100%; height: 100%; object-fit: cover; object-position: 100% 30%; }
+.imersao::after { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background: linear-gradient(90deg, rgba(247, 240, 230, .9) 0%, rgba(247, 240, 230, .72) 45%, rgba(247, 240, 230, .2) 75%, rgba(247, 240, 230, 0) 100%); }
+.imersao h2 { color: var(--vinho); max-width: 720px; margin-bottom: 48px; }
+.bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
+.itens { grid-column: 1 / 3; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; list-style: none; margin: 0; padding: 0; counter-reset: item; }
+.item { background: var(--cartao); border: 1px solid var(--fio); border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 24px;
+  box-shadow: 0 16px 32px -28px rgba(94, 23, 52, .4); font-size: 18px; line-height: 28px; color: var(--tinta); }
+.item > span { font-family: var(--acento); font-style: italic; font-size: 40px; line-height: 40px; color: var(--rosa); }
+.termometro { grid-column: 3 / 5; position: relative; isolation: isolate; overflow: clip; border-radius: 24px; background: var(--vinho); color: var(--papel);
+  padding: 48px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; box-shadow: 0 24px 48px -32px rgba(51, 16, 31, .7);
+  --padrao: url("../img/marca/padrao-semente-escuro.svg"); }
+.termometro::after { content: ""; position: absolute; inset: 0; z-index: -1; background-image: var(--padrao); opacity: .8;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 100% 0%, #000 0%, transparent 70%); mask-image: radial-gradient(ellipse 80% 70% at 100% 0%, #000 0%, transparent 70%); }
+.termometro__icone { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(233, 169, 194, .5); color: var(--rosa-claro); }
+.termometro__icone svg { width: 28px; height: 28px; }
+.termometro p { font-size: 22px; line-height: 32px; letter-spacing: -0.01em; color: rgba(247, 240, 230, .9); }
+.termometro strong { font-weight: 560; color: var(--papel); }
+.termometro .btn { align-self: flex-start; }
+@media (max-width: 1100px) {
+  .itens { grid-column: 1 / -1; }
+  .termometro { grid-column: 1 / -1; }
+}
+@media (max-width: 767px) {
+  .imersao__fundo img { object-position: 85% 0%; }
+  .imersao::after { background: linear-gradient(180deg, rgba(247, 240, 230, .55) 0%, rgba(247, 240, 230, .9) 40%, rgba(247, 240, 230, .94) 100%); }
+  .imersao h2 { margin-bottom: 24px; }
+  .bento, .itens { gap: 8px; }
+  .itens { grid-template-columns: 1fr; }
+  .item { border-radius: 16px; padding: 20px 24px; flex-direction: row; gap: 16px; font-size: 16px; line-height: 24px; }
+  .item > span { font-size: 28px; line-height: 32px; flex: none; width: 40px; }
+  .termometro { border-radius: 16px; padding: 32px 24px; gap: 24px; }
+  .termometro p { font-size: 18px; line-height: 28px; }
+  .termometro .btn { width: 100%; }
+}
+
+/* ===========================================================
+   3. O PROBLEMA — a mesma sala, de tarde: as mãos com o laudo no colo; o texto na parede, com a luz da janela atrás
+   =========================================================== */
+.problema { background: var(--noite); color: var(--papel); overflow: clip; isolation: isolate; }
+.problema__fundo img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 0% 55%; }
+.problema::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(43, 12, 26, .9) 0%, rgba(43, 12, 26, .8) 34%, rgba(43, 12, 26, .46) 52%, rgba(43, 12, 26, .06) 68%, rgba(43, 12, 26, 0) 80%),
+    linear-gradient(180deg, rgba(43, 12, 26, .55) 0%, rgba(43, 12, 26, 0) 24%, rgba(43, 12, 26, 0) 80%, rgba(43, 12, 26, .4) 100%); }
+.problema > .orn--regua { position: absolute; left: 0; right: 0; top: 24px; color: var(--rosa-claro); opacity: .4; z-index: 1; }
+.problema__texto { position: relative; z-index: 2; max-width: 600px; }
+.problema h2 { color: var(--papel); }
+.problema__texto > p { margin-top: 24px; color: rgba(247, 240, 230, .86); }
+.ferrugem { margin-top: 56px; padding: 8px 0 8px 32px; border-left: 2px solid var(--rosa-claro);
+  font-weight: 560; font-size: 32px; line-height: 40px; letter-spacing: -0.02em; color: var(--papel); }
+.ferrugem em { color: var(--rosa-claro); font-size: 1.08em; letter-spacing: -0.01em; }
+/* tablet e celular: as mãos com o laudo em cima; embaixo, o texto na parede vinho com a luz e a sombra da tulipa */
+@media (max-width: 1100px) {
+  .problema { padding-top: 0;
+    background: linear-gradient(180deg, rgba(43, 12, 26, .72) 0%, rgba(43, 12, 26, .6) 50%, rgba(43, 12, 26, .82) 100%),
+      url("../img/problema-parede-celular.webp") 100% 100% / cover no-repeat, var(--noite); }
+  .problema::before { content: none; }
+  .problema__fundo { display: block; position: relative; height: 400px; margin-bottom: 40px; }
+  .problema__fundo::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(0deg, rgba(43, 12, 26, .9) 0%, rgba(43, 12, 26, 0) 45%), linear-gradient(180deg, rgba(43, 12, 26, .55) 0%, rgba(43, 12, 26, 0) 25%); }
+  .problema__fundo img { z-index: 0; object-position: 75% 50%; }
+}
+@media (max-width: 767px) {
+  .problema > .orn--regua { top: 16px; }
+  .problema__fundo { height: 344px; margin-bottom: 24px; }
+  .problema__fundo img { object-position: 50% 50%; }
+  .ferrugem { margin-top: 32px; padding-left: 20px; font-size: 22px; line-height: 32px; }
+}
+
+/* ===========================================================
+   4. FAIXA DAS ALUNAS — fotos reais passando devagar (GSAP); parada e rolável sem movimento
+   =========================================================== */
+.alunas { padding-block: 56px; overflow: clip; position: relative;
+  background: radial-gradient(ellipse 50% 140% at 12% 0%, rgba(255, 250, 244, .7), rgba(255, 250, 244, 0) 70%),
+    radial-gradient(ellipse 40% 120% at 96% 100%, rgba(177, 58, 104, .16), rgba(177, 58, 104, 0) 70%), var(--blush); }
+.alunas__janela { overflow-x: auto; scrollbar-width: none; padding-inline: var(--lado); }
+.alunas__janela::-webkit-scrollbar { display: none; }
+.alunas__trilho { display: flex; gap: 16px; width: max-content; }
+.alunas__trilho img { height: 280px; width: auto; border-radius: 16px; box-shadow: 0 16px 32px -24px rgba(94, 23, 52, .5); }
+.alunas--anda .alunas__janela { overflow: clip; padding-inline: 0; }
+.alunas--anda .alunas__trilho { will-change: transform; padding-right: 16px; }
+@media (max-width: 767px) {
+  .alunas { padding-block: 32px; }
+  .alunas__trilho { gap: 8px; }
+  .alunas__trilho img { height: 200px; border-radius: 12px; }
+  .alunas--anda .alunas__trilho { padding-right: 8px; }
+}
+
+/* ===========================================================
+   5. DEPOIMENTOS — mural das mensagens, com o padrão das tulipas nas bordas
+   =========================================================== */
+.depo { --padrao-dose: .5;
+  background: radial-gradient(ellipse 55% 45% at 100% 0%, rgba(233, 169, 194, .32), rgba(233, 169, 194, 0) 70%),
+    radial-gradient(ellipse 50% 40% at 0% 100%, rgba(201, 162, 106, .22), rgba(201, 162, 106, 0) 70%),
+    linear-gradient(180deg, #F3E9DE 0%, var(--papel) 40%, #F1E6DA 100%);
+  --padrao-mascara: linear-gradient(180deg, #000 0, transparent 320px, transparent calc(100% - 200px), #000 100%); }
+.depo h2 { color: var(--vinho); max-width: 760px; }
+.depo h2 em { color: var(--rosa); }
+/* parede de depoimentos: parada, todos os prints em colunas (sem JS ou com movimento reduzido);
+   com movimento, colunas que passam devagar em sentidos alternados, numa área de altura fixa que se dissolve no fundo */
+.parede { position: relative; margin-top: 56px; }
+.parede__lista { list-style: none; margin: 0; padding: 0; columns: 4; column-gap: 16px; }
+.parede__lista li, .parede__colunas li { break-inside: avoid; margin: 0 0 16px; }
+.c-print { display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none; cursor: zoom-in; border-radius: 16px; }
+.c-print img { width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--fio); background: var(--cartao); box-shadow: 0 16px 32px -28px rgba(94, 23, 52, .45); transition: transform .3s ease; }
+.c-print:hover img { transform: translateY(-4px); }
+.c-print:focus-visible { outline: 3px solid var(--rosa); outline-offset: 4px; }
+.parede__colunas { display: none; }
+.parede--anda > .parede__lista { display: none; }
+.parede--anda .parede__colunas { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 16px; align-items: start; height: 880px; overflow: clip;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 112px, #000 calc(100% - 144px), transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 112px, #000 calc(100% - 144px), transparent 100%); }
+.parede--anda .parede__colunas ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; will-change: transform; }
+@media (max-width: 1100px) { .parede__lista { columns: 3; } }
+@media (max-width: 767px) {
+  .parede { margin-top: 32px; }
+  .parede__lista { columns: 2; column-gap: 8px; }
+  .parede__lista li, .parede__colunas li { margin-bottom: 8px; }
+  .c-print img { border-radius: 12px; }
+  .parede--anda .parede__colunas { height: 640px; gap: 8px; }
+}
+
+/* ===========================================================
+   6. VERSÍCULO — a bandeja com os sapatinhos na luz da janela; a frase no linho
+   =========================================================== */
+.versiculo { position: relative; isolation: isolate; overflow: clip; min-height: 640px; display: grid; align-items: center; padding-block: 96px; color: var(--vinho); background: var(--linho); }
+.versiculo__fundo img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
+.versiculo::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(270deg, rgba(247, 240, 230, .82) 0%, rgba(247, 240, 230, .62) 36%, rgba(247, 240, 230, 0) 62%); }
+.versiculo blockquote { margin: 0 0 0 auto; max-width: 560px; }
+.versiculo blockquote p { font-family: var(--acento); font-style: italic; font-size: 56px; line-height: 64px; letter-spacing: -0.015em; color: var(--vinho); text-wrap: balance; }
+.versiculo cite { display: inline-flex; align-items: center; gap: 16px; margin-top: 32px; font-style: normal; color: var(--rosa); }
+.versiculo cite::before { content: ""; width: 48px; height: 1px; background: currentColor; }
+@media (max-width: 767px) {
+  .versiculo { min-height: 560px; align-items: end; padding-block: 64px 48px; }
+  .versiculo__fundo img { object-position: 50% 0%; }
+  .versiculo::before { background: linear-gradient(0deg, rgba(247, 240, 230, .94) 0%, rgba(247, 240, 230, .8) 40%, rgba(247, 240, 230, 0) 70%); }
+  .versiculo blockquote p { font-size: 32px; line-height: 40px; }
+  .versiculo cite { margin-top: 16px; }
+}
+
+/* ===========================================================
+   7. PARA QUEM — linho; a foto num retângulo com o fio dourado afastado
+   =========================================================== */
+.para-quem { background: var(--linho); overflow: clip; isolation: isolate; }
+.para-quem__fundo img { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; object-position: 0% 0%; }
+.para-quem::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(247, 240, 230, 0) 0%, rgba(247, 240, 230, 0) 42%, rgba(247, 240, 230, .42) 62%, rgba(247, 240, 230, .5) 100%); }
+.para-quem__grade { display: grid; grid-template-columns: 480px minmax(0, 1fr); gap: 96px; align-items: center; }
+.moldura { position: relative; margin: 0; }
+.moldura img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 24px; position: relative; z-index: 1; box-shadow: 0 24px 48px -32px rgba(51, 16, 31, .6); }
+.moldura::before { content: ""; position: absolute; inset: 24px -24px -24px 24px; border: 1px solid var(--ouro); border-radius: 32px; opacity: .9; }
+.para-quem h2 { color: var(--vinho); }
+.perfis { list-style: none; margin: 40px 0 0; padding: 0; }
+.perfis li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 16px; padding-block: 20px; border-top: 1px solid rgba(94, 23, 52, .16); font-size: 20px; line-height: 28px; color: var(--tinta); }
+.perfis li:first-child { border-top: 0; padding-top: 0; }
+.perfis .semente { margin-top: 6px; color: var(--vinho); }
+@media (max-width: 1100px) {
+  .para-quem__grade { grid-template-columns: 1fr; gap: 56px; }
+  .moldura { width: min(100%, 400px); }
+}
+@media (max-width: 767px) {
+  .moldura { width: calc(100% - 24px); }
+  .moldura::before { inset: 16px -16px -16px 16px; border-radius: 24px; }
+  .moldura img { border-radius: 16px; }
+  .perfis { margin-top: 24px; }
+  .perfis li { font-size: 16px; line-height: 24px; padding-block: 16px; gap: 12px; }
+  .perfis .semente { margin-top: 4px; }
+}
+
+/* ===========================================================
+   8. SEGUNDA CHAMADA — vinho com o padrão da semente; as fotos das alunas como cópias em papel
+   =========================================================== */
+.chamada__fundo img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 0% 50%; }
+.chamada::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(74, 18, 42, .1) 0%, rgba(74, 18, 42, .3) 36%, rgba(66, 16, 37, .78) 56%, rgba(60, 14, 34, .86) 100%),
+    linear-gradient(180deg, rgba(60, 14, 34, .35) 0%, rgba(60, 14, 34, 0) 30%, rgba(60, 14, 34, 0) 75%, rgba(60, 14, 34, .45) 100%); }
+.chamada { background: var(--vinho); color: var(--papel); overflow: clip; isolation: isolate;
+  --padrao-mascara: radial-gradient(ellipse 60% 70% at 100% 0%, #000 0%, transparent 70%); }
+.chamada__grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 96px; align-items: center; }
+.copias { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 16px; aspect-ratio: 6 / 5; }
+.copia { margin: 0; background: var(--cartao); padding: 8px; border-radius: 12px; box-shadow: 0 24px 48px -28px rgba(0, 0, 0, .6); min-height: 0; }
+.copia:first-child { grid-row: 1 / 3; }
+.copia img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
+.chamada h2 em { color: var(--rosa-claro); }
+.chamada__texto > p { margin-top: 24px; color: rgba(247, 240, 230, .86); }
+.chamada__texto strong { color: var(--papel); font-weight: 600; }
+.frase { margin: 40px 0 0; padding: 24px 0 0; border-top: 1px solid rgba(233, 169, 194, .3); }
+.frase blockquote { margin: 0; font-family: var(--acento); font-style: italic; font-size: 32px; line-height: 40px; color: var(--rosa-claro); text-wrap: balance; }
+.frase figcaption { margin-top: 16px; color: rgba(247, 240, 230, .7); }
+.linha { display: flex; align-items: center; gap: 16px; margin-top: 40px; color: var(--rosa-claro); }
+.linha .semente { width: 12px; height: 12px; border-width: 3px; color: var(--papel); --cor-semente: var(--rosa-claro); }
+.chamada .btn { margin-top: 24px; }
+@media (max-width: 1100px) { .chamada__grade { grid-template-columns: 1fr; gap: 56px; } .copias { max-width: 560px; } }
+@media (max-width: 767px) {
+  .copias { gap: 8px; }
+  .copia { padding: 6px; border-radius: 8px; }
+  .copia img { border-radius: 4px; }
+  .frase { margin-top: 32px; }
+  .frase blockquote { font-size: 24px; line-height: 32px; }
+  .linha { margin-top: 32px; }
+  .chamada .btn { width: 100%; }
+}
+
+/* ===========================================================
+   9. QUEM É A DRA. TALITA MELO — papel; a foto no arco com o fio dourado (o mesmo fundo com molduras da primeira tela)
+   =========================================================== */
+.quem { background: var(--papel); --padrao-dose: .6;
+  --padrao-mascara: radial-gradient(ellipse 50% 60% at 100% 100%, #000 0%, transparent 70%); }
+.quem__grade { display: grid; grid-template-columns: minmax(0, 1fr) 480px; gap: 96px; align-items: center; }
+.quem__texto { position: relative; padding: 48px 0 0 48px; }
+.quem__texto .orn--vinheta { position: absolute; left: 0; top: 0; width: 96px; color: var(--ouro); opacity: .7; }
+.quem h2 { color: var(--vinho); }
+.quem__texto > p { margin-top: 24px; color: var(--suave); max-width: 640px; }
+.quem__texto > p.forte { color: var(--tinta); font-weight: 560; }
+.quem__texto > p.tres { margin-top: 32px; font-family: var(--acento); font-style: italic; font-size: 28px; line-height: 40px; color: var(--rosa); padding-left: 24px; border-left: 2px solid var(--rosa); }
+.arco { position: relative; margin: 0; }
+.arco img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 50% 50% 8px 8px / 37.5% 37.5% 8px 8px; }
+.arco .orn--arco { position: absolute; inset: -16px; color: var(--ouro); opacity: .85; }
+@media (max-width: 1100px) {
+  .quem__grade { grid-template-columns: 1fr; gap: 56px; }
+  .arco { order: -1; width: min(100%, 400px); margin-inline: auto; }
+}
+@media (max-width: 767px) {
+  .quem__texto { padding: 48px 0 0 0; }
+  .quem__texto .orn--vinheta { width: 56px; }
+  .quem__texto > p { margin-top: 16px; }
+  .quem__texto > p.tres { font-size: 22px; line-height: 32px; padding-left: 16px; }
+  .arco { width: calc(100% - 48px); }
+}
+
+/* ===========================================================
+   BARRA FIXA — aparece depois que o topo sai da tela e some quando o rodapé chega (js/app.js)
+   =========================================================== */
+.barra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(51, 16, 31, .97); color: var(--papel);
+  border-top: 1px solid rgba(233, 169, 194, .28); box-shadow: 0 -16px 32px rgba(20, 6, 12, .25);
+  transform: translateY(100%); visibility: hidden; transition: transform .35s ease, visibility .35s; }
+.barra.mostrar { transform: none; visibility: visible; }
+.barra__miolo { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; }
+.barra__info { display: flex; align-items: center; gap: 16px; font-size: 16px; line-height: 24px; color: rgba(247, 240, 230, .86); }
+.barra__info > span { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.barra__info b { font-weight: 600; letter-spacing: .12em; text-transform: uppercase; font-size: 14px; color: var(--rosa-claro); }
+.barra .btn { min-height: 48px; padding: 12px 32px; }
+@media (max-width: 767px) {
+  .barra__miolo { flex-direction: column; align-items: stretch; gap: 8px; padding-block: 12px; }
+  .barra__info { justify-content: center; font-size: 14px; line-height: 16px; gap: 8px; }
+  .barra__info > span { gap: 4px 8px; justify-content: center; }
+  .barra__info b { font-size: 12px; }
+  .barra .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .barra { transition: none; } }
+
+/* ===========================================================
+   RODAPÉ
+   =========================================================== */
+.rodape { color: var(--papel); padding-block: 96px 40px; position: relative;
+  background: linear-gradient(90deg, rgba(43, 12, 26, .96) 0%, rgba(43, 12, 26, .9) 45%, rgba(43, 12, 26, .62) 78%, rgba(43, 12, 26, .5) 100%),
+    url("../img/rodape-janela.webp") 100% 60% / cover no-repeat, var(--noite); }
+.rodape__grade { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 48px 96px; align-items: start; }
+.rodape__marca img { width: 224px; height: auto; }
+.rodape__marca p { margin-top: 24px; font-size: 14px; line-height: 24px; color: rgba(247, 240, 230, .7); }
+.rodape__links { display: grid; gap: 16px; }
+.rodape a { color: rgba(247, 240, 230, .86); text-decoration: none; font-size: 16px; line-height: 24px; transition: color .2s ease; }
+.rodape a:hover { color: var(--papel); text-decoration: underline; text-underline-offset: 6px; }
+.rodape a:focus-visible { outline: 2px solid var(--rosa-claro); outline-offset: 4px; border-radius: 4px; }
+.redes { display: flex; gap: 16px; }
+.redes a { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(247, 240, 230, .32); color: rgba(247, 240, 230, .9);
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+.redes a:hover { background: var(--rosa-claro); border-color: var(--rosa-claro); color: var(--noite); text-decoration: none; }
+.redes svg { width: 20px; height: 20px; fill: currentColor; }
+.rodape__base { margin-top: 64px; padding-top: 32px; border-top: 1px solid rgba(247, 240, 230, .14); display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 24px; color: rgba(247, 240, 230, .6); }
+.rodape__base img { width: 16px; height: 16px; opacity: .8; }
+@media (max-width: 1100px) { .rodape__grade { grid-template-columns: 1fr 1fr; } .rodape__marca { grid-column: 1 / -1; } }
+@media (max-width: 767px) {
+  .rodape { padding-block: 64px 120px; }
+  .rodape__grade { grid-template-columns: 1fr; gap: 32px; }
+  .rodape__marca img { width: 168px; }
+  .rodape__base { margin-top: 40px; align-items: flex-start; font-size: 12px; line-height: 16px; }
+}
+
+/* ===========================================================
+   MODAL (o mesmo formulário) e AMPLIAR PRINT
+   =========================================================== */
+dialog.modal { border: 0; padding: 0; width: min(560px, 100% - 32px); max-height: calc(100% - 32px); border-radius: 24px; background: var(--papel); color: var(--tinta);
+  box-shadow: 0 32px 64px rgba(20, 6, 12, .45); overflow: auto; }
+dialog.modal::backdrop { background: rgba(33, 8, 19, .72); }
+.modal-miolo { padding: 48px 40px 40px; display: grid; gap: 16px; }
+.modal .rotulo { display: inline-flex; align-items: center; gap: 8px; color: var(--rosa); }
+.modal .rotulo .semente { color: var(--vinho); }
+.c-modal-titulo { font-weight: 560; font-size: 28px; line-height: 36px; letter-spacing: -0.025em; color: var(--vinho); text-wrap: balance; margin-bottom: 8px; }
+.c-modal-titulo em { color: var(--rosa); font-size: 1.08em; line-height: 0; }
+.modal-fechar { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--fio); background: var(--cartao); color: var(--vinho);
+  display: grid; place-items: center; cursor: pointer; z-index: 2; }
+.modal-fechar svg { width: 14px; height: 14px; }
+.modal-fechar:hover { background: var(--blush); }
+.modal-fechar:focus-visible { outline: 3px solid var(--rosa); outline-offset: 2px; }
+dialog.c-zoom { border: 0; padding: 0; background: transparent; max-width: min(640px, 100% - 32px); max-height: calc(100% - 32px); overflow: visible; }
+dialog.c-zoom::backdrop { background: rgba(20, 6, 12, .86); }
+.c-zoom img { max-height: calc(100vh - 64px); width: auto; max-width: 100%; border-radius: 16px; }
+.c-zoom .modal-fechar { top: -16px; right: -16px; }
+@media (max-width: 767px) {
+  .modal-miolo { padding: 40px 20px 24px; }
+  .c-modal-titulo { font-size: 22px; line-height: 32px; }
+  .c-zoom .modal-fechar { top: 8px; right: 8px; }
+}
+
+/* ===========================================================
+   MOVIMENTO (GSAP local). Sem JavaScript, ou com movimento reduzido, nada se esconde:
+   o estado inicial só vale com a classe "mexe" no html, posta pelo script depois de o GSAP carregar.
+   =========================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  .mexe [data-entra] { opacity: 0; }
+}
+
+/* ===========================================================
+   LEVA 4 (09/12/2026) — o pedido do Luan: sem esfumaçado entre as seções; os fundos que brigavam foram trocados.
+   Regras: duas seções vizinhas ou têm a mesma base (contínua, sem divisa) ou contrastam claro x vinho, com borda reta.
+   Nada fotográfico é cortado pela borda: cena forte só no topo e no Problema; o resto é parede lisa com textura e luz
+   (reboco claro gerado no Magnific, a parte lisa da parede vinho do acervo), com os padrões e os divisores da marca.
+   =========================================================== */
+
+/* ---------- topo: uma coisa embaixo da outra; o bloco desce em degraus de 8 conforme a altura da janela ---------- */
+@media (min-width: 1101px) {
+  .hero { --hero-h: max(608px, min(100svh - 96px, 928px)); }
+  .hero__texto { max-width: 880px; gap: 16px; padding-block: 24px 40px; }
+  .hero h1 { margin-top: 8px; }
+  .hero__acao { gap: 24px; }
+  .hero__sub { max-width: 600px; }
+}
+@media (min-width: 1101px) and (max-height: 860px) {
+  .topo__imersao em { font-size: 22px; line-height: 24px; }
+  .topo__imersao b { font-size: 40px; line-height: 40px; }
+  .hero__texto { gap: 16px; padding-block: 16px 32px; }
+  .hero h1 { margin-top: 0; font-size: 32px; line-height: 40px; }
+  .hero__acao { gap: 16px; }
+}
+/* altura média (notebook de 1440x900, 1536x864, 1600x900): título um degrau abaixo */
+@media (min-width: 1101px) and (min-height: 861px) and (max-height: 1000px) {
+  .topo { padding-top: 24px; }
+  .topo__imersao em { font-size: 24px; line-height: 32px; }
+  .topo__imersao b { font-size: 48px; line-height: 48px; }
+  .hero__texto { padding-block: 24px 32px; }
+  .hero h1 { font-size: 40px; line-height: 48px; }
+  .hero .campo, .hero .hr-toggle, .hero .c-form .btn { height: 48px; min-height: 48px; padding-block: 0; }
+}
+/* janela estreita: a coluna do texto encolhe (a Dra. guarda a dela), então o título desce um degrau pela largura também */
+@media (min-width: 1101px) and (max-width: 1535px) and (min-height: 861px) {
+  .hero h1 { font-size: 40px; line-height: 48px; }
+}
+@media (min-width: 1101px) and (max-width: 1365px) {
+  .hero h1 { font-size: 32px; line-height: 40px; }
+  .hero__sub { font-size: 16px; line-height: 24px; }
+}
+/* rede de segurança: se ainda assim o conteúdo for mais alto que o topo, o topo cresce junto (nunca o formulário
+   passa por baixo da faixa rosa); o panorama acompanha pela altura do próprio quadro (cqh) */
+@media (min-width: 1101px) {
+  .hero { height: auto; min-height: var(--hero-h); }
+  .hero__fundo { position: absolute; inset: 0; z-index: -2; container-type: size; }
+  .hero__fundo img { --bg-h: max(100cqh, var(--x) / (var(--bg-ar) * var(--bg-cx)), (100vw - var(--x)) / (var(--bg-ar) * (1 - var(--bg-cx)))); }
+}
+@media (min-width: 1101px) and (max-height: 760px) {
+  .topo { padding-top: 16px; }
+  .topo__imersao em { font-size: 18px; line-height: 24px; }
+  .topo__imersao b { font-size: 32px; line-height: 32px; }
+  .hero__texto { gap: 8px; padding-block: 16px 16px; }
+  .hero__sub { font-size: 16px; line-height: 24px; }
+  .hero__acao { gap: 16px; margin-top: 8px; }
+}
+
+/* ---------- as paredes (uma imagem cobrindo a seção, atrás de tudo) ---------- */
+.parede-fundo img { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.parede-fundo--espelho img { transform: scaleX(-1); }
+.imersao, .para-quem, .quem, .versiculo, .chamada, .rodape, .casa { position: relative; isolation: isolate; overflow: clip; }
+
+/* Na imersão: o reboco claro. A sombra das tulipas da leva 2 foi reavaliada em 09/12 e não volta: era foto encostada
+   na foto do Problema (regra 1), o caule saía cortado pela borda de baixo (regra 2) e no celular sumia atrás dos
+   cartões. A tulipa fica no topo (a sombra na parede da Dra.) e na segunda chamada (a jarra). */
+.imersao { background: var(--papel); }
+.imersao::after { content: none; }
+
+/* Problema: a régua do ciclo marca a entrada (divisor da marca); a foto fica como estava */
+.problema > .orn--regua { z-index: 1; }
+
+/* Alunas + Depoimentos: uma parede de linho só; a faixa de fotos e o mural na mesma base */
+.casa--linho { background: var(--linho); }
+.casa .alunas { background: none; padding-block: 96px 0; }
+.casa .depo { background: none; padding-top: 96px; --padrao-dose: .45;
+  --padrao-mascara: radial-gradient(ellipse 40% 50% at 100% 0%, #000 0%, transparent 70%), radial-gradient(ellipse 40% 40% at 0% 100%, #000 0%, transparent 70%); }
+
+/* Versículo: a parede noite, com o padrão do ciclo num canto; a frase em rosa-claro */
+.versiculo { background: var(--noite); min-height: 0; padding-block: 160px; color: var(--papel); --padrao-dose: .45;
+  --padrao-mascara: radial-gradient(ellipse 45% 80% at 0% 50%, #000 0%, transparent 70%); }
+.versiculo::before { content: none; }
+.padrao--ciclo-escuro { --padrao: url("../img/marca/padrao-ciclo-escuro.svg"); }
+.versiculo blockquote { margin: 0 auto; max-width: 880px; text-align: center; }
+.versiculo blockquote p { color: var(--papel); font-size: 64px; line-height: 72px; }
+.versiculo cite { color: var(--rosa-claro); }
+.versiculo cite::after { content: ""; width: 48px; height: 1px; background: currentColor; }
+
+/* Para quem: o reboco claro (espelhado), a foto da Dra. na moldura e a lista */
+.para-quem { background: var(--papel); }
+.para-quem::after { content: none; }
+
+/* Segunda chamada: a jarra de tulipas de volta (pedido do Luan, 09/12), inteira, no canto de baixo à esquerda de uma
+   parede maior (img/chamada-tulipas-larga e -alta, de _trabalho/preparar_leva4_tulipas.py). As fotos das alunas
+   andam para a direita no computador e, no celular e no tablet, a jarra fica embaixo do botão: nada passa por cima dela. */
+.chamada { background: var(--vinho); --vaso: 360px; }
+.chamada::after { background: linear-gradient(90deg, rgba(51, 16, 31, 0) 40%, rgba(51, 16, 31, .35) 100%); }
+.chamada__fundo img { object-position: 0% 100%; }
+@media (min-width: 1280px) {
+  /* a jarra mede ~330 px de largura a partir da borda esquerda da tela: o bloco começa depois dela */
+  .chamada__grade { padding-left: max(0px, var(--vaso) - (100vw - min(var(--area), 100vw - 2 * var(--lado))) / 2);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 64px; }
+}
+@media (max-width: 1279px) {
+  /* em pilha: fotos, texto, botão e, embaixo, a jarra; a imagem tem escala fixa (--k) para a jarra não crescer com a seção */
+  .chamada__grade { grid-template-columns: 1fr; gap: 56px; }
+  .copias { max-width: 560px; }
+  .chamada { --k: .5; }
+  .bloco.chamada { padding-bottom: 448px; }
+  .chamada__fundo img { inset: auto auto 0 0; width: calc(2400px * var(--k)); height: calc(4000px * var(--k)); max-width: none; object-fit: fill; }
+}
+@media (max-width: 767px) {
+  .chamada { --k: .42; }
+  .bloco.chamada { padding-bottom: 376px; }
+}
+
+/* Quem é: o reboco claro com a semente; a semente no medalhão marca a entrada, vindo do vinho (divisor da marca) */
+.quem { background: var(--papel); overflow: visible; }
+.quem .parede-fundo { position: absolute; inset: 0; overflow: clip; z-index: -3; }
+.no-emenda { position: absolute; left: 50%; top: 0; translate: -50% -50%; z-index: 2; width: 64px; height: 64px; border-radius: 50%;
+  background: var(--papel); border: 1px solid var(--ouro); display: grid; place-items: center; box-shadow: 0 8px 24px rgba(20, 6, 12, .18); }
+.no-emenda .semente { width: 24px; height: 24px; border-width: 6px; color: var(--vinho); }
+.no-emenda .semente::after { width: 6px; height: 6px; }
+
+/* Rodapé: a parede noite (espelhada), sem a janela das tulipas */
+.rodape { background: var(--noite); }
+
+@media (max-width: 767px) {
+  .casa .alunas { padding-top: 56px; }
+  .casa .depo { padding-top: 64px; }
+  .versiculo { padding-block: 96px; }
+  .versiculo blockquote p { font-size: 32px; line-height: 40px; }
+  .no-emenda { width: 48px; height: 48px; }
+  .no-emenda .semente { width: 18px; height: 18px; border-width: 4px; }
+  .no-emenda .semente::after { width: 4px; height: 4px; }
+}
