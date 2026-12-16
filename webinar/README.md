@@ -83,7 +83,7 @@ exemplo público (Big Buck Bunny no archive.org), só pra ter imagem; o real vai
   Magnific. A foto do topo é a 079 recortada e montada sobre a parede (`natal-talita-topo.webp` no celular,
   `natal-talita-topo-largo.webp` no computador). Como cada uma foi feita, com os prompts e o script da montagem, está em
   `orgao-cc/material-conceber/natal-v4/LEIA-ME.md`, fora deste repositório.
-- Continua `noindex` e em aprovação. Ainda fora do rotador e da dash de conversão.
+- Continua `noindex`. No rotador `r.grupoconceber.com/webinar-detox/` desde 04/12/2026; sai depois do Natal (Elisa, 16/12). Fora da dash de conversão.
 
 ## v5 na marca nova (16/12/2026)
 
@@ -98,4 +98,4 @@ exemplo público (Big Buck Bunny no archive.org), só pra ter imagem; o real vai
 - `v5/js/app.js` é próprio: o da v2 com a trava `window.PRODUCAO` (definida no `index.html`). O envio pro n8n, a ida
   pra `obrigado/` e o onePixel só acontecem em `p.grupoconceber.com`; em `127.0.0.1` o formulário valida e mostra o
   sucesso sem chamar ninguém.
-- `noindex`, como a v2 e a v4. Ainda fora do rotador e da dash de conversão.
+- `noindex`, como a v2 e a v4. No rotador `r.grupoconceber.com/webinar-detox/` desde 16/12/2026 14h04 (v2, v4 e v5, um terço cada; OrgãoDash, Lançamentos > PCT58 > Rotador). Ainda fora da dash de conversão.
