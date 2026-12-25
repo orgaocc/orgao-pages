@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- v7, 25/12/2026: arquivo próprio, cópia do Figma "V4 · COPY FINAL" (verde-escuro) com a headline B.
+     css/, js/, img/ e fontes/ ficam na própria pasta; o config é o compartilhado (/webinar/js/config.js), com
+     form/source webinar_v7. js/telefone.js é o da v5 e js/app.js também, só com o rótulo do horário dividido em dois trechos: só envia em p.grupoconceber.com. -->
+<title>Imersão gratuita com a Dra. Talita Melo</title>
+<meta name="description" content="Endometriose, SOP, baixa reserva? Descubra o que está impedindo o seu positivo.">
+<!-- fora do Google, como a v2, a v4 e a v5 -->
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Imersão gratuita com a Dra. Talita Melo">
+<meta property="og:description" content="Endometriose, SOP, baixa reserva? Descubra o que está impedindo o seu positivo.">
+<meta property="og:image" content="https://p.grupoconceber.com/webinar/v7/img/topo-talita-celular.webp">
+<meta name="theme-color" content="#14211A">
+
+<link rel="icon" href="https://grupoconceber.com/wp-content/uploads/2024/12/cropped-icon_conceber-32x32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="https://grupoconceber.com/wp-content/uploads/2024/12/cropped-icon_conceber-180x180.png">
+
+<link rel="preload" as="font" type="font/woff2" href="fontes/Newsreader-500.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fontes/Newsreader-Italic-500.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fontes/Figtree-400.woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" href="img/topo-talita-celular.webp" media="(max-width: 767.98px)">
+<link rel="preload" as="image" type="image/webp" href="img/topo-talita-tela.webp" media="(min-width: 768px)" fetchpriority="high">
+<!-- movimento: a classe "mexe" libera o estado inicial das entradas (js/movimento.js). Se em 2 s o script não assumir, ela sai -->
+<script>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('mexe');
+    window.MEXE_SEGURANCA = setTimeout(function () { document.documentElement.classList.remove('mexe'); }, 2000);
+  }
+</script>
+<link rel="stylesheet" href="css/v7.css">
+
+<!-- Rastreamento e envio só no domínio de produção. Em 127.0.0.1 (prévia) nada carrega e nada é enviado:
+     o formulário valida e mostra o sucesso sem chamar ninguém (js/app.js lê window.PRODUCAO).
+     onePixel do Grupo Conceber (Meta, GA4, Google Ads, Clarity e VK), o mesmo da v2 e da v5. -->
+<script>
+  window.PRODUCAO = location.hostname === 'p.grupoconceber.com';
+  if (window.PRODUCAO) {
+    var px = document.createElement('script');
+    px.src = 'https://px.grupoconceber.com/_px/t/pk_grupoconceber_d874174c9cdc.js';
+    px.async = true;
+    document.head.appendChild(px);
+  }
+</script>
+
+<script src="/webinar/js/config.js"></script>
+<script>CONFIG.form = "webinar_v7"; CONFIG.source = "webinar_v7";</script>
+<script src="js/telefone.js" defer></script>
+<script src="js/app.js" defer></script>
+<script src="js/gsap.min.js" defer></script>
+<script src="js/ScrollTrigger.min.js" defer></script>
+<script src="js/SplitText.min.js" defer></script>
+<script src="js/movimento.js" defer></script>
+</head>
+
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="seta-baixo" viewBox="0 0 16 9"><path d="M1 1l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="fechar" viewBox="0 0 16 16"><path d="M2 2l12 12M14 2L2 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+
+<main>
+<!-- ============ 01. PRIMEIRA TELA ============ -->
+<section class="topo" id="hero">
+  <div class="topo__quadro">
+    <div class="carta" data-topo="carta">
+      <img class="carta__papel" src="img/papel-carta.webp" width="1420" height="1297" alt="" aria-hidden="true">
+      <div class="carta__cabeca">
+        <img class="carta__logo" data-topo="peca" src="img/logo-imersao-verde.webp" width="460" height="189" alt="Imersão Detox para Engravidar">
+        <p class="selos" data-topo="peca"><span class="selo">IMERSÃO GRATUITA</span><span class="selos__ponto" aria-hidden="true">·</span><span class="selo"><i class="ponto" aria-hidden="true"></i>AO VIVO</span></p>
+      </div>
+      <h1 data-topo="titulo">Endometriose,&nbsp;SOP, baixa&nbsp;reserva? <em>Descubra o que está impedindo o seu positivo.</em></h1>
+      <p class="carta__sub" data-topo="peca">A Dra. Talita Melo, ginecologista que perdeu cinco bebês e teve os dois filhos de forma natural depois dos 40, mostra o sinal que o seu corpo dá antes da menstruação e o que fazer nos próximos 7 dias, na sua casa.</p>
+
+      <form class="form-inscricao" id="inscricao" data-form-inscricao novalidate>
+        <div class="horarios" data-horarios data-topo="campo">
+          <button class="campo hr-toggle" type="button" data-horarios-toggle aria-haspopup="listbox" aria-expanded="false" aria-labelledby="rotulo-horario valor-horario">
+            <b class="campo__rotulo" id="rotulo-horario">Horário</b>
+            <span id="valor-horario"></span>
+            <svg aria-hidden="true"><use href="#seta-baixo"/></svg>
+          </button>
+          <div class="hr-menu" data-horarios-menu role="listbox" aria-label="Horários da imersão" hidden></div>
+          <input type="hidden" name="schedule">
+        </div>
+        <div class="campo campo--nome" data-topo="campo">
+          <label class="campo__rotulo" for="campo-nome">Nome</label>
+          <input id="campo-nome" type="text" name="name" placeholder="Digite o seu nome" autocomplete="name" required>
+        </div>
+        <div class="campo campo--email" data-topo="campo">
+          <label class="campo__rotulo" for="campo-email">E-mail</label>
+          <input id="campo-email" type="email" name="email" placeholder="O seu melhor e-mail" autocomplete="email" required>
+        </div>
+        <div class="campo campo--fone" data-topo="campo">
+          <label class="campo__rotulo" for="campo-fone">WhatsApp</label>
+          <input id="campo-fone" type="tel" name="phone" inputmode="tel" placeholder="(DDD) 99999-9999" autocomplete="tel" required>
+        </div>
+        <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn--form" type="submit" data-topo="campo">QUERO PARTICIPAR GRÁTIS <span aria-hidden="true">→</span></button>
+        <p class="form-aviso" data-form-aviso role="status" hidden></p>
+        <p class="abaixo" data-topo="campo">Ao vivo e gratuita · quem fica até o fim ganha o Termômetro da Intoxicação</p>
+      </form>
+    </div>
+
+    <figure class="topo__foto">
+      <picture>
+        <source media="(min-width: 768px)" srcset="img/topo-talita-tela.webp" width="2560" height="1429">
+        <img data-topo="foto" src="img/topo-talita-celular.webp" width="1180" height="1139" alt="Dra. Talita Melo sorrindo, de terno vinho, com uma caneca nas mãos" fetchpriority="high">
+      </picture>
+      <figcaption class="legenda">
+        <span class="legenda__sessao" data-topo="legenda"><i class="ponto ponto--claro" aria-hidden="true"></i><span>AO VIVO · <span data-proxima-sessao></span></span></span>
+        <span class="legenda__nome" data-topo="legenda">Dra. Talita Melo · Médica ginecologista · fertilidade</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 02. FAIXA DE RESULTADOS ============ -->
+<section class="resultados" aria-label="Resultados de alunas">
+  <ul class="resultados__lista" tabindex="0" aria-label="Resultados de alunas">
+    <li class="resultado" data-m="cartao"><img src="img/aluna-01.webp" width="534" height="492" alt="Família de aluna do Programa Conceber" loading="lazy">
+      <p class="resultado__nome">Renata, positivo aos 40</p><p>depois de 8 anos e 3 FIVs</p><p class="resultado__base">começou pelo Detox da Tentante</p></li>
+    <li class="resultado" data-m="cartao"><img src="img/aluna-02.webp" width="369" height="481" alt="Casal de alunos do Programa Conceber com um teste de gravidez" loading="lazy" style="object-position: 50% 0">
+      <p class="resultado__nome">Juliana, grávida</p><p>com endometriose, SOP e cinco miomas</p><p class="resultado__base">começou pelo Detox da Tentante</p></li>
+    <li class="resultado" data-m="cartao"><img src="img/aluna-04.webp" width="372" height="462" alt="Aluna do Programa Conceber grávida, com o marido" loading="lazy" style="object-position: 50% 2.5%">
+      <p class="resultado__nome">Fernanda, grávida aos 40</p><p>com as duas trompas obstruídas</p><p class="resultado__base">começou pelo Detox da Tentante</p></li>
+    <li class="resultado" data-m="cartao"><img src="img/aluna-13.webp" width="840" height="560" alt="Aluna do Programa Conceber com os filhos" loading="lazy" style="object-position: 37.5% 50%">
+      <p class="resultado__nome">Sandra, positivo aos 46</p><p>com um ciclo de 55 dias</p><p class="resultado__base">começou pelo Detox da Tentante</p></li>
+    <li class="resultado" data-m="cartao"><img src="img/aluna-14.webp" width="933" height="560" alt="Aluna do Programa Conceber na maternidade, com o marido" loading="lazy">
+      <p class="resultado__nome">Laís, grávida de um menino</p><p>com o antimülleriano de 0,21</p><p class="resultado__base">começou pelo Detox da Tentante</p></li>
+    <li class="resultado" data-m="cartao"><img src="img/aluna-15.webp" width="560" height="560" alt="Família de aluna do Programa Conceber, ela grávida" loading="lazy">
+      <p class="resultado__nome">Luciana, a Manu nos braços</p><p>aos 40, depois de dois abortos</p><p class="resultado__base">começou pelo Detox da Tentante</p></li>
+  </ul>
+</section>
+
+<!-- ============ 03. ESSA IMERSÃO É PARA VOCÊ QUE... ============ -->
+<section class="para-voce">
+  <div class="area para-voce__grade">
+    <h2 data-m="titulo" class="titulo">Essa imersão é <em>para você que...</em></h2>
+    <img class="para-voce__foto" data-m="foto" src="img/talita-poltrona.webp" width="928" height="1152" alt="Dra. Talita Melo sentada numa poltrona clara" loading="lazy">
+    <ul class="baloes">
+      <li data-m="bloco">Ouviu “está tudo normal”, saiu da consulta do mesmo jeito que entrou, e todo mês a menstruação desce.</li>
+      <li data-m="bloco">Recebeu uma lista de diagnósticos (endometriose, SOP, mioma, adenomiose) e ouviu que, com tudo isso, nunca vai engravidar.</li>
+      <li data-m="bloco">Passou dos 38, dos 40, fez o antimülleriano e escutou que já passou do ponto.</li>
+      <li data-m="bloco">Viu o positivo, perdeu o bebê, e ninguém explicou por quê.</li>
+      <li data-m="bloco">Foi mandada direto para a FIV antes de alguém olhar para a sua menstruação.</li>
+      <li data-m="bloco">Toma vitamina, suplemento, faz tudo certo, e nada muda.</li>
+      <li data-m="bloco">Já ouviu da família ou na igreja que, se Deus quisesse, já tinha mandado.</li>
+      <li data-m="bloco">Já é mãe e sonha em dar um irmão para o seu filho.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 04. O QUE VOCÊ VAI DESCOBRIR ============ -->
+<section class="descobrir">
+  <div class="area">
+    <h2 data-m="titulo" class="titulo titulo--centro">O que você <em>vai descobrir</em></h2>
+    <p class="descobrir__linha" data-m="bloco">imersão prática: deixe os seus exames por perto</p>
+    <ul class="cartoes">
+      <li class="cartao" data-m="cartao">
+        <img class="cartao__foto" src="img/laudo-lupa.webp" width="956" height="600" alt="Lupa sobre um laudo de exame com um valor circulado" loading="lazy">
+        <h3>Por que os seus exames estão normais e você não engravida</h3>
+        <p>A referência do laboratório foi feita para todas as pessoas. Para quem quer engravidar, a régua é outra, e quase nenhuma consulta de 15 minutos olha para isso.</p>
+      </li>
+      <li class="cartao" data-m="cartao">
+        <img class="cartao__foto" src="img/borra-cafe.webp" width="956" height="600" alt="Absorvente com uma borrinha marrom ao lado de uma xícara com borra de café" loading="lazy">
+        <h3>A borra de café que aparece antes da menstruação</h3>
+        <p>Aquela borrinha marrom que te disseram que é normal, e o que ela mostra sobre a terra onde o seu bebê vai se implantar.</p>
+      </li>
+      <li class="cartao" data-m="cartao">
+        <div class="cartao__foto cartao__foto--logo"><img src="img/logo-detox-tentante.webp" width="680" height="291" alt="Detox da Tentante" loading="lazy"></div>
+        <h3>O que fazer nos próximos 7 dias, na sua casa</h3>
+        <p>O primeiro passo que eu indico para toda paciente: tirar o que oxida o seu óvulo e o seu endométrio, sem passar fome e sem suco verde o dia inteiro.</p>
+      </li>
+    </ul>
+    <a class="btn btn--centro" data-m="bloco" href="#inscricao">QUERO PARTICIPAR GRÁTIS <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<!-- ============ 05. SÓ QUEM FICAR ATÉ O FINAL ============ -->
+<section class="final">
+  <div class="area">
+    <p class="selo selo--ouro" data-m="bloco">EXCLUSIVO PARA QUEM FICAR ATÉ O FINAL</p>
+    <h2 data-m="titulo" class="titulo titulo--centro">Só quem ficar <em>até o final da imersão</em> vai descobrir:</h2>
+    <ul class="faixas">
+      <li class="faixa" data-m="cartao">
+        <img src="img/quatro-fases.webp" width="840" height="524" alt="Quatro velas acesas em alturas diferentes ao lado de um calendário com um dia circulado" loading="lazy">
+        <div><h3>As quatro fases da fertilidade</h3>
+        <p>Em qual delas está o motivo de você ainda não ter engravidado, e como saber o dia exato da sua ovulação.</p></div>
+      </li>
+      <li class="faixa" data-m="cartao">
+        <img src="img/regua-fertilidade.webp" width="840" height="524" alt="Régua antiga e compasso sobre a folha de um exame" loading="lazy" style="object-position: 50% 100%">
+        <div><h3>A régua da fertilidade</h3>
+        <p>O valor que eu uso para ler o exame de quem quer engravidar. Ele não é o mesmo que vem impresso no seu resultado.</p></div>
+      </li>
+      <li class="faixa" data-m="cartao">
+        <img src="img/termometro-intoxicacao.webp" width="840" height="524" alt="Celular com o Termômetro da Intoxicação ao lado de uma caixa de presente aberta" loading="lazy">
+        <div><h3>E ainda ganha o <em>Termômetro da Intoxicação</em></h3>
+        <p>Um teste com os sinais que eu investigo no consultório. Você responde em menos de três minutos e recebe o resultado do nível de intoxicação do seu corpo.</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 06. DEPOIMENTOS ============ -->
+<section class="depoimentos">
+  <h2 data-m="titulo" class="titulo titulo--centro">Elas começaram pelo mesmo primeiro passo. <em>Agora é a sua vez!</em></h2>
+  <div class="mural" data-parede tabindex="0" role="region" aria-label="Depoimentos das alunas">
+    <ul class="mural__lista" data-prints>
+      <li class="print print--1" data-m="print"><button type="button" data-zoom="img/depoimento-13.webp" aria-label="Ampliar o depoimento 1"><img src="img/depoimento-13.webp" width="640" height="1035" alt="Print de aluna contando o chá revelação do Matteo, com 21 semanas e 5 dias" loading="lazy"></button></li>
+      <li class="print print--2" data-m="print"><button type="button" data-zoom="img/depoimento-12.webp" aria-label="Ampliar o depoimento 2"><img src="img/depoimento-12.webp" width="640" height="1010" alt="Print de aluna contando que está grávida, com a foto do teste" loading="lazy"></button></li>
+      <li class="print print--3" data-m="print"><button type="button" data-zoom="img/depoimento-15.webp" aria-label="Ampliar o depoimento 3"><img src="img/depoimento-15.webp" width="640" height="1077" alt="Print de aluna com 28 semanas, com a foto da barriga" loading="lazy"></button></li>
+      <li class="print print--4" data-m="print"><button type="button" data-zoom="img/depoimento-01.webp" aria-label="Ampliar o depoimento 4"><img src="img/depoimento-01.webp" width="640" height="975" alt="Print de aluna contando que a sua princesa nasceu, com a foto da bebê" loading="lazy"></button></li>
+      <li class="print print--5" data-m="print"><button type="button" data-zoom="img/depoimento-09.webp" aria-label="Ampliar o depoimento 5"><img src="img/depoimento-09.webp" width="640" height="853" alt="Print de aluna contando o primeiro positivo depois de 2 anos tentando" loading="lazy"></button></li>
+      <li class="print print--6" data-m="print"><button type="button" data-zoom="img/depoimento-11.webp" aria-label="Ampliar o depoimento 6"><img src="img/depoimento-11.webp" width="640" height="556" alt="Print de aluna contando que está gestante de 15 semanas" loading="lazy"></button></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 07. QUEM VAI TE GUIAR ============ -->
+<section class="guia">
+  <div class="guia__quadro">
+    <picture class="guia__cena">
+      <source media="(min-width: 1200px)" srcset="img/cartao-talita-tela.webp" width="2378" height="1693">
+      <source media="(min-width: 600px)" srcset="img/cartao-talita-tablet.webp" width="1500" height="891">
+      <img data-m="cena" src="img/cartao-talita-celular.webp" width="1160" height="1000" alt="Cartão aberto com a foto da Dra. Talita Melo sentada, com a Bíblia nas mãos" loading="lazy">
+    </picture>
+    <div class="guia__cartao" data-m="cartao">
+      <p class="selo">QUEM VAI TE GUIAR</p>
+      <h2 data-m="titulo">Dra. Talita Melo</h2>
+      <p class="selo selo--cheio">Médica ginecologista</p>
+      <p>Eu sou médica ginecologista, formada há mais de 15 anos, trabalho com fertilidade há mais de 10, e passei dez anos do outro lado da mesa. Eu tive sete betas positivos, e eu não tenho sete filhos.</p>
+      <p>Em todas as perdas, a resposta era a mesma: “é a sua idade”. Me deram uma lista de diagnósticos e uma única saída, a FIV com óvulos de outra mulher. Eu fui investigar o meu próprio corpo e comecei pelo mesmo primeiro passo que hoje eu indico para toda paciente: tirar o que intoxica.</p>
+      <p>Aos 42 anos eu engravidei do Augusto, de forma natural e espontânea. Aos 43, do Álvaro.</p>
+    </div>
+    <ul class="numeros">
+      <li data-m="bloco"><b data-conta>+2.000</b><span>famílias com os filhos nos braços</span></li>
+      <li data-m="bloco"><b>42 e 43</b><span>as idades em que ela teve os dois filhos</span></li>
+      <li data-m="bloco"><b data-conta>17 países</b><span>com alunas do Detox</span></li>
+    </ul>
+    <p class="guia__frase" data-m="titulo">A medicina guia. A fé sustenta. Mas a gente precisa fazer a nossa parte.</p>
+  </div>
+</section>
+
+<!-- ============ 08. FECHAMENTO ============ -->
+<section class="fecho">
+  <div class="fecho__quadro">
+    <div class="polaroides">
+      <figure class="polaroide polaroide--1" data-m="polaroide"><img src="img/aluna-01.webp" width="534" height="492" alt="Família de aluna do Programa Conceber" loading="lazy"></figure>
+      <figure class="polaroide polaroide--2" data-m="polaroide"><img src="img/aluna-09.webp" width="414" height="560" alt="Bebê de aluna do Programa Conceber" loading="lazy"></figure>
+      <figure class="polaroide polaroide--3" data-m="polaroide"><img src="img/aluna-05.webp" width="357" height="560" alt="Bebê de aluna do Programa Conceber" loading="lazy"></figure>
+    </div>
+    <div class="fecho__texto">
+      <h2 data-m="titulo">O seu caso <em>não é impossível.</em></h2>
+      <p data-m="bloco">Eu sei que já te falaram da sua idade, do seu exame, do seu diagnóstico. Falaram para mim também. Nessa imersão, eu vou te mostrar por onde eu comecei, e por onde começaram mais de 2.000 mulheres que hoje têm os filhos nos braços.</p>
+      <p class="fecho__forte" data-m="bloco">Encare esse encontro como a consulta que você nunca teve.</p>
+      <blockquote data-m="bloco"><p>“Existe alguma coisa impossível para o Senhor?”</p><cite>GÊNESIS 18,14</cite></blockquote>
+      <a class="btn btn--ouro" data-m="bloco" href="#inscricao">QUERO PARTICIPAR GRÁTIS <span aria-hidden="true">→</span></a>
+      <p class="abaixo" data-m="bloco">Ao vivo e gratuita · quem fica até o fim ganha o Termômetro da Intoxicação</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- RODAPÉ -->
+<footer class="rodape" id="rodape">
+  <div class="area rodape__grade">
+    <img src="img/logo-imersao-claro.webp" width="400" height="164" alt="Imersão Detox para Engravidar" loading="lazy">
+    <p>Dra. Talita Melo | Programa Conceber (2026). Todos os direitos reservados.<br>48.966.701/0001-06 ORGAO CONSULTORIA E ACELERACAO DE NEGOCIOS LTDA</p>
+    <nav aria-label="Links do rodapé">
+      <a href="https://grupoconceber.com/privacidade-e-uso/">Termos de Uso &amp; Políticas de Privacidade</a>
+      <a href="mailto:contato@grupoconceber.com">contato@grupoconceber.com</a>
+      <a href="https://link.grupoconceber.com/suporte-conceber">Atendimento</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- AMPLIAR PRINT (o mesmo da v5) -->
+<dialog class="zoom" id="zoom-print" aria-label="Depoimento ampliado">
+  <button type="button" aria-label="Fechar" data-fechar-zoom><svg aria-hidden="true"><use href="#fechar"/></svg></button>
+  <img alt="" data-zoom-img>
+</dialog>
+
+</body>
+</html>
