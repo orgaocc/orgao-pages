@@ -23,7 +23,7 @@ const CONFIG = {
   intervalo_minutos: 15,
   horarios_fixos: ["07:00", "12:00", "20:00"],
   quantos_horarios: 3,
-  feriados: ["2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"], /* dias sem sessão (AAAA-MM-DD), iguais aos do EverWebinar */
+  feriados: [], /* dias sem sessão (AAAA-MM-DD), iguais aos do EverWebinar. 25/12/2026: lista zerada aqui e lá (Luan), o webinário roda todo dia */
   atualizar_a_cada_segundos: 30,  /* o "Agora" avança sozinho, sem recarregar a página */
 
   /* Identificação do lead (mesmo padrão das outras páginas do Órgão). */
