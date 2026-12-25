@@ -99,3 +99,11 @@ exemplo público (Big Buck Bunny no archive.org), só pra ter imagem; o real vai
   pra `obrigado/` e o onePixel só acontecem em `p.grupoconceber.com`; em `127.0.0.1` o formulário valida e mostra o
   sucesso sem chamar ninguém.
 - `noindex`, como a v2 e a v4. No rotador `r.grupoconceber.com/webinar-detox/` desde 16/12/2026 14h04 (v2, v4 e v5, um terço cada; OrgãoDash, Lançamentos > PCT58 > Rotador). Ainda fora da dash de conversão.
+
+## v6, rosa (25/12/2026)
+
+Inscrição da Imersão Detox para Engravidar, cópia do Figma `z1XatanpIQaZLHicacFSBz` (quadros 1:678 computador 1920 e 1:909 celular 390). Headline A: "7 dias para desinflamar e preparar o seu corpo para engravidar, sem ir direto para a FIV." Mesma mecânica da v5: `js/app.js` e `js/telefone.js` são cópias, horários e webhook vêm do `/webinar/js/config.js`, `form`/`source` = `webinar_v6`, e o envio real só acontece em `p.grupoconceber.com` (`window.PRODUCAO`); fora dele valida e mostra sucesso sem chamar ninguém. Sem modal e sem barra fixa: os botões levam a `#inscricao`. CSS em 4 degraus: base 390, 768, 1200 e 1680 (o quadro de 1920); só a base e o de 1680 são medidas do Figma (o rodapé do tablet é desenho próprio, e o do computador sai do Figma de propósito: links na margem direita e respiro igual em cima e embaixo).
+
+Movimento: `js/movimento.js` com GSAP, ScrollTrigger e SplitText 3.15.0 locais. O topo usa `data-abre` e as seções usam `data-mov` (titulo, sobe, cartao, foto, print, polaroide); cada peça entra uma vez, ganha a classe `foi` e perde os estilos inline. Só a classe `mexe` no `<html>` esconde alguma coisa: ela é posta por script no `<head>`, nunca com movimento reduzido, e sai se o movimento não começar em 3 s ou der erro. O título só fica dividido em palavras enquanto anima, então a quebra de linha é sempre a do navegador.
+
+Fontes Fraunces e Inter variáveis (OFL) em `v6/fontes/`; o WebKit do Playwright no Windows não desenha os pesos delas, então confira peso no Chromium ou num iPhone. Imagens provisórias no Figma: fotos de família, card 1, Termômetro e 3 prints. Material de trabalho e scripts de medição em `orgao-cc/webinar-conceber/v6/_trabalho/`, fora do repositório.
